@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>µShellNT</title>
+  <defs>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe3ff" stop-opacity="0.50"/>
+      <stop offset="1" stop-color="#7fb8e6" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#0b0b0c"/>
+
+  <g stroke="#111" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ears -->
+    <path d="M100 250 L126 82 L222 164 Z" fill="#ededed"/>
+    <path d="M412 250 L386 82 L290 164 Z" fill="#ededed"/>
+    <path d="M124 214 L138 120 L194 168 Z" fill="#bdbdbd" stroke="none"/>
+    <path d="M388 214 L374 120 L318 168 Z" fill="#bdbdbd" stroke="none"/>
+
+    <!-- head -->
+    <ellipse cx="256" cy="304" rx="170" ry="142" fill="#ededed"/>
+
+    <!-- mop-top fringe, swept to one side -->
+    <path fill="#a8743f" d="
+      M 92 270
+      C 84 196, 158 140, 258 138
+      C 356 140, 428 194, 420 270
+      Q 416 246 384 246  Q 380 226 372 212
+      Q 368 244 330 244  Q 326 222 318 206
+      Q 314 240 274 240  Q 270 218 262 202
+      Q 258 238 218 238  Q 214 220 206 204
+      Q 202 236 162 236  Q 158 222 150 210
+      Q 146 248 112 248
+      Z"/>
+    <path d="M196 160 C 220 176, 236 186, 248 198 M302 156 C 320 172, 330 188, 334 206" fill="none" stroke="#7a5128" stroke-width="7"/>
+
+    <!-- calm open eyes -->
+    <path d="M162 294 Q 183 270 204 294 Q 183 314 162 294 Z" fill="#111" stroke-width="6"/>
+    <path d="M308 294 Q 329 270 350 294 Q 329 314 308 294 Z" fill="#111" stroke-width="6"/>
+
+    <!-- nose and mouth -->
+    <path d="M242 342 L270 342 L256 356 Z" fill="#111" stroke-width="8"/>
+    <path d="M256 356 L256 366 M228 378 Q 244 386 256 366 Q 268 386 284 378" fill="none" stroke-width="11"/>
+
+    <!-- whiskers -->
+    <path d="M78 352 L134 358 M84 384 L136 378 M434 352 L378 358 M428 384 L376 378" fill="none" stroke-width="10"/>
+
+    <!-- big 80s glasses -->
+    <path d="M124 252 Q 124 240 138 240 L 230 240 Q 244 240 243 254 L 239 304 Q 235 340 198 340 L 166 340 Q 128 340 125 304 Z" fill="url(#lens)" stroke-width="11"/>
+    <path d="M388 252 Q 388 240 374 240 L 282 240 Q 268 240 269 254 L 273 304 Q 277 340 314 340 L 346 340 Q 384 340 387 304 Z" fill="url(#lens)" stroke-width="11"/>
+    <path d="M243 262 Q 256 250 269 262" fill="none" stroke-width="10"/>
+    <path d="M124 258 L 92 252 M388 258 L 420 252" fill="none" stroke-width="10"/>
+  </g>
+
+  <!-- catchlights and lens shine -->
+  <circle cx="191" cy="287" r="4" fill="#ededed"/>
+  <circle cx="337" cy="287" r="4" fill="#ededed"/>
+  <path d="M210 262 L 228 254 M356 262 L 374 254" stroke="#ffffff" stroke-opacity="0.8" stroke-width="6" stroke-linecap="round"/>
+</svg>

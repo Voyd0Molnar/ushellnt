@@ -1,0 +1,39 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.linux.sni",
+  "name": {
+    "en": "Linux: tray (StatusNotifierItem)",
+    "pl": "Linux: zasobnik (StatusNotifierItem)",
+    "de": "Linux: Infobereich (StatusNotifierItem)",
+    "da": "Linux: meddelelsesområde (StatusNotifierItem)",
+    "ru": "Linux: область уведомлений (StatusNotifierItem)"
+  },
+  "description": {
+    "en": "The apps' tray icons on Linux through StatusNotifierItem on D-Bus (KDE, appindicator, Electron).",
+    "pl": "Ikony aplikacji w zasobniku na Linuksie przez StatusNotifierItem na D-Bus (KDE, appindicator, Electron).",
+    "de": "Die Infobereich-Symbole der Apps unter Linux über StatusNotifierItem auf D-Bus (KDE, appindicator, Electron).",
+    "da": "Appenes bakkeikoner på Linux via StatusNotifierItem på D-Bus (KDE, appindicator, Electron).",
+    "ru": "Значки приложений в трее Linux через StatusNotifierItem по D-Bus (KDE, appindicator, Electron)."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_linux_sni"
+  },
+  "provides": [
+    {
+      "service": "tray",
+      "version": "1.1",
+      "priority": 100
+    }
+  ]
+}

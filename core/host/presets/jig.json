@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "Jig",
+    "pl": "Przyrząd",
+    "de": "Jig",
+    "da": "Jig",
+    "ru": "Jig"
+  },
+  "description": {
+    "en": "Flat, dense and sharp for long working days: text at 7:1, small corners, a strong focus ring.",
+    "pl": "Płaski, gęsty i ostry na długie dni pracy: tekst 7:1, małe zaokrąglenia, wyraźna ramka fokusu.",
+    "de": "Flach, dicht und scharf für lange Arbeitstage: Text mit 7:1, kleine Rundungen, ein kräftiger Fokusrahmen.",
+    "da": "Flad, tæt og skarp til lange arbejdsdage: tekst med 7:1, små hjørner og en tydelig fokusramme.",
+    "ru": "Плоский, плотный и чёткий для долгих рабочих дней: текст 7:1, малые скругления, заметная рамка фокуса."
+  },
+  "parts": {
+    "look": {
+      "theme": "ushellnt.theme.jig",
+      "glassTint": 1
+    }
+  }
+}

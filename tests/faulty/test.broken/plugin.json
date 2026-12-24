@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "test.broken",
+  "name": {
+    "en": "Broken"
+  },
+  "description": "tst_resilience: a widget whose QML does not load - its tile shows an error tile, the rest of the bar works.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "widget",
+  "entry": {
+    "qml": "Broken.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  }
+}

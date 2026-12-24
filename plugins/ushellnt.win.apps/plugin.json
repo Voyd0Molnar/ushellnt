@@ -1,0 +1,39 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.win.apps",
+  "name": {
+    "en": "Windows: pinned and installed apps",
+    "pl": "Windows: przypięte i zainstalowane aplikacje",
+    "de": "Windows: angeheftete und installierte Apps",
+    "da": "Windows: fastgjorte og installerede apps",
+    "ru": "Windows: закреплённые и установленные приложения"
+  },
+  "description": {
+    "en": "Keeps the pinned apps and lists the apps in the Start menu.",
+    "pl": "Przechowuje przypięte aplikacje i podaje listę aplikacji z menu Start.",
+    "de": "Merkt sich die angehefteten Apps und listet die Apps im Startmenü auf.",
+    "da": "Husker de fastgjorte apps og viser listen over apps i menuen Start.",
+    "ru": "Хранит закреплённые приложения и выдаёт список приложений из меню «Пуск»."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows"
+  ],
+  "entry": {
+    "library": "ushellnt_win_apps"
+  },
+  "provides": [
+    {
+      "service": "apps",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

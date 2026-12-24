@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "test.hostile",
+  "name": {
+    "en": "Hostile"
+  },
+  "description": "tst_hostile: a widget that, when asked, tries what a hostile plugin would - quit the shell, read files, load code from elsewhere, open programs - and is stopped each time.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "widget",
+  "permissions": {
+    "launch": true
+  },
+  "entry": {
+    "qml": "Hostile.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.brightness",
+  "name": {
+    "en": "Brightness",
+    "pl": "Jasność",
+    "de": "Helligkeit",
+    "da": "Lysstyrke",
+    "ru": "Яркость"
+  },
+  "description": {
+    "en": "The screen's brightness: the wheel turns it up and down, a click shows a slider for every display.",
+    "pl": "Jasność ekranu: kółko myszy ją zmienia, kliknięcie pokazuje suwak dla każdego ekranu.",
+    "de": "Die Bildschirmhelligkeit: Das Mausrad ändert sie, ein Klick zeigt einen Regler für jeden Bildschirm.",
+    "da": "Skærmens lysstyrke: musehjulet skruer op og ned, et klik viser en skyder for hver skærm.",
+    "ru": "Яркость экрана: колесо мыши меняет её, щелчок показывает ползунок для каждого экрана."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Brightness.qml"
+  },
+  "requires": {
+    "brightness": "^1"
+  },
+  "cards": [
+    {
+      "id": "brightness",
+      "qml": "Card.qml",
+      "name": {"en": "Brightness", "pl": "Jasność", "de": "Helligkeit", "da": "Lysstyrke", "ru": "Яркость"},
+      "order": 20
+    }
+  ],
+  "widget": {
+    "glyph": "M5.8 9a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0zM9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4",
+    "waits": {
+      "en": "This screen's cannot be set",
+      "pl": "Tego ekranu nie da się ustawić",
+      "de": "Bei diesem Bildschirm nicht einstellbar",
+      "da": "Kan ikke ændres på denne skærm",
+      "ru": "На этом экране не настраивается"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "step": {
+      "type": "integer",
+      "title": {
+        "en": "Wheel step (%)",
+        "pl": "Krok kółka (%)",
+        "de": "Schritt des Mausrads (%)",
+        "da": "Hjulets trin (%)",
+        "ru": "Шаг колеса (%)"
+      },
+      "default": 5,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "showPercent": {
+      "type": "boolean",
+      "title": {
+        "en": "Show the percentage",
+        "pl": "Pokazuj procent",
+        "de": "Prozentwert anzeigen",
+        "da": "Vis procenten",
+        "ru": "Показывать проценты"
+      },
+      "default": false
+    }
+  }
+}

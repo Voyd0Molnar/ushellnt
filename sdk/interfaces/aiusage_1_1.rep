@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "aiusage", version 1.1 (frozen from the first release on: a later minor version is a new file).
+//
+// 1.0 plus a service's several limits (a plan's five hours and its week),
+// limits counted in percent, and the cost in the account's own currency.
+//
+// How much of the AI services the user pays for went into this month:
+// tokens (and cost, when it can be told) per service and model, and how
+// much of a plan's limit is left. Read from the services' local usage logs
+// or, with an API key the user gave, from the service. Never the prompts
+// or the answers: only the counts.
+
+#include <QtCore>
+
+class AiUsageV1_1
+{
+    // One row per service and model with use this month, the most used
+    // first, as a whole list. Every key of 1.0:
+    //   id                QString  "<service>:<model>"
+    //   service           QString  "claude-code", "codex", "openai", "anthropic", ...
+    //   name              QString  the service, as people call it
+    //   model             QString  the model, as the service names it
+    //   inputTokens       qint64   sent, not counting the cache
+    //   outputTokens      qint64   received
+    //   cacheReadTokens   qint64   read from the service's prompt cache
+    //   cacheWriteTokens  qint64   written to it
+    //   requests          int      answers counted; 0 also when the service does not say
+    //   cost              double   in US dollars; -1 when it cannot be told (or
+    //                              the account pays in another currency: see spent)
+    //   lastUsed          QDateTime the latest answer (invalid when the service
+    //                              tells only the day: then the day's start)
+    //   limit             double   the fullest of "limits" below, in its unit; 0 when none
+    //   used              double   how much of it is used
+    //   unit              QString  "tokens", "usd", "requests", "percent" (new in
+    //                              1.1: limit is then 100) or ""
+    //   resetsAt          QDateTime when that limit starts again; invalid when unknown
+    //   state             QString  "ok", "needs-key" (a service the user named, no key yet)
+    //                              or "error" (could not be read; detail says why)
+    //   detail            QString  "" or what went wrong
+    // and, new in 1.1:
+    //   spent             double   this month's cost in "currency"; -1 when unknown
+    //   currency          QString  ISO 4217, "USD", "EUR", ...; "" when unknown
+    //   limits            QVariantList  every limit the service tells, the
+    //                     fullest first:
+    //       name          QString  what it is: "5 hours", "week", "month", ...
+    //       kind          QString  "tokens", "cost", "requests" or "percent"
+    //       limit         double   in its kind (100 for "percent"; the currency's
+    //                              units for "cost")
+    //       used          double   how much of it is used
+    //       windowMinutes int      how long the limit's window is; 0 when unknown
+    //       resetsAt      QDateTime when it starts again; invalid when unknown
+    //   A service's limits are the same on each of its rows (a plan counts all
+    //   its models together).
+    //   limitPercent      double   the fullest limit's share used, 0..100; -1 when
+    //                              the service tells no limit
+    //   source            QString  where the row's numbers come from: "logs" (the
+    //                              service's local logs) or "api" (asked of the
+    //                              service with the user's key)
+    //   A row "<service>:" (no model) with state "error" says why a service
+    //   could not be counted at all: a key the service refused, or logs too
+    //   old to read (Codex before "token_usage_record"); detailId names it.
+    PROP(QVariantList usage READONLY);
+    // The month counted, "2026-12" (local time).
+    PROP(QString month READONLY);
+    // When the logs were last read; invalid until the first time.
+    PROP(QDateTime updatedAt READONLY);
+
+    // Reads again now (the widget asks when its card opens, and after an API
+    // key was saved; otherwise the logs every five minutes, a service's API
+    // at most every fifteen and not at all while the machine saves power).
+    SLOT(void refresh());
+};

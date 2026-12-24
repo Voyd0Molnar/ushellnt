@@ -1,0 +1,41 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.tasks",
+  "name": {
+    "en": "Task manager",
+    "pl": "Menedżer zadań",
+    "de": "Task-Manager",
+    "da": "Jobliste",
+    "ru": "Диспетчер задач"
+  },
+  "description": {
+    "en": "A light task manager: every process with CPU and memory, sorting, filter, grouping by app; end, kill, priority.",
+    "pl": "Lekki menedżer zadań: każdy proces z użyciem procesora i pamięci, sortowanie, filtr, grupowanie według aplikacji; kończenie, wymuszenie, priorytet.",
+    "de": "Ein leichter Task-Manager: jeder Prozess mit CPU und Speicher, Sortieren, Filtern, Gruppieren nach App; beenden, hart beenden, Priorität.",
+    "da": "En let joblist: alle processer med CPU og hukommelse, sortering, filter, gruppering efter app; afslut, dræb, prioritet.",
+    "ru": "Лёгкий диспетчер задач: все процессы с ЦП и памятью, сортировка, фильтр, группировка по приложениям; завершение, принудительное завершение, приоритет."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "entry": {
+    "qml": "TaskManager.qml"
+  },
+  "requires": {
+    "processes": "^1"
+  },
+  "optional": {
+    "sysstats": "^1"
+  },
+  "panel": {
+    "width": 860,
+    "height": 600,
+    "minWidth": 560,
+    "minHeight": 360
+  }
+}

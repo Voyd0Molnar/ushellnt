@@ -1,0 +1,70 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.keyboard",
+  "name": {
+    "en": "Keyboard",
+    "pl": "Klawiatura",
+    "de": "Tastatur",
+    "da": "Tastatur",
+    "ru": "Клавиатура"
+  },
+  "description": {
+    "en": "Caps Lock while it is on, the keyboard layout with a switch, and a warning before a domain password runs out. Takes no room otherwise.",
+    "pl": "Caps Lock, gdy jest włączony, układ klawiatury z przełącznikiem i ostrzeżenie przed wygaśnięciem hasła domenowego. Poza tym nie zajmuje miejsca.",
+    "de": "Die Feststelltaste, solange sie aktiv ist, die Tastaturbelegung mit Umschalter und eine Warnung, bevor ein Domänenkennwort abläuft. Braucht sonst keinen Platz.",
+    "da": "Caps Lock, mens den er slået til, tastaturlayoutet med et skift og en advarsel, før en domæneadgangskode udløber. Fylder ellers intet.",
+    "ru": "Caps Lock, пока он включён, раскладка с переключателем и предупреждение до истечения доменного пароля. В остальное время не занимает места."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Keyboard.qml"
+  },
+  "requires": {
+    "keyboard": "^1"
+  },
+  "widget": {
+    "glyph": "M3.5 4.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-5a2 2 0 0 1 2 -2zM4.5 7.5h.1M7.5 7.5h.1M10.5 7.5h.1M13.5 7.5h.1M6 10.8h6",
+    "waits": {
+      "en": "Shows with Caps Lock on or a second layout",
+      "pl": "Pokaże się przy Caps Lock lub drugim układzie",
+      "de": "Erscheint bei Feststelltaste oder zweitem Layout",
+      "da": "Vises ved Caps Lock eller et ekstra layout",
+      "ru": "Появится при Caps Lock или второй раскладке"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "showNumLock": {
+      "type": "boolean",
+      "title": {
+        "en": "Say when Num Lock is off",
+        "pl": "Pokazuj, gdy Num Lock jest wyłączony",
+        "de": "Anzeigen, wenn Num aus ist",
+        "da": "Vis, når Num Lock er slået fra",
+        "ru": "Сообщать, когда Num Lock выключен"
+      },
+      "default": false
+    },
+    "warnDays": {
+      "type": "integer",
+      "title": {
+        "en": "Warn this many days before the password runs out",
+        "pl": "Ostrzegaj tyle dni przed wygaśnięciem hasła",
+        "de": "So viele Tage vor Ablauf des Kennworts warnen",
+        "da": "Advar så mange dage, før adgangskoden udløber",
+        "ru": "За сколько дней предупреждать об истечении пароля"
+      },
+      "default": 14
+    }
+  }
+}

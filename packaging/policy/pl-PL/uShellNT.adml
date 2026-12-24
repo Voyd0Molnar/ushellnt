@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                           revision="1.2" schemaVersion="1.0"
+                           xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>µShellNT</displayName>
+  <description>Ustawienia, które administrator nadaje użytkownikom komputera z µShellNT.</description>
+  <resources>
+    <stringTable>
+      <string id="SUPPORTED_uShellNT_0_6">µShellNT 0.6 lub nowszy</string>
+      <string id="SUPPORTED_uShellNT_1_0">µShellNT 1.0 lub nowszy</string>
+      <string id="uShellNT">µShellNT</string>
+      <string id="uShellNT_Help">Powłoka z dokiem i paskiem menu µShellNT odczytuje te ustawienia przy starcie i ponownie kilka sekund po zmianie zasad (gpupdate, Intune), tak samo w wydaniu ze Sklepu Microsoft, jak i w wydaniu z GitHuba.
+
+Każde można ustawić dla komputera (Konfiguracja komputera) albo dla użytkowników (Konfiguracja użytkownika); wartość ustawiona dla komputera ma pierwszeństwo przed tą samą wartością ustawioną dla użytkownika. "ushellnt msg policy" pokazuje, czym kieruje się działająca powłoka.</string>
+
+      <string id="uShellNT_Plugins">Wtyczki</string>
+      <string id="uShellNT_Plugins_Help">Które wtyczki się ładują i czy użytkownicy mogą dodawać własne.</string>
+
+      <string id="LockLayout">Zablokuj układ</string>
+      <string id="LockLayout_Help">Włączone: użytkownicy nie mogą zmieniać swoich pasków - nie ma trybu edycji ani odblokowania układu. Wybory zmieniające układ (w powitaniu i w panelach) są pokazane jako "Ustawione przez organizację".
+
+Wyłączone lub nieskonfigurowane: użytkownicy sami edytują i blokują swój układ.</string>
+
+      <string id="DefaultLayout">Domyślny układ dla nowych użytkowników</string>
+      <string id="DefaultLayout_Help">Plik układu (layout.json wyeksportowany z µShellNT) dla użytkowników, którzy nie mają jeszcze własnego układu. Użytkownicy z własnym układem go zachowują.
+
+Podaj pełną ścieżkę, którą użytkownicy mogą odczytać, np. C:\ProgramData\uShellNT\office-layout.json albo plik w udziale sieciowym. Zmienne środowiskowe, takie jak %ProgramData%, nie są rozwijane.
+
+Nieskonfigurowane: używany jest %ProgramData%\uShellNT\layout.json, jeśli istnieje, a w przeciwnym razie układ wbudowany.
+
+Zmiana działa od następnego uruchomienia powłoki.</string>
+
+      <string id="ForceLayout">Układ dla wszystkich (tylko do odczytu)</string>
+      <string id="ForceLayout_Help">Plik układu, który dostaje każdy użytkownik, niezależnie od własnego układu. Jest tylko do odczytu: układ jest zablokowany, a zmiany użytkownika nie są zapisywane. Własne układy użytkowników zostają i wracają po usunięciu tej zasady.
+
+Podaj pełną ścieżkę, którą użytkownicy mogą odczytać, np. \\serwer\udział\uShellNT\layout.json. Przy każdym starcie plik jest kopiowany do folderu stanu użytkownika; gdy nie da się go odczytać (udział jest niedostępny albo odczyt trwa dłużej niż 5 sekund), używana jest ostatnia kopia, a bez kopii własny układ użytkownika. Użytkownik dowiaduje się o tym raz.
+
+Zmiana działa od następnego uruchomienia powłoki.</string>
+
+      <string id="Settings">Zablokowane ustawienia (JSON)</string>
+      <string id="Settings_Help">Wartości układu, które mają pierwszeństwo przed ustawieniami użytkownika i których nie można zmienić, jako jeden obiekt JSON. Nigdy nie są zapisywane w układzie użytkownika, więc znikają po usunięciu zasady. Gdy ustawia je i zasada komputera, i zasada użytkownika, klucze są łączone, a te z zasady komputera mają pierwszeństwo.
+
+Przykłady:
+{"theme": "ushellnt.theme.liquid", "accent": "#0063b1"}
+{"replaceTaskbar": true, "language": "pl", "offerOtherScreens": false}
+
+Tryb kiosku (tylko wymienione aplikacje, wyjście wymaga kodu; "code" to skrót kodu z solą, pbkdf2-sha256$...; polecenia PowerShell, które go tworzą, są w docs/deployment.md):
+{"kiosk": {"apps": ["Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"], "code": "&lt;skrót&gt;", "resetAt": "03:00", "resetAfterIdle": 600}}
+
+Samych pasków ("surfaces") nie da się tu ustawić: użyj domyślnego układu i zablokuj go albo układu dla wszystkich.
+
+Tekst, który nie jest obiektem JSON, jest pomijany, a powłoka zapisuje to w swoim dzienniku.</string>
+
+      <string id="DisableWelcome">Nie otwieraj powitania samoczynnie</string>
+      <string id="DisableWelcome_Help">Włączone: okno powitania nie otwiera się przy pierwszym starcie użytkownika. Nadal można je otworzyć z menu paska albo poleceniem "ushellnt msg welcome".
+
+Wyłączone lub nieskonfigurowane: otwiera się raz, przy pierwszym starcie użytkownika bez własnego układu.</string>
+
+      <string id="UpdateWhenLocked">Uruchamiaj ponownie dla aktualizacji, gdy sesja jest zablokowana</string>
+      <string id="UpdateWhenLocked_Help">Tylko wydanie ze Sklepu Microsoft (wydanie z GitHuba aktualizuje się ręcznie).
+
+Włączone: gdy aktualizacja jest pobrana, powłoka uruchamia się w niej ponownie, kiedy sesja jest zablokowana (nigdy w trybie kiosku).
+
+Wyłączone: aktualizacja czeka do następnego startu powłoki albo do ponownego uruchomienia jej przez użytkownika.
+
+Nieskonfigurowane: decyduje każdy użytkownik (włączone, chyba że to wyłączy).</string>
+
+      <string id="DisablePlugins">Wyłącz wtyczki</string>
+      <string id="DisablePlugins_Help">Identyfikatory wtyczek, po jednym w wierszu, które nie są ładowane i których nie można zainstalować, np.:
+
+ushellnt.panel.getapps
+ushellnt.panel.tasks
+
+Gdy ustawia je i zasada komputera, i zasada użytkownika, obowiązują obie listy. "ushellnt msg plugins" wypisuje identyfikatory.</string>
+
+      <string id="AllowPlugins">Zezwalaj tylko na te wtyczki</string>
+      <string id="AllowPlugins_Help">Identyfikatory wtyczek, po jednym w wierszu: jedyne wtyczki spoza µShellNT, które się ładują i które można zainstalować. Nie dotyczy to wtyczek dołączonych do µShellNT (identyfikatory zaczynające się od "ushellnt."); te wyłącza się zasadą "Wyłącz wtyczki".
+
+Nieskonfigurowane: ładuje się każda wtyczka zainstalowana przez użytkownika.</string>
+
+      <string id="DisablePluginInstall">Nie pozwalaj użytkownikom dodawać wtyczek</string>
+      <string id="DisablePluginInstall_Help">Włączone: lista wtyczek nie ma sposobu dodania wtyczki, a "ushellnt install" odmawia. Zainstalowane już wtyczki nadal się ładują (o ile inne zasady wtyczek ich nie wyłączają) i nadal można je usunąć.
+
+Wyłączone lub nieskonfigurowane: użytkownicy mogą dodawać wtyczki z plików na swoim komputerze.</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="DefaultLayout">
+        <textBox refId="DefaultLayout">
+          <label>Plik układu:</label>
+        </textBox>
+      </presentation>
+      <presentation id="ForceLayout">
+        <textBox refId="ForceLayout">
+          <label>Plik układu:</label>
+        </textBox>
+      </presentation>
+      <presentation id="Settings">
+        <textBox refId="Settings">
+          <label>JSON:</label>
+        </textBox>
+      </presentation>
+      <presentation id="DisablePlugins">
+        <multiTextBox refId="DisablePlugins">Identyfikatory wtyczek, po jednym w wierszu:</multiTextBox>
+      </presentation>
+      <presentation id="AllowPlugins">
+        <multiTextBox refId="AllowPlugins">Identyfikatory wtyczek, po jednym w wierszu:</multiTextBox>
+      </presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

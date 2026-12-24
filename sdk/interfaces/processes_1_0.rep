@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "processes", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// Every running process, for a task manager. The list is kept up to date
+// (every `interval` ms) only while a consumer asked for "list"
+// (setInterest), so it costs nothing when no task manager is open.
+// Numbers the provider may not read (another user's process) are -1.
+
+#include <QtCore>
+
+class ProcessesV1_0
+{
+    // Every process, sorted by pid, as a list of maps - the whole list is
+    // sent again every `interval` ms (about 30 kB for 300 processes). A
+    // MODEL sent one message per changed value and crashed the replica
+    // under that load (Qt 6.12, 2026-12-02).
+    //   pid        quint64
+    //   parentPid  quint64
+    //   name       QString  "chrome", "explorer" (no ".exe")
+    //   path       QString  full path of the executable, "" if not readable
+    //   user       QString  owner's account name, "" if not readable
+    //   cpu        double   0..1 of the whole machine, over the last interval
+    //   memory     qint64   bytes: private working set (Windows), RSS (Linux)
+    //   threads    int
+    //   elevated   bool     runs as administrator / root
+    PROP(QVariantList processes READONLY);
+
+    PROP(int interval = 2000 READONLY);   // ms between updates
+    PROP(int count = 0 READONLY);         // entries in `processes`
+    // True while somebody asked for "list" and the rows are kept up to
+    // date; when it turns false the list stays as it was (stale).
+    PROP(bool watching = false READONLY);
+
+    // Asks the process to quit, as closing its windows would (Windows:
+    // WM_CLOSE to its windows; Linux: SIGTERM).
+    SLOT(void end(quint64 pid));
+    // Ends it at once (TerminateProcess / SIGKILL).
+    SLOT(void kill(quint64 pid));
+    // -2 low, -1 below normal, 0 normal, 1 above normal, 2 high.
+    SLOT(void setPriority(quint64 pid, int priority));
+    // Shows the executable in the file manager.
+    SLOT(void reveal(quint64 pid));
+
+    // An action that did not work (often: access denied for an elevated
+    // or another user's process).
+    SIGNAL(failed(quint64 pid, QString action, QString reason));
+
+    // Groups a consumer needs: "list". The core calls this.
+    SLOT(void setInterest(QString consumerId, QStringList groups));
+};

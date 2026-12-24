@@ -1,0 +1,43 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.workspaces",
+  "name": {
+    "en": "Workspaces",
+    "pl": "Pulpity",
+    "de": "Arbeitsbereiche",
+    "da": "Arbejdsområder",
+    "ru": "Рабочие столы"
+  },
+  "description": {
+    "en": "Virtual desktops or a tiling manager's workspaces: Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway and i3.",
+    "pl": "Pulpity wirtualne albo obszary robocze menedżera kafelkowego: Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway i i3.",
+    "de": "Virtuelle Desktops oder die Arbeitsbereiche eines Kachel-Managers: Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway und i3.",
+    "da": "Virtuelle skriveborde eller arbejdsområder fra et program, der lægger vinduer i felter: Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway og i3.",
+    "ru": "Виртуальные рабочие столы или рабочие области тайлового менеджера: Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway и i3."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_workspaces"
+  },
+  "provides": [
+    {
+      "service": "workspaces",
+      "version": "1.0",
+      "priority": 100
+    }
+  ],
+  "permissions": {
+    "processes": true
+  }
+}

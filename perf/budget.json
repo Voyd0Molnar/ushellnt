@@ -1,0 +1,15 @@
+{
+  "about": "Targets checked with tools/compare-measurements.py --budget against runs of tools/measure-windows.ps1 (method: docs/lightness.md). Targets, not claims: only measured numbers are claimed. Each run is checked on its own (a claim uses the worst run). A limit that is a string is not set yet.",
+  "rules": [
+    {
+      "subject": "uShellNT",
+      "limits": {
+        "cpuPercent.mean": 0.5,
+        "cpuPercent.p95": 2.0,
+        "privateGrowthPercent": 5.0,
+        "privateMB.median": "to be set after the first measurement",
+        "workingSetMB.median": "to be set after the first measurement"
+      }
+    }
+  ]
+}

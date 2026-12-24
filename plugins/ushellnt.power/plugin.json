@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.power",
+  "name": {
+    "en": "Power",
+    "pl": "Zasilanie",
+    "de": "Energie",
+    "da": "Strøm",
+    "ru": "Питание"
+  },
+  "description": {
+    "en": "The battery, the power source and battery saver.",
+    "pl": "Bateria, źródło zasilania i oszczędzanie baterii.",
+    "de": "Der Akku, die Stromquelle und der Stromsparmodus.",
+    "da": "Batteriet, strømkilden og batterisparetilstand.",
+    "ru": "Батарея, источник питания и экономия заряда."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_power"
+  },
+  "provides": [
+    {
+      "service": "power",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

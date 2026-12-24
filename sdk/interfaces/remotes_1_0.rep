@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "remotes", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// Places to connect to, for the command palette: the hosts of the user's
+// SSH config, saved Remote Desktop (.rdp) files, WSL distributions and
+// Docker containers, with their state.
+
+#include <QtCore>
+
+class RemotesV1_0
+{
+    // Everything found, as a whole list, by kind then name:
+    //   id      QString  "ssh:<host>", "rdp:<file path>", "wsl:<name>", "docker:<name>"
+    //   kind    QString  "ssh", "rdp", "wsl" or "docker"
+    //   name    QString  what to show
+    //   detail  QString  user@host:port, the .rdp's address, the image, ...
+    //   state   QString  "running", "stopped", or "" where it does not apply
+    PROP(QVariantList hosts READONLY);
+
+    // Connects: a terminal with ssh / wsl / a shell in the container (a
+    // stopped container is started first), Remote Desktop with the file.
+    SLOT(void open(QString id));
+    // Looks again now (the palette asks when it opens; otherwise every minute).
+    SLOT(void refresh());
+};

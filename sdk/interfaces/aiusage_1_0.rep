@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "aiusage", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// How much of the AI services the user pays for went into this month:
+// tokens (and cost, when it can be told) per service and model, and how
+// much of a plan's limit is left. Read from the services' local usage logs
+// or, with an API key the user gave, from the service. Never the prompts
+// or the answers: only the counts.
+
+#include <QtCore>
+
+class AiUsageV1_0
+{
+    // One row per service and model with use this month, the most used
+    // first, as a whole list:
+    //   id                QString  "<service>:<model>"
+    //   service           QString  "claude-code", "openai", ...
+    //   name              QString  the service, as people call it
+    //   model             QString  the model, as the service names it
+    //   inputTokens       qint64   sent, not counting the cache
+    //   outputTokens      qint64   received
+    //   cacheReadTokens   qint64   read from the service's prompt cache
+    //   cacheWriteTokens  qint64   written to it
+    //   requests          int      answers counted
+    //   cost              double   in US dollars; -1 when it cannot be told
+    //   lastUsed          QDateTime the latest answer
+    //   limit             double   a plan's limit in the unit of "used"; 0 when unknown
+    //   used              double   how much of that limit is used
+    //   unit              QString  what limit and used count: "tokens", "usd", "requests" or ""
+    //   resetsAt          QDateTime when the limit starts again; invalid when unknown
+    //   state             QString  "ok", "needs-key" (a service the user named, no key yet)
+    //                              or "error" (could not be read; detail says why)
+    //   detail            QString  "" or what went wrong
+    PROP(QVariantList usage READONLY);
+    // The month counted, "2026-12" (local time).
+    PROP(QString month READONLY);
+    // When the logs were last read; invalid until the first time.
+    PROP(QDateTime updatedAt READONLY);
+
+    // Reads again now (the widget asks when its card opens; otherwise every
+    // five minutes).
+    SLOT(void refresh());
+};

@@ -1,0 +1,4 @@
+{ "screens": [
+  { "name": "left",  "x": 0,    "y": 0, "width": 1920, "height": 1080, "logicalDpi": 96, "dpr": 1 },
+  { "name": "right", "x": 1920, "y": 0, "width": 1707, "height": 960,  "logicalDpi": 96, "dpr": 1.5 }
+] }

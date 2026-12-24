@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "test.mock",
+  "name": "Mock windows, apps, audio, media, power and tray",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "provider",
+  "entry": { "library": "ushellnt_test_mock" },
+  "provides": [
+    { "service": "windows", "version": "1.7", "priority": 1000 },
+    { "service": "apps", "version": "1.0", "priority": 1000 },
+    { "service": "audio", "version": "1.2", "priority": 1000 },
+    { "service": "media", "version": "1.0", "priority": 1000 },
+    { "service": "brightness", "version": "1.0", "priority": 1000 },
+    { "service": "power", "version": "1.0", "priority": 1000 },
+    { "service": "tray", "version": "1.1", "priority": 1000 }
+  ]
+}

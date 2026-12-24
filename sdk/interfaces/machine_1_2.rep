@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "machine", version 1.2 (frozen from the first release on: a later minor version is a new file).
+//
+// 1.1 (this machine at a glance, for the help desk on the phone and the
+// administrator on a remote session: 1.0 plus the model, the build, when
+// the user signed in, gateways, DNS servers, why a restart waits) plus the
+// sign-in before this one - "was that me?" when it was not.
+
+#include <QtCore>
+
+class MachineV1_2
+{
+    PROP(QString hostName READONLY);
+    // The signed-in user ("DOMAIN\name" in a domain).
+    PROP(QString userName READONLY);
+    // The domain the machine is joined to, or its workgroup; empty if neither.
+    PROP(QString domain READONLY);
+    // True when `domain` is a domain, false for a workgroup.
+    PROP(bool domainJoined = false READONLY);
+    // The addresses of the network interfaces that are up (no loopback),
+    // IPv4 first: "192.168.1.20", "fe80::1".
+    PROP(QStringList addresses READONLY);
+    // "Windows 11 Pro 24H2 (build 26100.2605)", "Arch Linux (6.12.1-arch1-1)".
+    PROP(QString osName READONLY);
+    // When it started, ms since the epoch.
+    PROP(qint64 bootTime = 0 READONLY);
+    // An update or install waits for a restart.
+    PROP(bool rebootPending = false READONLY);
+    // The user is on a remote session (Remote Desktop; SSH or xrdp on Linux).
+    PROP(bool remoteSession = false READONLY);
+
+    // Read everything again now (it is read every minute anyway).
+    SLOT(void refresh());
+
+    // --- 1.1 ---------------------------------------------------------------
+
+    // The maker and model: "LENOVO ThinkPad T495", "QEMU Standard PC"; empty
+    // when the firmware does not say.
+    PROP(QString model READONLY);
+    // The system's build alone, to compare: "26100.2605", "6.12.1-arch1-1"
+    // (the kernel on Linux).
+    PROP(QString osBuild READONLY);
+    // When the signed-in user's session began, ms since the epoch; 0 when
+    // not known.
+    PROP(qint64 logonTime = 0 READONLY);
+    // The default gateways, IPv4 first: "192.168.1.1".
+    PROP(QStringList gateways READONLY);
+    // The DNS servers in use: "192.168.1.1", "2001:db8::53".
+    PROP(QStringList dnsServers READONLY);
+    // Why a restart waits, short and plain, empty when none does:
+    // "Windows Update", "Component servicing", "Kernel updated",
+    // "Packages: linux, systemd". Empty when rebootPending is false.
+    PROP(QStringList rebootReasons READONLY);
+
+    // --- 1.2 ---------------------------------------------------------------
+
+    // The user's sign-in before the current one, ms since the epoch; 0 when
+    // the system does not say (Windows tells it when the "previous logons"
+    // policy is on).
+    PROP(qint64 lastLogonTime = 0 READONLY);
+    // Where it came from: a remote address or host ("192.168.1.7"), or the
+    // local terminal ("tty2"); empty when not known.
+    PROP(QString lastLogonFrom READONLY);
+};

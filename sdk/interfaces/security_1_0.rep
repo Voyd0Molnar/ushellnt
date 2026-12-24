@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "security", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The machine's security at a glance: protection against malware, the
+// firewall, the system disk's encryption, updates waiting. Read only: the
+// system's own tools change them (openSettings).
+
+#include <QtCore>
+
+class SecurityV1_0
+{
+    // One row per check, in this order:
+    //   id      QString  "antivirus", "firewall", "encryption", "updates"
+    //   state   QString  "ok", "warning" (works but needs a look: out of date,
+    //                    updates waiting), "off" (not protected), "unknown"
+    //   detail  QString  what was found: "Microsoft Defender, up to date",
+    //                    "on for every network", "BitLocker on C:", "3 updates waiting"
+    PROP(QVariantList checks READONLY);
+
+    // Read everything again now (it is read every 10 minutes; updates
+    // every few hours, as asking for them takes a while).
+    SLOT(void refresh());
+    // Opens the system's own page for that check.
+    SLOT(void openSettings(QString id));
+};

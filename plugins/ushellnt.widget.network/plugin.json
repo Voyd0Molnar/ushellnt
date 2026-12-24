@@ -1,0 +1,62 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.network",
+  "name": {
+    "en": "Network",
+    "pl": "Sieć",
+    "de": "Netzwerk",
+    "da": "Netværk",
+    "ru": "Сеть"
+  },
+  "description": {
+    "en": "The connection: Wi-Fi bars or wired, limited or metered; a click shows the Wi-Fi and Bluetooth switches and joins a Wi-Fi network (a new secured one in Windows' own list).",
+    "pl": "Połączenie: kreski Wi-Fi albo kabel, ograniczone lub taryfowe; kliknięcie pokazuje przełączniki Wi-Fi i Bluetooth i łączy z siecią Wi-Fi (nową zabezpieczoną w liście samego Windows).",
+    "de": "Die Verbindung: WLAN-Balken oder Kabel, eingeschränkt oder getaktet; ein Klick zeigt die Schalter für WLAN und Bluetooth und verbindet mit einem WLAN (einem neuen gesicherten in der Liste von Windows).",
+    "da": "Forbindelsen: Wi-Fi-streger eller kabel, begrænset eller forbrugsafregnet; et klik viser kontakterne for Wi-Fi og Bluetooth og opretter forbindelse til et Wi-Fi-netværk (et nyt sikret på Windows' egen liste).",
+    "ru": "Подключение: уровень Wi-Fi или кабель, ограниченное или лимитное; щелчок показывает переключатели Wi-Fi и Bluetooth и подключает к сети Wi-Fi (к новой защищённой — в списке самой Windows)."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Network.qml"
+  },
+  "requires": {
+    "network": "^1"
+  },
+  "permissions": {
+    "launch": true
+  },
+  "widget": {
+    "glyph": "M1 6.5a11 11 0 0 1 16 0M4 10a6.5 6.5 0 0 1 10 0M8 13.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z",
+    "waits": {
+      "en": "Waiting for the state of the network",
+      "pl": "Czeka na stan sieci",
+      "de": "Wartet auf den Netzwerkstatus",
+      "da": "Venter på netværkets tilstand",
+      "ru": "Ожидает состояния сети"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "showName": {
+      "type": "boolean",
+      "title": {
+        "en": "Show the network's name",
+        "pl": "Pokazuj nazwę sieci",
+        "de": "Netzwerknamen anzeigen",
+        "da": "Vis netværkets navn",
+        "ru": "Показывать имя сети"
+      },
+      "default": false
+    }
+  }
+}

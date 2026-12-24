@@ -1,0 +1,42 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.getapps",
+  "name": {
+    "en": "Get apps",
+    "pl": "Pobierz aplikacje",
+    "de": "Apps holen",
+    "da": "Hent apps",
+    "ru": "Получить приложения"
+  },
+  "description": {
+    "en": "Find and install apps with winget: categories, search, the app's publisher and description, what is installed (by winget, or found in the Start menu) or has an update, the installed app's own icon, one Install, Update or Open button, progress.",
+    "pl": "Szukanie i instalowanie aplikacji przez winget: kategorie, wyszukiwarka, wydawca i opis, co jest zainstalowane (przez winget lub w menu Start), a co ma aktualizację, ikona aplikacji, jeden przycisk Zainstaluj, Aktualizuj lub Otwórz, postęp.",
+    "de": "Apps mit winget finden und installieren: Kategorien, Suche, Herausgeber und Beschreibung, was installiert ist (mit winget oder im Startmenü gefunden) oder ein Update hat, das Symbol der installierten App, eine Schaltfläche zum Installieren, Aktualisieren oder Öffnen, der Fortschritt.",
+    "da": "Find og installér apps med winget: kategorier, søgning, udgiver og beskrivelse, hvad der er installeret (med winget eller fundet i menuen Start) eller har en opdatering, den installerede apps ikon, én knap til at installere, opdatere eller åbne, og status.",
+    "ru": "Поиск и установка приложений через winget: категории, поиск, издатель и описание, что установлено (через winget или найдено в меню «Пуск») и что можно обновить, значок приложения, одна кнопка «Установить», «Обновить» или «Открыть», ход установки."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "entry": {
+    "qml": "GetApps.qml"
+  },
+  "optional": {
+    "apps": "^1"
+  },
+  "permissions": {
+    "processes": true,
+    "launch": true
+  },
+  "panel": {
+    "width": 760,
+    "height": 560,
+    "minWidth": 520,
+    "minHeight": 360
+  }
+}

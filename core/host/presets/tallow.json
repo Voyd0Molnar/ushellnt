@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "Tallow",
+    "pl": "Łojówka",
+    "de": "Tallow",
+    "da": "Tallow",
+    "ru": "Tallow"
+  },
+  "description": {
+    "en": "Candlelight for the evening: warm, little blue, an amber accent, dimmed glass.",
+    "pl": "Światło świecy na wieczór: ciepło, mało niebieskiego, bursztynowy akcent, przygaszone szkło.",
+    "de": "Kerzenlicht für den Abend: warm, wenig Blau, ein bernsteinfarbener Akzent, gedämpftes Glas.",
+    "da": "Stearinlys til aftenen: varmt, lidt blåt, en ravgul accentfarve og dæmpet glas.",
+    "ru": "Свет свечи на вечер: тепло, мало синего, янтарный акцент, приглушённое стекло."
+  },
+  "parts": {
+    "look": {
+      "theme": "ushellnt.theme.tallow",
+      "glassTint": 0.6
+    }
+  }
+}

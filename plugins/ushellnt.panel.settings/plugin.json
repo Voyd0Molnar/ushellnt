@@ -1,0 +1,41 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.settings",
+  "name": {
+    "en": "µShellNT Settings",
+    "pl": "Ustawienia µShellNT",
+    "de": "µShellNT-Einstellungen",
+    "da": "Indstillinger for µShellNT",
+    "ru": "Параметры µShellNT"
+  },
+  "description": {
+    "en": "Everything µShellNT can change, in one window: the look, the bars, the dock, Start, widgets, keys and modes, Windows, plugins. Search finds single settings.",
+    "pl": "Wszystko, co µShellNT pozwala zmienić, w jednym oknie: wygląd, paski, dok, Start, widżety, klawisze i tryby, Windows, wtyczki. Wyszukiwarka znajduje pojedyncze ustawienia.",
+    "de": "Alles, was sich an µShellNT ändern lässt, in einem Fenster: Aussehen, Leisten, Dock, Start, Widgets, Tasten und Modi, Windows, Plugins. Die Suche findet einzelne Einstellungen.",
+    "da": "Alt, hvad µShellNT kan ændre, i ét vindue: udseendet, bjælkerne, docken, Start, widgets, taster og tilstande, Windows, plugins. Søgningen finder enkelte indstillinger.",
+    "ru": "Всё, что можно изменить в µShellNT, в одном окне: вид, панели, док, «Пуск», виджеты, клавиши и режимы, Windows, плагины. Поиск находит отдельные параметры."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "optional": {
+    "apps": "^1"
+  },
+  "permissions": {
+    "launch": true
+  },
+  "entry": {
+    "qml": "Settings.qml"
+  },
+  "panel": {
+    "width": 960,
+    "height": 640,
+    "minWidth": 720,
+    "minHeight": 480
+  }
+}

@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "apps", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The user's pinned apps and the installed apps. appId is the same as in
+// windows/1 (see sdk/interfaces/README.md), so a pinned app and its open
+// windows match; launching goes through windows/1 launch().
+//
+// Pins belong to the user, not to one widget: every dock on every monitor
+// shows the same pins.
+
+#include <QtCore>
+
+class AppsV1_0
+{
+    // Pinned apps, in the user's order.
+    //   appId    QString
+    //   name     QString  display name
+    //   iconUrl  QUrl     file: URL of a 128 px icon in the provider's cache
+    MODEL pinned(appId, name, iconUrl)
+
+    // Every app in the Start menu, by name. Filled only while a consumer
+    // asked for "installed" (setInterest): listing them takes a while.
+    MODEL installed(appId, name, iconUrl)
+
+    // Pins appId at position index (-1 = at the end); moves it if pinned.
+    SLOT(void pin(QString appId, int index));
+    SLOT(void unpin(QString appId));
+
+    // Groups a consumer needs: "installed". The core calls this.
+    SLOT(void setInterest(QString consumerId, QStringList groups));
+};

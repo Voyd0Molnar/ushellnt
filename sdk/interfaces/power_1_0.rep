@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "power", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The battery and the power source. Several batteries count as one, as
+// Windows shows them. Peripherals' batteries (mice, headsets) are not here.
+
+#include <QtCore>
+
+class PowerV1_0
+{
+    PROP(bool hasBattery = false READONLY);
+    PROP(int batteryPercent = -1 READONLY);    // 0..100, -1 unknown
+    PROP(bool charging = false READONLY);
+    PROP(bool pluggedIn = false READONLY);     // on mains power
+    // While discharging: until empty; while charging: until full. -1 unknown.
+    PROP(int secondsLeft = -1 READONLY);
+    PROP(bool batterySaver = false READONLY);  // Windows battery saver / energy saver
+};

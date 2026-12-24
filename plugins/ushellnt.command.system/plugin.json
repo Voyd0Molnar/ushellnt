@@ -1,0 +1,32 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.command.system",
+  "name": {
+    "en": "System commands",
+    "pl": "Polecenia systemowe",
+    "de": "Systembefehle",
+    "da": "Systemkommandoer",
+    "ru": "Системные команды"
+  },
+  "description": {
+    "en": "Commands for the search: free space on the drives and flushing the DNS cache, in the background with a notification at the end, and copying the version information.",
+    "pl": "Polecenia w palecie: wolne miejsce na dyskach i czyszczenie pamięci DNS (w tle, z powiadomieniem o wyniku) oraz kopiowanie informacji o wersji.",
+    "de": "Befehle für die Suche: freier Speicher auf den Laufwerken und das Leeren des DNS-Caches (im Hintergrund, mit einer Meldung am Ende) sowie das Kopieren der Versionsangaben.",
+    "da": "Kommandoer til søgningen: ledig plads på drevene og tømning af DNS-cachen (i baggrunden, med besked om resultatet) og kopiering af versionsoplysninger.",
+    "ru": "Команды для поиска: свободное место на дисках и очистка кэша DNS (в фоне, с сообщением о результате), а также копирование сведений о версии."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "command",
+  "entry": {
+    "qml": "Commands.qml"
+  },
+  "permissions": {
+    "processes": true
+  }
+}

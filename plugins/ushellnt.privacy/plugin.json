@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.privacy",
+  "name": {
+    "en": "Privacy",
+    "pl": "Prywatność",
+    "de": "Datenschutz",
+    "da": "Beskyttelse af personlige oplysninger",
+    "ru": "Конфиденциальность"
+  },
+  "description": {
+    "en": "Which apps use the microphone, the camera or the location right now.",
+    "pl": "Które aplikacje używają teraz mikrofonu, kamery lub położenia.",
+    "de": "Welche Apps gerade Mikrofon, Kamera oder Standort verwenden.",
+    "da": "Hvilke apps der bruger mikrofonen, kameraet eller placeringen lige nu.",
+    "ru": "Какие приложения сейчас используют микрофон, камеру или местоположение."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_privacy"
+  },
+  "provides": [
+    {
+      "service": "privacy",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

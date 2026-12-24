@@ -1,0 +1,59 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.privacy",
+  "name": {
+    "en": "Privacy indicators",
+    "pl": "Wskaźniki prywatności",
+    "de": "Datenschutzanzeigen",
+    "da": "Indikatorer for mikrofon og kamera",
+    "ru": "Индикаторы конфиденциальности"
+  },
+  "description": {
+    "en": "Shows when an app uses the microphone, the camera or the location, and which one. Takes no room otherwise.",
+    "pl": "Pokazuje, że aplikacja używa mikrofonu, kamery lub położenia, i która to aplikacja. Poza tym nie zajmuje miejsca.",
+    "de": "Zeigt, wenn eine App Mikrofon, Kamera oder Standort verwendet, und welche. Braucht sonst keinen Platz.",
+    "da": "Viser, når en app bruger mikrofonen, kameraet eller placeringen, og hvilken. Fylder ellers intet.",
+    "ru": "Показывает, когда приложение использует микрофон, камеру или местоположение, и какое именно. В остальное время не занимает места."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Privacy.qml"
+  },
+  "requires": {
+    "privacy": "^1"
+  },
+  "widget": {
+    "glyph": "M1.5 9C3.5 5.5 6 4 9 4s5.5 1.5 7.5 5c-2 3.5-4.5 5-7.5 5S3.5 12.5 1.5 9zM6.8 9a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0z",
+    "waits": {
+      "en": "Shows when an app uses the microphone, camera or location",
+      "pl": "Pokaże się, gdy aplikacja użyje mikrofonu, kamery lub położenia",
+      "de": "Erscheint, wenn eine App Mikrofon, Kamera oder Standort nutzt",
+      "da": "Vises, når en app bruger mikrofon, kamera eller placering",
+      "ru": "Появится, когда приложение использует микрофон, камеру или геопозицию"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "showNames": {
+      "type": "boolean",
+      "title": {
+        "en": "Show the app's name next to the dot",
+        "pl": "Pokazuj nazwę aplikacji obok kropki",
+        "de": "App-Namen neben dem Punkt anzeigen",
+        "da": "Vis appens navn ved siden af prikken",
+        "ru": "Показывать имя приложения рядом с точкой"
+      },
+      "default": false
+    }
+  }
+}

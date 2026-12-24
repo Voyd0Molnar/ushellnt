@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "Islands",
+    "pl": "Wyspy",
+    "de": "Inseln",
+    "da": "Øer",
+    "ru": "Острова"
+  },
+  "description": {
+    "en": "Separate floating capsules for Start, apps and status.",
+    "pl": "Osobne, unoszące się kapsuły na Start, aplikacje i stan.",
+    "de": "Getrennte schwebende Kapseln für Start, Apps und Status.",
+    "da": "Adskilte svævende kapsler til Start, apps og status.",
+    "ru": "Отдельные парящие капсулы для «Пуска», приложений и состояния."
+  },
+  "parts": {
+    "bars": {
+      "surfaces": [
+        {
+          "plugin": "ushellnt.dock",
+          "edge": "bottom",
+          "screens": "all",
+          "mode": "reserve",
+          "slots": {
+            "center": [
+              {
+                "plugin": "ushellnt.widget.apps",
+                "size": "8x1"
+              }
+            ],
+            "end": [
+              {
+                "plugin": "ushellnt.widget.sysmon"
+              },
+              {
+                "plugin": "ushellnt.widget.privacy"
+              },
+              {
+                "plugin": "ushellnt.widget.tray",
+                "size": "2x1"
+              },
+              {
+                "plugin": "ushellnt.widget.volume"
+              },
+              {
+                "plugin": "ushellnt.widget.battery"
+              },
+              {
+                "plugin": "ushellnt.widget.clock"
+              }
+            ]
+          },
+          "settings": {
+            "style": "islands"
+          }
+        }
+      ]
+    }
+  }
+}

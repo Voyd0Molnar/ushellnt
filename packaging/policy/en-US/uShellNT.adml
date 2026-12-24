@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                           revision="1.2" schemaVersion="1.0"
+                           xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>µShellNT</displayName>
+  <description>Settings an administrator sets for the users of a computer running µShellNT.</description>
+  <resources>
+    <stringTable>
+      <string id="SUPPORTED_uShellNT_0_6">µShellNT 0.6 or later</string>
+      <string id="SUPPORTED_uShellNT_1_0">µShellNT 1.0 or later</string>
+      <string id="uShellNT">µShellNT</string>
+      <string id="uShellNT_Help">The dock and menu bar shell µShellNT reads these settings when it starts and again a few seconds after a policy changes (gpupdate, Intune), in the Microsoft Store edition and the GitHub edition alike.
+
+Each one can be set for the computer (Computer Configuration) or for users (User Configuration); a value set for the computer wins over the same value set for a user. "ushellnt msg policy" says what the running shell goes by.</string>
+
+      <string id="uShellNT_Plugins">Plugins</string>
+      <string id="uShellNT_Plugins_Help">Which plugins load, and whether users can add their own.</string>
+
+      <string id="LockLayout">Lock the layout</string>
+      <string id="LockLayout_Help">Enabled: users cannot change their bars - there is no edit mode and no way to unlock the layout. Choices that change the layout (the welcome's, the panels') are shown as "Set by your organisation".
+
+Disabled or not configured: users can edit and lock their layout themselves.</string>
+
+      <string id="DefaultLayout">Default layout for new users</string>
+      <string id="DefaultLayout_Help">The layout file (a layout.json exported from µShellNT) given to users who have no layout of their own yet. Users who already have a layout keep it.
+
+Give a full path the users can read, for example C:\ProgramData\uShellNT\office-layout.json or a file on a share. Environment variables such as %ProgramData% are not expanded.
+
+Not configured: %ProgramData%\uShellNT\layout.json is used when it exists, otherwise the built-in layout.
+
+A change takes effect the next time the shell starts.</string>
+
+      <string id="ForceLayout">Layout for everyone (read only)</string>
+      <string id="ForceLayout_Help">The layout file every user gets, whatever layout of their own they have. It is read only: the layout is locked and nothing the user changes is saved. Users' own layouts are kept and come back when this policy is removed.
+
+Give a full path the users can read, for example \\server\share\uShellNT\layout.json. Each start copies it to the user's state folder; when the file cannot be read (the share is offline, or it takes more than 5 seconds), the last copy is used, and with no copy yet the user's own layout. The user is told once.
+
+A change takes effect the next time the shell starts.</string>
+
+      <string id="Settings">Locked settings (JSON)</string>
+      <string id="Settings_Help">Layout values that win over each user's and cannot be changed, as one JSON object. They are never saved in the user's layout, so they go away when the policy is removed. Where a computer and a user policy both set this, their keys are combined and the computer's win.
+
+Examples:
+{"theme": "ushellnt.theme.liquid", "accent": "#0063b1"}
+{"replaceTaskbar": true, "language": "pl", "offerOtherScreens": false}
+
+Kiosk mode (only the listed apps, leaving needs the code; "code" is a salted hash of the code, pbkdf2-sha256$...; docs/deployment.md has the PowerShell lines that make one):
+{"kiosk": {"apps": ["Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"], "code": "&lt;hash&gt;", "resetAt": "03:00", "resetAfterIdle": 600}}
+
+The bars themselves ("surfaces") cannot be set here: use a default layout and lock it, or a layout for everyone.
+
+Text that is not a JSON object is left out, and the shell writes so in its log.</string>
+
+      <string id="DisableWelcome">Do not open the welcome by itself</string>
+      <string id="DisableWelcome_Help">Enabled: the welcome window does not open at a user's first start. It can still be opened from the bar's menu or with "ushellnt msg welcome".
+
+Disabled or not configured: it opens once, at the first start of a user with no layout of their own.</string>
+
+      <string id="UpdateWhenLocked">Restart for updates while the session is locked</string>
+      <string id="UpdateWhenLocked_Help">The Microsoft Store edition only (the GitHub edition is updated by hand).
+
+Enabled: when an update has been downloaded, the shell restarts into it while the session is locked (never in kiosk mode).
+
+Disabled: the update waits until the shell next starts, or until the user restarts it.
+
+Not configured: each user decides (on unless they turned it off).</string>
+
+      <string id="DisablePlugins">Turn off plugins</string>
+      <string id="DisablePlugins_Help">Plugin ids, one per line, that are not loaded and cannot be installed, for example:
+
+ushellnt.panel.getapps
+ushellnt.panel.tasks
+
+Where a computer and a user policy both set this, both lists apply. "ushellnt msg plugins" lists the ids.</string>
+
+      <string id="AllowPlugins">Allow only these plugins</string>
+      <string id="AllowPlugins_Help">Plugin ids, one per line: the only plugins not shipped with µShellNT that load or can be installed. The plugins that come with µShellNT (ids beginning with "ushellnt.") are not affected; turn those off with "Turn off plugins".
+
+Not configured: any plugin a user installs loads.</string>
+
+      <string id="DisablePluginInstall">Do not let users add plugins</string>
+      <string id="DisablePluginInstall_Help">Enabled: the plugin list has no way to add a plugin, and "ushellnt install" refuses. Plugins already installed still load (unless turned off or not allowed by the other plugin policies) and can still be removed.
+
+Disabled or not configured: users can add plugins from files on their computer.</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="DefaultLayout">
+        <textBox refId="DefaultLayout">
+          <label>Layout file:</label>
+        </textBox>
+      </presentation>
+      <presentation id="ForceLayout">
+        <textBox refId="ForceLayout">
+          <label>Layout file:</label>
+        </textBox>
+      </presentation>
+      <presentation id="Settings">
+        <textBox refId="Settings">
+          <label>JSON:</label>
+        </textBox>
+      </presentation>
+      <presentation id="DisablePlugins">
+        <multiTextBox refId="DisablePlugins">Plugin ids, one per line:</multiTextBox>
+      </presentation>
+      <presentation id="AllowPlugins">
+        <multiTextBox refId="AllowPlugins">Plugin ids, one per line:</multiTextBox>
+      </presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

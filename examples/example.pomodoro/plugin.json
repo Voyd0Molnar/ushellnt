@@ -1,0 +1,66 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "example.pomodoro",
+  "name": {
+    "en": "Pomodoro",
+    "pl": "Pomodoro",
+    "de": "Pomodoro",
+    "da": "Pomodoro",
+    "ru": "Помодоро"
+  },
+  "description": "A focus timer on the bar: work, then a short break, with a card in the Control Center to start and stop it.",
+  "version": "1.0.0",
+  "api": "^0.1",
+  "license": "CC0-1.0",
+  "kind": "widget",
+  "entry": {
+    "qml": "Widget.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1",
+      "2x1"
+    ],
+    "category": "productivity"
+  },
+  "cards": [
+    {
+      "id": "timer",
+      "qml": "Card.qml",
+      "name": "Pomodoro",
+      "order": 300
+    }
+  ],
+  "permissions": {
+    "network": [],
+    "secrets": false,
+    "launch": false,
+    "processes": false,
+    "windows": false,
+    "files": [],
+    "system": []
+  },
+  "settings": {
+    "workMinutes": {
+      "type": "integer",
+      "title": "Work (minutes)",
+      "description": "How long one round of work lasts.",
+      "default": 25,
+      "minimum": 5,
+      "maximum": 90
+    },
+    "breakMinutes": {
+      "type": "integer",
+      "title": "Break (minutes)",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 30
+    },
+    "sound": {
+      "type": "boolean",
+      "title": "A sound when a round ends",
+      "default": true
+    }
+  }
+}

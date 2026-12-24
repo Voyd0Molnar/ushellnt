@@ -1,0 +1,44 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.win.files",
+  "name": {
+    "en": "Windows: files by name",
+    "pl": "Windows: pliki po nazwie",
+    "de": "Windows: Dateien nach Namen",
+    "da": "Windows: filer efter navn",
+    "ru": "Windows: файлы по имени"
+  },
+  "description": {
+    "en": "Finds files by name in the index Windows keeps, for the shell's search.",
+    "pl": "Znajduje pliki po nazwie w indeksie, który prowadzi Windows, dla wyszukiwarki powłoki.",
+    "de": "Findet Dateien nach Namen im Index, den Windows führt, für die Suche der Shell.",
+    "da": "Finder filer efter navn i det indeks, Windows fører, til skallens søgning.",
+    "ru": "Находит файлы по имени в индексе, который ведёт Windows, для поиска оболочки."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows"
+  ],
+  "entry": {
+    "library": "ushellnt_win_files"
+  },
+  "provides": [
+    {
+      "service": "files",
+      "version": "1.0",
+      "priority": 100
+    }
+  ],
+  "permissions": {
+    "files": [
+      "home"
+    ]
+  }
+}

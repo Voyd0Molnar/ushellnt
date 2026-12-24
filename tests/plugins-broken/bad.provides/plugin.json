@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "bad.provides",
+  "name": "provides",
+  "description": "Broken on purpose: an interface version not frozen.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "provider",
+  "entry": {
+    "library": "bad_provides"
+  },
+  "permissions": {
+    "network": [],
+    "secrets": false,
+    "launch": false,
+    "processes": false,
+    "windows": false,
+    "files": [],
+    "system": []
+  },
+  "provides": [
+    {
+      "service": "power",
+      "version": "1.9"
+    }
+  ]
+}

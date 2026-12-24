@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../sdk/schema/colors.schema.json",
+  "name": "Tallow",
+  "source": "µShellNT (MPL-2.0): warm candlelight with little blue, the Tallow theme's own colours",
+  "palette": {
+    "wax": "#efe3cc", "parchment": "#f4ead6", "linen": "#ebdfc6",
+    "soot": "#2a1d0e", "umber": "#5e4a30", "amber": "#9a4f00",
+    "wick": "#1d1712", "hearth": "#241d16", "char": "#17120e",
+    "glow": "#f0dcc0", "tan": "#bfa684", "flame": "#f0a04b"
+  },
+  "dark": {
+    "surface": "$wick/76", "surfaceBorder": "$glow/18", "highlight": "$flame/15",
+    "text": "$glow", "textSecondary": "$tan", "accent": "$flame", "shadow": "#8c000000",
+    "error": "#f08a6a", "success": "#b6c77a", "warning": "#f2c063",
+    "background": "$char", "card": "$hearth"
+  },
+  "light": {
+    "surface": "$wax/85", "surfaceBorder": "$soot/25", "highlight": "#59fff3df",
+    "text": "$soot", "textSecondary": "$umber", "accent": "$amber", "shadow": "#332a1d0e",
+    "error": "#a3301c", "success": "#4f6b1c", "warning": "#8a5200",
+    "background": "$linen", "card": "$parchment"
+  }
+}

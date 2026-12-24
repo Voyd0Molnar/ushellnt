@@ -1,0 +1,39 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.kiosk",
+  "name": {
+    "en": "Kiosk mode",
+    "pl": "Tryb kiosku",
+    "de": "Kioskmodus",
+    "da": "Kiosktilstand",
+    "ru": "Режим киоска"
+  },
+  "description": {
+    "en": "Set up kiosk mode: the apps allowed, the administrator's code to leave it, resets at an hour or after idle time, Windows' own restrictions - and what it cannot enforce on this PC.",
+    "pl": "Ustawienie trybu kiosku: dozwolone aplikacje, kod administratora do wyjścia, resetowanie o godzinie lub po bezczynności, ograniczenia samego Windows – i to, czego na tym komputerze nie da się wymusić.",
+    "de": "Den Kioskmodus einrichten: die erlaubten Apps, der Code des Administrators zum Verlassen, das Zurücksetzen zu einer Uhrzeit oder nach Untätigkeit, die Einschränkungen von Windows selbst – und was sich auf diesem PC nicht erzwingen lässt.",
+    "da": "Opsæt kiosktilstand: de tilladte apps, administratorens kode til at forlade den, nulstilling på et klokkeslæt eller efter inaktivitet, Windows' egne begrænsninger – og hvad der ikke kan håndhæves på denne pc.",
+    "ru": "Настройка режима киоска: разрешённые приложения, код администратора для выхода, сброс в заданное время или после простоя, ограничения самой Windows — и то, что на этом компьютере обеспечить нельзя."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "entry": {
+    "qml": "Kiosk.qml"
+  },
+  "optional": {
+    "apps": "^1",
+    "windows": "^1"
+  },
+  "panel": {
+    "width": 720,
+    "height": 640,
+    "minWidth": 520,
+    "minHeight": 480
+  }
+}

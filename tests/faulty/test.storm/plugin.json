@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "test.storm",
+  "name": {
+    "en": "Storm"
+  },
+  "description": "tst_hostile: a widget that, once asked, throws on every tick of a fast timer - the shell stops it instead of filling the log.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "widget",
+  "entry": {
+    "qml": "Storm.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  }
+}

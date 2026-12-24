@@ -1,0 +1,31 @@
+Windows Registry Editor Version 5.00
+
+; uShellNT: what an administrator sets for every user of this machine
+; (core/host/policy.h). Read when the shell starts and again when it
+; changes; the same values under HKEY_CURRENT_USER apply to one user, and
+; the machine's win. An example - change it,
+; or set the same values with Group Policy / Intune through the
+; administrative template in packaging/policy (docs/deployment.md).
+; `ushellnt msg policy` says what the running shell read.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\uShellNT]
+; 1: the layout is locked - no edit mode, no unlocking.
+"LockLayout"=dword:00000001
+; The layout for users who have none yet (else %ProgramData%\uShellNT\layout.json).
+"DefaultLayout"="C:\\ProgramData\\uShellNT\\office-layout.json"
+; Layout values that win over the user's and cannot be changed (JSON).
+"Settings"="{\"theme\": \"ushellnt.theme.liquid\", \"accent\": \"#0063b1\"}"
+; Plugins not loaded: here, installing apps and the task manager.
+"DisablePlugins"=hex(7):75,00,73,00,68,00,65,00,6c,00,6c,00,6e,00,74,00,2e,00,\
+  70,00,61,00,6e,00,65,00,6c,00,2e,00,67,00,65,00,74,00,61,00,70,00,70,00,73,\
+  00,00,00,75,00,73,00,68,00,65,00,6c,00,6c,00,6e,00,74,00,2e,00,70,00,61,00,\
+  6e,00,65,00,6c,00,2e,00,74,00,61,00,73,00,6b,00,73,00,00,00,00,00
+; Users cannot add plugins (those installed still load and can be removed).
+"DisablePluginInstall"=dword:00000001
+; The welcome does not open by itself at a user's first start.
+"DisableWelcome"=dword:00000001
+; Store edition: restart into a downloaded update while the session is locked.
+"UpdateWhenLocked"=dword:00000001
+; Not set here (see docs/deployment.md):
+;   "ForceLayout"   one layout for everyone, read only, e.g. from a share
+;   "AllowPlugins"  REG_MULTI_SZ: the only plugins besides uShellNT's own

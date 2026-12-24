@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.theme.jig",
+  "name": {
+    "en": "Jig",
+    "pl": "Przyrząd",
+    "de": "Jig",
+    "da": "Jig",
+    "ru": "Jig"
+  },
+  "description": {
+    "en": "Flat and dense for long working days: small corners, compact sizes, text at 7:1 and a strong focus ring.",
+    "pl": "Płaski i gęsty na długie dni pracy: małe zaokrąglenia, zwarte rozmiary, tekst w kontraście 7:1 i wyraźna ramka fokusu.",
+    "de": "Flach und dicht für lange Arbeitstage: kleine Rundungen, kompakte Größen, Text mit 7:1 und ein deutlicher Fokusrahmen.",
+    "da": "Fladt og tæt til lange arbejdsdage: små hjørner, kompakte størrelser, tekst med 7:1 og en tydelig fokusramme.",
+    "ru": "Плоская и плотная тема для долгих рабочих дней: небольшие скругления, компактные размеры, контраст текста 7:1 и заметная рамка фокуса."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "theme",
+  "entry": {
+    "tokens": "tokens.json"
+  }
+}

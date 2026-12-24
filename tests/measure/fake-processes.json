@@ -1,0 +1,173 @@
+{
+ "_comment": [
+  "Made-up processes for tools/measure-windows.ps1 -DryRun (tests/measure/dry-run.cmake): no process is read, started or stopped.",
+  "12 samples one second apart. uShellNT: the guard, the host and a provider in the program folder, a provider outside it whose parent",
+  "has ended (found by the folder), a provider elsewhere started by the host from the 8th sample (found as a ushellnt* child), and",
+  "notepad opened from the dock (a child of the host, not counted: listed as excluded). The expected numbers are worked out by hand:",
+  "CPU 1.2 % of 4 CPUs for 7 samples then 1.4 % for 4 (the late provider counts from its second sample), the first sample has no CPU."
+ ],
+ "intervalSeconds": 1,
+ "machine": {
+  "cpuName": "Made-up CPU (dry run)",
+  "cores": 2,
+  "logicalCpus": 4,
+  "ramGB": 8,
+  "windows": "Made-up Windows 10.0.26100.1",
+  "windowsBuild": "26100.1",
+  "displays": [
+   {
+    "width": 1920,
+    "height": 1080,
+    "scalePercent": 100,
+    "primary": true
+   },
+   {
+    "width": 2560,
+    "height": 1440,
+    "scalePercent": 150,
+    "primary": false
+   }
+  ],
+  "displayCount": 2,
+  "gpus": [
+   "Made-up graphics"
+  ],
+  "elevated": false,
+  "powerPlan": "Balanced",
+  "onBattery": false
+ },
+ "startup": {
+  "beforeMainMs": 210,
+  "complete": true,
+  "phases": [
+   {
+    "phase": "main",
+    "ms": 0,
+    "step": 0
+   },
+   {
+    "phase": "first frame",
+    "ms": 640,
+    "step": 80
+   },
+   {
+    "phase": "providers started",
+    "ms": 700,
+    "step": 60
+   },
+   {
+    "phase": "services answer",
+    "ms": 900,
+    "step": 200
+   }
+  ]
+ },
+ "subjects": [
+  {
+   "label": "uShellNT (dry run)",
+   "version": "0.0.0-dry",
+   "names": [
+    "ushellnt-guard",
+    "ushellnt"
+   ],
+   "folder": "C:\\fake\\uShellNT\\bin",
+   "descend": true,
+   "childLike": "ushellnt*",
+   "layout": "the default layout on a fresh state folder",
+   "expect": {
+    "processesSeen": [
+     "ushellnt-guard.exe",
+     "ushellnt.exe",
+     "ushellnt-provider.exe"
+    ],
+    "excludedChildren": [
+     "notepad.exe"
+    ],
+    "medians": {
+     "workingSetMB": 125,
+     "privateMB": 85,
+     "privateWorkingSetMB": 57,
+     "cpuPercent": 1.2,
+     "handles": 1050,
+     "gdiObjects": 52,
+     "userObjects": 41,
+     "wakeupsPerSecond": 31.5,
+     "gpuDedicatedMB": 12
+    },
+    "means": {
+     "workingSetMB": 132.5,
+     "cpuPercent": 1.273
+    }
+   }
+  },
+  {
+   "label": "explorer (dry run)",
+   "version": "0.0.0-dry",
+   "names": [
+    "explorer"
+   ],
+   "folder": "",
+   "descend": false,
+   "childLike": "",
+   "layout": "its own settings, as running",
+   "note": "explorer.exe also runs the desktop, File Explorer windows and shell extensions: an upper bound for the taskbar, not like for like",
+   "expect": {
+    "processesSeen": [
+     "explorer.exe"
+    ],
+    "medians": {
+     "workingSetMB": 120,
+     "privateMB": 70,
+     "privateWorkingSetMB": 50,
+     "cpuPercent": 0.5,
+     "handles": 2500,
+     "gdiObjects": 300,
+     "userObjects": 200,
+     "wakeupsPerSecond": 30,
+     "gpuDedicatedMB": 40
+    },
+    "means": {
+     "cpuPercent": 0.5
+    }
+   }
+  }
+ ],
+ "dwmCpuSeconds": [
+  10.0,
+  10.08,
+  10.16,
+  10.24,
+  10.32,
+  10.4,
+  10.48,
+  10.56,
+  10.64,
+  10.72,
+  10.8,
+  10.88
+ ],
+ "processes": [
+  {"pid": 800, "parentPid": 4, "name": "userinit", "path": "C:\\Windows\\System32\\userinit.exe", "born": 0},
+  {"pid": 900, "parentPid": 800, "name": "explorer", "path": "C:\\Windows\\explorer.exe", "born": 1},
+  {"pid": 1000, "parentPid": 900, "name": "ushellnt-guard", "path": "C:\\fake\\uShellNT\\bin\\ushellnt-guard.exe", "born": 2},
+  {"pid": 1001, "parentPid": 1000, "name": "ushellnt", "path": "C:\\fake\\uShellNT\\bin\\ushellnt.exe", "born": 3},
+  {"pid": 1002, "parentPid": 1001, "name": "ushellnt-provider", "path": "C:\\fake\\uShellNT\\bin\\ushellnt-provider.exe", "born": 4},
+  {"pid": 1003, "parentPid": 4242, "name": "ushellnt-provider", "path": "C:\\fake\\uShellNT\\bin\\ushellnt-provider.exe", "born": 5},
+  {"pid": 1004, "parentPid": 1001, "name": "notepad", "path": "C:\\Windows\\System32\\notepad.exe", "born": 6},
+  {"pid": 1006, "parentPid": 1001, "name": "ushellnt-provider", "path": "C:\\fake\\build\\other\\ushellnt-provider.exe", "born": 7}
+ ],
+ "samples": [
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.0, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.0, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.5, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.2, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 2.0, "switchesPerSecond": 50}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.02, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.04, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.504, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.204, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 2.4, "switchesPerSecond": 50}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.04, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.08, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.508, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.208, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 2.8, "switchesPerSecond": 50}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.06, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.12, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.512, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.212, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 3.2, "switchesPerSecond": 50}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.08, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.16, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.516, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.216, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 3.6, "switchesPerSecond": 50}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.1, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.2, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.52, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.22, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 4.0, "switchesPerSecond": 50}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.12, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.24, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.524, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.224, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 4.4, "switchesPerSecond": 50}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.14, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.28, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.528, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.228, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 4.8, "switchesPerSecond": 50}, "1006": {"wsMB": 18, "privMB": 10, "privWsMB": 7, "handles": 180, "threads": 7, "gdi": 0, "user": 0, "cpuSeconds": 0.1, "switchesPerSecond": 3}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.16, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.32, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.532, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.232, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 5.2, "switchesPerSecond": 50}, "1006": {"wsMB": 18, "privMB": 10, "privWsMB": 7, "handles": 180, "threads": 7, "gdi": 0, "user": 0, "cpuSeconds": 0.108, "switchesPerSecond": 3}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.18, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.36, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.536, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.236, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 5.6, "switchesPerSecond": 50}, "1006": {"wsMB": 18, "privMB": 10, "privWsMB": 7, "handles": 180, "threads": 7, "gdi": 0, "user": 0, "cpuSeconds": 0.116, "switchesPerSecond": 3}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.2, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.4, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.54, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.24, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 6.0, "switchesPerSecond": 50}, "1006": {"wsMB": 18, "privMB": 10, "privWsMB": 7, "handles": 180, "threads": 7, "gdi": 0, "user": 0, "cpuSeconds": 0.124, "switchesPerSecond": 3}},
+  {"900": {"wsMB": 120, "privMB": 70, "privWsMB": 50, "handles": 2500, "threads": 60, "gdi": 300, "user": 200, "cpuSeconds": 5.22, "switchesPerSecond": 30, "gpuMB": 40}, "1000": {"wsMB": 10, "privMB": 4, "privWsMB": 3, "handles": 100, "threads": 3, "gdi": 0, "user": 0, "cpuSeconds": 0.0, "switchesPerSecond": 1}, "1001": {"wsMB": 80, "privMB": 60, "privWsMB": 40, "handles": 600, "threads": 20, "gdi": 50, "user": 40, "cpuSeconds": 1.44, "switchesPerSecond": 20, "gpuMB": 12}, "1002": {"wsMB": 20, "privMB": 12, "privWsMB": 8, "handles": 200, "threads": 8, "gdi": 2, "user": 1, "cpuSeconds": 0.544, "switchesPerSecond": 5}, "1003": {"wsMB": 15, "privMB": 9, "privWsMB": 6, "handles": 150, "threads": 6, "gdi": 0, "user": 0, "cpuSeconds": 0.244, "switchesPerSecond": 4}, "1004": {"wsMB": 30, "privMB": 20, "privWsMB": 15, "handles": 300, "threads": 9, "gdi": 40, "user": 30, "cpuSeconds": 6.4, "switchesPerSecond": 50}, "1006": {"wsMB": 18, "privMB": 10, "privWsMB": 7, "handles": 180, "threads": 7, "gdi": 0, "user": 0, "cpuSeconds": 0.132, "switchesPerSecond": 3}}
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "Deckle",
+    "pl": "Czerpany",
+    "de": "Deckle",
+    "da": "Deckle",
+    "ru": "Deckle"
+  },
+  "description": {
+    "en": "Ink on warm paper: solid bars with hairline edges, more room, one muted accent.",
+    "pl": "Tusz na ciepłym papierze: pełne paski z cienką krawędzią, więcej miejsca, jeden stonowany akcent.",
+    "de": "Tinte auf warmem Papier: deckende Leisten mit haarfeinen Kanten, mehr Platz, ein gedämpfter Akzent.",
+    "da": "Blæk på varmt papir: ensfarvede bjælker med hårfine kanter, mere plads og én dæmpet accentfarve.",
+    "ru": "Чернила на тёплой бумаге: сплошные панели с тончайшими краями, больше воздуха, один приглушённый акцент."
+  },
+  "parts": {
+    "look": {
+      "theme": "ushellnt.theme.deckle",
+      "glassTint": 0.5
+    }
+  }
+}

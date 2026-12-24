@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "test.endless",
+  "name": {
+    "en": "Endless"
+  },
+  "description": "tst_resilience: a widget whose script never ends once asked to - the watchdog stops it and its tile shows an error tile.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "widget",
+  "entry": {
+    "qml": "Endless.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  }
+}

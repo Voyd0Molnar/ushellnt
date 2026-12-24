@@ -1,0 +1,13 @@
+{
+  "manifest": 1,
+  "id": "@ID@",
+  "name": "@NAME@",
+  "description": "@NAME@: the look in one sentence.",
+  "version": "0.1.0",
+  "api": "@API@",
+  "license": "@LICENSE@",
+  "kind": "theme",
+  "entry": {
+    "tokens": "tokens.json"
+  }
+}

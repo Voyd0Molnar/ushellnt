@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.command.dates",
+  "name": {
+    "en": "Date sums",
+    "pl": "Liczenie dat",
+    "de": "Datumsrechner",
+    "da": "Datoberegner",
+    "ru": "Калькулятор дат"
+  },
+  "description": {
+    "en": "Small sums with dates in the search: type \"today + 6 weeks\" or \"2027-03-01 - today\", Enter copies the answer.",
+    "pl": "Proste działania na datach w wyszukiwarce: wpisz „dziś + 6 tygodni” albo „2027-03-01 - dziś”, Enter kopiuje wynik.",
+    "de": "Kleine Rechnungen mit Daten in der Suche: „heute + 6 Wochen“ oder „2027-03-01 - heute“ eingeben, die Eingabetaste kopiert das Ergebnis.",
+    "da": "Små regnestykker med datoer i søgningen: skriv “i dag + 6 uger” eller “2027-03-01 - i dag”, Enter kopierer svaret.",
+    "ru": "Простые действия с датами в поиске: введите «сегодня + 6 недель» или «2027-03-01 - сегодня», Enter скопирует ответ."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "command",
+  "entry": {
+    "qml": "Dates.qml"
+  }
+}

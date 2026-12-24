@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: MPL-2.0
+# winget default locale manifest for the GitHub edition - a template:
+# tools/package-manifests.py fills the {{...}} fields (docs/packages.md).
+# The words follow packaging/store/listing-en.md.
+PackageIdentifier: {{PACKAGE_ID}}
+PackageVersion: {{VERSION}}
+PackageLocale: en-US
+Publisher: {{PUBLISHER}}
+PublisherUrl: https://github.com/{{OWNER}}
+PublisherSupportUrl: https://github.com/{{REPO}}/issues
+PackageName: µShellNT (GitHub edition)
+PackageUrl: https://github.com/{{REPO}}
+License: MPL-2.0
+LicenseUrl: https://github.com/{{REPO}}/blob/v{{VERSION}}/LICENSE
+ShortDescription: A light desktop shell for Windows - a dock, a menu bar, a tray and widgets on every monitor, built from plugins you choose.
+Description: |-
+  µShellNT puts a dock and a slim menu bar on your desktop, one set per
+  monitor, each with its own clock, tray and apps. Everything on the bars is
+  a plugin you arrange in edit mode. This is the GitHub edition: unsigned,
+  no updater, a few features the Microsoft Store edition cannot have.
+  Start it with: ushellnt-guard
+  Before uninstalling: ushellnt msg cleanup now, then ushellnt msg quit.
+Moniker: ushellnt
+Tags:
+  - dock
+  - menubar
+  - shell
+  - taskbar
+  - tray
+  - widgets
+ReleaseNotesUrl: https://github.com/{{REPO}}/releases/tag/v{{VERSION}}
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

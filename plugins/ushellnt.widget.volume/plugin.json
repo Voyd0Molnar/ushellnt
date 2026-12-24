@@ -1,0 +1,76 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.volume",
+  "name": {
+    "en": "Volume",
+    "pl": "Głośność",
+    "de": "Lautstärke",
+    "da": "Lydstyrke",
+    "ru": "Громкость"
+  },
+  "description": {
+    "en": "The volume of the sound output: the mouse wheel turns it up and down, a click shows a slider, a middle click mutes.",
+    "pl": "Głośność wyjścia dźwięku: kółko myszy ją zmienia, kliknięcie pokazuje suwak, środkowy przycisk wycisza.",
+    "de": "Die Lautstärke der Ausgabe: Das Mausrad ändert sie, ein Klick zeigt einen Regler, ein Mittelklick schaltet stumm.",
+    "da": "Lydstyrken: musehjulet skruer op og ned, et klik viser en skyder, et midterklik slår lyden fra.",
+    "ru": "Громкость вывода: колесо мыши меняет её, щелчок показывает ползунок, средняя кнопка отключает звук."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Volume.qml"
+  },
+  "requires": {
+    "audio": "^1"
+  },
+  "permissions": {
+    "launch": true
+  },
+  "cards": [
+    {
+      "id": "volume",
+      "qml": "Card.qml",
+      "name": {"en": "Sound", "pl": "Dźwięk", "de": "Sound", "da": "Lyd", "ru": "Звук"},
+      "order": 10
+    }
+  ],
+  "widget": {
+    "glyph": "M2 6.5h3L9 3v12l-4-3.5H2zM12 6.5a3.5 3.5 0 0 1 0 5M14 4.5a6.5 6.5 0 0 1 0 9",
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "step": {
+      "type": "integer",
+      "title": {
+        "en": "Step per wheel notch (%)",
+        "pl": "Krok na ząbek kółka (%)",
+        "de": "Schritt je Rasterung des Mausrads (%)",
+        "da": "Trin pr. hak på hjulet (%)",
+        "ru": "Шаг на щелчок колеса (%)"
+      },
+      "default": 5,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "showPercent": {
+      "type": "boolean",
+      "title": {
+        "en": "Show the percentage",
+        "pl": "Pokazuj procent",
+        "de": "Prozentwert anzeigen",
+        "da": "Vis procenten",
+        "ru": "Показывать проценты"
+      },
+      "default": false
+    }
+  }
+}

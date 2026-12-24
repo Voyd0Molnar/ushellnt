@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "recent", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The files an app opened lately - its jump list. appId as in windows/1 and
+// apps/1. Only for the apps a consumer asked about (watch): reading them
+// for every installed app would be slow and is never shown.
+
+#include <QtCore>
+
+class RecentV1_0
+{
+    // appId -> the app's recent files, newest first, at most 10:
+    //   path  QString  the file's local path (native separators)
+    //   name  QString  what to show ("Report.docx")
+    //   time  qint64   when it was used, ms since the epoch (0 = unknown)
+    // Apps with none are left out.
+    PROP(QVariantMap files READONLY);
+
+    // Apps to keep the lists of (the buttons on a bar): added to the ones
+    // asked for before; the 64 asked for last are kept.
+    SLOT(void watch(QStringList appIds));
+
+    // Opens path with that app.
+    SLOT(void open(QString appId, QString path));
+};

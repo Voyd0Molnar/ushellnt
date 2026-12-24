@@ -1,0 +1,77 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.weather",
+  "name": {
+    "en": "Weather",
+    "pl": "Pogoda",
+    "de": "Wetter",
+    "da": "Vejr",
+    "ru": "Погода"
+  },
+  "description": {
+    "en": "Current weather and a five-day forecast from Open-Meteo (no account needed).",
+    "pl": "Bieżąca pogoda i prognoza na pięć dni z Open-Meteo (bez konta).",
+    "de": "Aktuelles Wetter und eine Fünf-Tage-Vorhersage von Open-Meteo (kein Konto nötig).",
+    "da": "Vejret nu og en femdøgnsprognose fra Open-Meteo (ingen konto nødvendig).",
+    "ru": "Текущая погода и прогноз на пять дней от Open-Meteo (учётная запись не нужна)."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Weather.qml"
+  },
+  "permissions": {
+    "network": [
+      "api.open-meteo.com",
+      "geocoding-api.open-meteo.com"
+    ]
+  },
+  "widget": {
+    "glyph": "M5 14a3.5 3.5 0 0 1-.3-7A4.5 4.5 0 0 1 13.3 7.5 3.3 3.3 0 0 1 13 14z",
+    "sizes": [
+      "1x1",
+      "2x1"
+    ],
+    "category": "weather-time"
+  },
+  "settings": {
+    "city": {
+      "type": "string",
+      "title": {
+        "en": "City",
+        "pl": "Miasto",
+        "de": "Stadt",
+        "da": "By",
+        "ru": "Город"
+      },
+      "default": ""
+    },
+    "units": {
+      "type": "enum",
+      "title": {
+        "en": "Units",
+        "pl": "Jednostki",
+        "de": "Einheiten",
+        "da": "Enheder",
+        "ru": "Единицы"
+      },
+      "default": "metric",
+      "options": [
+        {
+          "value": "metric",
+          "title": "°C, km/h"
+        },
+        {
+          "value": "imperial",
+          "title": "°F, mph"
+        }
+      ]
+    }
+  }
+}

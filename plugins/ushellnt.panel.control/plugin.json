@@ -1,0 +1,63 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.control",
+  "name": {
+    "en": "Control Center",
+    "pl": "Centrum sterowania",
+    "de": "Kontrollzentrum",
+    "da": "Kontrolcenter",
+    "ru": "Центр управления"
+  },
+  "description": {
+    "en": "Quick tiles, sound, brightness, what is playing, the battery and notifications in one place: cards that plugins offer, in the order you choose, each one hideable.",
+    "pl": "Szybkie kafelki, dźwięk, jasność, co gra, bateria i powiadomienia w jednym miejscu: karty od wtyczek, w kolejności, jaką wybierzesz, każdą można ukryć.",
+    "de": "Schnellkacheln, Sound, Helligkeit, Wiedergabe, Akku und Benachrichtigungen an einem Ort: Karten, die Plugins anbieten, in der von Ihnen gewählten Reihenfolge, jede ausblendbar.",
+    "da": "Hurtigfelter, lyd, lysstyrke, det der afspilles, batteriet og meddelelser på ét sted: kort fra plugins, i den rækkefølge du vælger, og hvert af dem kan skjules.",
+    "ru": "Быстрые плитки, звук, яркость, воспроизведение, батарея и уведомления в одном месте: карточки от плагинов в выбранном вами порядке, каждую можно скрыть."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "optional": {
+    "notifications": "^1",
+    "network": "^1",
+    "power": "^1",
+    "windows": "^1",
+    "apps": "^1"
+  },
+  "permissions": {
+    "launch": true
+  },
+  "entry": {
+    "qml": "Center.qml"
+  },
+  "panel": {
+    "width": 372,
+    "height": 640,
+    "minWidth": 320,
+    "minHeight": 240,
+    "frameless": true,
+    "drop": true,
+    "closeOnDeactivate": true,
+    "keep": true
+  },
+  "cards": [
+    {
+      "id": "quick",
+      "qml": "QuickCard.qml",
+      "name": { "en": "Quick settings", "pl": "Szybkie ustawienia", "de": "Schnelleinstellungen", "da": "Hurtige indstillinger", "ru": "Быстрые параметры" },
+      "order": 5
+    },
+    {
+      "id": "notifications",
+      "qml": "NotificationsCard.qml",
+      "name": { "en": "Notifications", "pl": "Powiadomienia", "de": "Benachrichtigungen", "da": "Meddelelser", "ru": "Уведомления" },
+      "order": 90
+    }
+  ]
+}

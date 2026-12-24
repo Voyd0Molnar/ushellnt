@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "tray", version 1.1 (frozen from the first release on: a later minor version is a new file).
+//
+// 1.0 plus: what to match an icon with the app's windows by (its badges on
+// the taskbar buttons, windows/1.1) and an attention flag. A provider
+// serves 1.0 and 1.1 from one object.
+
+#include <QtCore>
+
+class TrayV1_1
+{
+    // As in 1.0, one map per icon, plus:
+    //   appIds     QStringList  every appId (sdk/interfaces/README.md) the
+    //                           icon's process shows windows under, its own
+    //                           appId first - to match the icon with that
+    //                           app's windows (windows/1) and their badges
+    //   attention  bool         the app asks for attention without changing
+    //                           its picture (StatusNotifierItem's
+    //                           NeedsAttention): draw a dot on the icon
+    PROP(QVariantList icons READONLY);
+
+    SLOT(void activate(QString iconId, int x, int y));
+    SLOT(void doubleClick(QString iconId, int x, int y));
+    SLOT(void middleClick(QString iconId, int x, int y));
+    SLOT(void contextMenu(QString iconId, int x, int y));
+    SLOT(void wheel(QString iconId, int delta));
+    SLOT(void hover(QString iconId, bool entered, int x, int y));
+
+    // As in 1.0: every balloon an app asked for (kind: 0 none, 1 info,
+    // 2 warning, 3 error), also those the system shows itself.
+    SIGNAL(balloon(QString iconId, QString title, QString text, int kind));
+};

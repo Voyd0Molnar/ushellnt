@@ -1,0 +1,40 @@
+{
+  "theme": "ushellnt.theme.liquid",
+  "surfaces": [
+    {
+      "plugin": "ushellnt.dock",
+      "edge": "bottom",
+      "screens": "all",
+      "mode": "reserve",
+      "slots": {
+        "center": [
+          {
+            "id": "apps",
+            "plugin": "ushellnt.widget.apps",
+            "size": "4x1"
+          }
+        ],
+        "end": [
+          {
+            "id": "meeting",
+            "plugin": "ushellnt.widget.meeting",
+            "size": "4x1",
+            "settings": {
+              "calendars": "http://host.lan:8123/cal.ics"
+            }
+          },
+          {
+            "id": "volume",
+            "plugin": "ushellnt.widget.volume",
+            "size": "1x1"
+          },
+          {
+            "id": "clock",
+            "plugin": "ushellnt.widget.clock",
+            "size": "2x1"
+          }
+        ]
+      }
+    }
+  ]
+}

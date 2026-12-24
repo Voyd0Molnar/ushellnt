@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1424" viewBox="0 0 1000 1424" font-family="'Segoe UI Variable Text','Segoe UI',Inter,system-ui,sans-serif">
+  <!-- Proposal 11 (2026-12-23), nothing of it is built: the shell's own search instead of the one in Windows' Start. It grows out of the command palette (apps, windows, commands, sums, dates, timers are there already); new are files, groups, actions beside a result, the preview, the first sign that narrows, and the ways to open it. Redrawn the same day after a second look: one best result, the action that runs as administrator last, three signs instead of six, the recent list can be cleared and switched off. -->
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity="0.28"/></filter>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c8ef"/><stop offset="1" stop-color="#2b58a8"/></linearGradient>
+    <g id="lens" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="5.6"/><path d="M12.200 12.200l5 5"/></g>
+    <g id="folder" fill="none" stroke-width="1.5" stroke-linejoin="round"><path d="M1.500 4h5l1.700 2h7.300v8.500h-14z"/></g>
+    <g id="copy" fill="none" stroke-width="1.5" stroke-linejoin="round"><rect x="5" y="5" width="9.500" height="10" rx="1.500"/><path d="M11.500 5v-3h-9.500v10h3"/></g>
+    <g id="shield" fill="none" stroke-width="1.5" stroke-linejoin="round"><path d="M8 1.500l6 2v5c0 3.500-2.500 5.500-6 7-3.500-1.500-6-3.500-6-7v-5z"/></g>
+    <style>
+      .t { fill:#1a1a1a; font-size:14px; } .s { fill:#5f5f66; font-size:12px; } .n { fill:#fff; font-size:13px; }
+      .q { fill:#1a1a1a; font-size:20px; } .h1 { fill:#1a1a1a; font-size:20px; font-weight:600; } .h2 { fill:#1a1a1a; font-size:14px; font-weight:600; }
+      .cap { fill:#5f5f66; font-size:11px; letter-spacing:1px; font-weight:600; }
+      .b { font-weight:700; } .a { fill:#0a63c9; font-size:12px; } .tag { fill:#fff; font-size:16px; font-weight:600; } .k { fill:#3d3d44; font-size:11.5px; }
+    </style>
+  </defs>
+  <rect width="1000" height="1424" fill="url(#wall)"/>
+<text x="24" y="36" class="tag">A · Jedna lista, działania przy wyniku</text>
+<rect x="24" y="52" width="590" height="492" rx="12" fill="#f8f8fa" filter="url(#shadow)"/>
+<use href="#lens" transform="translate(44 69) scale(1)" stroke="#1a1a1a"/>
+<text x="74" y="85" class="q">pa</text>
+<rect x="97.2" y="67" width="1.600" height="24" fill="#0a63c9"/>
+<rect x="24" y="106" width="590" height="1" fill="#e1e1e5"/>
+<rect x="32" y="118" width="574" height="44" rx="6" fill="#dbe8f8"/><rect x="32" y="131" width="3" height="18" rx="1.500" fill="#0a84ff"/>
+<g transform="translate(46 128)"><rect width="24" height="24" rx="6" fill="#2f7fd6"/><circle cx="12" cy="13" r="6.500" fill="#fff"/><circle cx="9.500" cy="11" r="1.500" fill="#d2553f"/><circle cx="14" cy="10.500" r="1.500" fill="#f2b632"/><circle cx="15" cy="15" r="1.500" fill="#37a884"/></g>
+<text x="82" y="137" class="t"><tspan class="b">Pa</tspan>int</text>
+<text x="82" y="153" class="s">Program</text>
+<rect x="490" y="126" width="28" height="28" rx="5" fill="#eaf2fc" stroke="#7fb0e6"/>
+<use href="#folder" transform="translate(496 131) scale(1)" stroke="#1a1a1a"/>
+<rect x="524" y="126" width="28" height="28" rx="5" fill="#fff" stroke="#c5d3e6"/>
+<use href="#copy" transform="translate(530 130) scale(1)" stroke="#1a1a1a"/>
+<rect x="558" y="126" width="28" height="28" rx="5" fill="#fff" stroke="#c5d3e6"/>
+<use href="#shield" transform="translate(564 130) scale(1)" stroke="#1a1a1a"/>
+<text x="46" y="187" class="cap">OTWARTE OKNA</text>
+<g transform="translate(46 203)"><rect width="24" height="24" rx="6" fill="#2f7fd6"/><circle cx="12" cy="13" r="6.500" fill="#fff"/><circle cx="9.500" cy="11" r="1.500" fill="#d2553f"/><circle cx="14" cy="10.500" r="1.500" fill="#f2b632"/><circle cx="15" cy="15" r="1.500" fill="#37a884"/><rect x="13" y="14" width="14" height="12" rx="2.500" fill="#fff" stroke="#3d3d44" stroke-width="1.300"/><path d="M13.500 18h13" stroke="#3d3d44" stroke-width="1.300"/></g>
+<text x="82" y="212" class="t">szkic.png</text>
+<text x="82" y="228" class="s"><tspan class="b">Pa</tspan>int</text>
+<text x="46" y="262" class="cap">PLIKI</text>
+<g transform="translate(46 278)"><path d="M4 1h11l5 5v17h-16z" fill="#fff" stroke="#9a9aa2"/><path d="M15 1v5h5" fill="none" stroke="#9a9aa2"/><rect x="4" y="13" width="16" height="6" fill="#c9402f"/></g>
+<text x="82" y="287" class="t"><tspan class="b">pa</tspan>ragon-grudzień.pdf</text>
+<text x="82" y="303" class="s">Dokumenty › Rachunki</text>
+<text x="590" y="295" class="s" text-anchor="end">wczoraj</text>
+<g transform="translate(46 322)"><path d="M4 1h11l5 5v17h-16z" fill="#fff" stroke="#9a9aa2"/><path d="M15 1v5h5" fill="none" stroke="#9a9aa2"/><path d="M7 11h10M7 14.500h10M7 18h6" stroke="#2f7fd6" stroke-width="1.600"/></g>
+<text x="82" y="331" class="t"><tspan class="b">Pa</tspan>sta z soczewicy.docx</text>
+<text x="82" y="347" class="s">Dokumenty › Przepisy</text>
+<text x="590" y="339" class="s" text-anchor="end">12 gru</text>
+<text x="46" y="381" class="cap">USTAWIENIA WINDOWS</text>
+<g transform="translate(46 397)" fill="none" stroke="#4a4a52" stroke-width="1.800"><circle cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="7.200"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke-linecap="round"/></g>
+<text x="82" y="406" class="t"><tspan class="b">Pa</tspan>sek zadań</text>
+<text x="82" y="422" class="s">Personalizacja</text>
+<rect x="46" y="439" width="546" height="1" fill="#e1e1e5"/>
+<g transform="translate(46 457)" fill="none" stroke="#4a4a52" stroke-width="1.600"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g>
+<text x="82" y="474" class="t">Szukaj „pa” w internecie</text>
+<rect x="445" y="159" width="118" height="24" rx="5" fill="#2b2b30"/>
+<text x="504" y="175" text-anchor="middle" fill="#fff" font-size="12">Pokaż w folderze</text>
+<path d="M501 144l0 15 3.600-3.300 2.600 5.600 2.300-1-2.500-5.500 4.900-.400z" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="24" y="508" width="590" height="1" fill="#e1e1e5"/>
+<rect x="46" y="517" width="45" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="68.5" y="530" class="k" text-anchor="middle">Enter</text>
+<text x="98" y="530" class="s">otwórz</text>
+<rect x="154" y="517" width="78" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="193.0" y="530" class="k" text-anchor="middle">Ctrl+Enter</text>
+<text x="239" y="530" class="s">jako administrator</text>
+<rect x="354" y="517" width="31" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="369.5" y="530" class="k" text-anchor="middle">Tab</text>
+<text x="392" y="530" class="s">działania obok</text>
+<text x="642" y="82" class="n">Na górze jeden najlepszy wynik,</text>
+<text x="642" y="102" class="n">pod nim grupy. Grube litery</text>
+<text x="642" y="122" class="n">mówią, skąd się wziął.</text>
+<text x="642" y="158" class="n">Działania są tylko przy</text>
+<text x="642" y="178" class="n">zaznaczonym: pokaż w folderze,</text>
+<text x="642" y="198" class="n">kopiuj ścieżkę, na końcu jako</text>
+<text x="642" y="218" class="n">administrator. Przy oknie:</text>
+<text x="642" y="238" class="n">zamknij okno.</text>
+<text x="642" y="274" class="n">Strzałka w prawo na końcu</text>
+<text x="642" y="294" class="n">tekstu pokazuje podgląd pliku.</text>
+<text x="642" y="330" class="n">Pliki bierzemy z indeksu, który</text>
+<text x="642" y="350" class="n">Windows i tak prowadzi. Dochodzą</text>
+<text x="642" y="370" class="n">pod spodem, a zaznaczenie</text>
+<text x="642" y="390" class="n">zostaje na swoim wyniku.</text>
+<text x="642" y="426" class="n">W internecie szuka dopiero po</text>
+<text x="642" y="446" class="n">Enterze, w Twojej przeglądarce.</text>
+<g transform="translate(0 40)"><text x="24" y="556" class="tag" >B · Lista i podgląd</text>
+<rect x="24" y="572" width="780" height="372" rx="12" fill="#f8f8fa" filter="url(#shadow)"/>
+<use href="#lens" transform="translate(44 589) scale(1)" stroke="#1a1a1a"/>
+<text x="74" y="605" class="q" >parag</text>
+<rect x="129.0" y="587" width="1.600" height="24" fill="#0a63c9"/>
+<rect x="24" y="626" width="780" height="1" fill="#e1e1e5"/>
+<rect x="424" y="627" width="1" height="281" fill="#e1e1e5"/>
+<rect x="32" y="638" width="384" height="44" rx="6" fill="#dbe8f8"/><rect x="32" y="651" width="3" height="18" rx="1.500" fill="#0a84ff"/>
+<g transform="translate(46 648) scale(1.0)"><path d="M4 1h11l5 5v17h-16z" fill="#fff" stroke="#9a9aa2"/><path d="M15 1v5h5" fill="none" stroke="#9a9aa2"/><rect x="4" y="13" width="16" height="6" fill="#c9402f"/></g>
+<text x="82" y="657" class="t" ><tspan class="b">parag</tspan>on-grudzień.pdf</text>
+<text x="82" y="673" class="s" >Dokumenty › Rachunki</text>
+<g transform="translate(46 694) scale(1.0)"><path d="M4 1h11l5 5v17h-16z" fill="#fff" stroke="#9a9aa2"/><path d="M15 1v5h5" fill="none" stroke="#9a9aa2"/><rect x="4" y="13" width="16" height="6" fill="#c9402f"/></g>
+<text x="82" y="703" class="t" ><tspan class="b">parag</tspan>on-listopad.pdf</text>
+<text x="82" y="719" class="s" >Dokumenty › Rachunki</text>
+<g transform="translate(46 740) scale(1.0)"><path d="M4 1h11l5 5v17h-16z" fill="#fff" stroke="#9a9aa2"/><path d="M15 1v5h5" fill="none" stroke="#9a9aa2"/><path d="M7 11h10M7 14.500h10M7 18h6" stroke="#2f7fd6" stroke-width="1.600"/></g>
+<text x="82" y="749" class="t" ><tspan class="b">Parag</tspan>ony 2026.docx</text>
+<text x="82" y="765" class="s" >Pulpit</text>
+<g transform="translate(46 786) scale(1.0)" fill="none" stroke="#4a4a52" stroke-width="1.600"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g>
+<text x="82" y="803" class="t" >Szukaj „parag” w internecie</text>
+<rect x="446" y="644" width="82" height="106" rx="3" fill="#fff" stroke="#cfcfd5"/>
+<rect x="457" y="660" width="50" height="3" rx="1.500" fill="#c3c7cf"/>
+<rect x="457" y="673" width="60" height="3" rx="1.500" fill="#c3c7cf"/>
+<rect x="457" y="686" width="44" height="3" rx="1.500" fill="#c3c7cf"/>
+<rect x="457" y="699" width="60" height="3" rx="1.500" fill="#c3c7cf"/>
+<rect x="457" y="712" width="36" height="3" rx="1.500" fill="#c3c7cf"/>
+<rect x="489" y="730" width="28" height="4" rx="2" fill="#8a8f99"/>
+<text x="544" y="660" class="h2" >paragon-grudzień.pdf</text>
+<text x="544" y="682" class="s" >PDF · 184 KB</text>
+<text x="544" y="700" class="s" >zmieniony wczoraj, 18:20</text>
+<text x="544" y="718" class="s" >Dokumenty › Rachunki</text>
+<use href="#folder" transform="translate(448 770) scale(1)" stroke="#5f5f66"/>
+<text x="476" y="783" class="t" >Pokaż w folderze</text>
+<rect x="731" y="770" width="51" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="756.5" y="783" class="k" text-anchor="middle">Ctrl+O</text>
+<use href="#copy" transform="translate(448 804) scale(1)" stroke="#5f5f66"/>
+<text x="476" y="817" class="t" >Kopiuj ścieżkę</text>
+<rect x="700" y="804" width="82" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="741" y="817" class="k" text-anchor="middle">Ctrl+Shift+C</text>
+<g transform="translate(448 839)" fill="none" stroke="#5f5f66" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"><path d="M7 2h-5v12h12v-5M9 2h5v5M14 2l-7 7"/></g>
+<text x="476" y="851" class="t" >Otwórz w innym programie…</text>
+<rect x="731" y="838" width="51" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="756.5" y="851" class="k" text-anchor="middle">Ctrl+K</text>
+<rect x="24" y="908" width="780" height="1" fill="#e1e1e5"/>
+<rect x="46" y="918" width="45" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="68.5" y="931" class="k" text-anchor="middle">Enter</text>
+<text x="98" y="931" class="s" >otwórz</text>
+<rect x="154" y="918" width="31" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="169.5" y="931" class="k" text-anchor="middle">Esc</text>
+<text x="192" y="931" class="s" >zamknij</text>
+<text x="824" y="602" class="n" >Działania widać od</text>
+<text x="824" y="622" class="n" >razu, z klawiszami.</text>
+<text x="824" y="662" class="n" >Podgląd tylko dla</text>
+<text x="824" y="682" class="n" >plików, które Windows</text>
+<text x="824" y="702" class="n" >umie pokazać sam.</text>
+<text x="824" y="742" class="n" >Okno większe o jedną</text>
+<text x="824" y="762" class="n" >trzecią niż w A.</text>
+</g>
+<text x="24" y="1026" class="tag">Zanim coś wpiszesz</text>
+<text x="516" y="1026" class="tag">Skąd się otwiera</text>
+<rect x="24" y="1042" width="470" height="294" rx="12" fill="#f8f8fa" filter="url(#shadow)"/>
+<use href="#lens" transform="translate(44 1059) scale(1)" stroke="#1a1a1a"/>
+<rect x="74" y="1057" width="1.600" height="24" fill="#0a63c9"/>
+<text x="82" y="1075" class="q" style="fill:#75757d">Szukaj</text>
+<rect x="24" y="1096" width="470" height="1" fill="#e1e1e5"/>
+<text x="46" y="1125" class="cap">OSTATNIO</text>
+<text x="472" y="1125" class="a" text-anchor="end">Wyczyść</text>
+<g transform="translate(46 1141)"><rect width="24" height="24" rx="6" fill="#2f7fd6"/><circle cx="12" cy="13" r="6.500" fill="#fff"/><circle cx="9.500" cy="11" r="1.500" fill="#d2553f"/><circle cx="14" cy="10.500" r="1.500" fill="#f2b632"/><circle cx="15" cy="15" r="1.500" fill="#37a884"/></g>
+<text x="82" y="1150" class="t">Paint</text>
+<text x="82" y="1166" class="s">Program</text>
+<g transform="translate(46 1185)"><path d="M4 1h11l5 5v17h-16z" fill="#fff" stroke="#9a9aa2"/><path d="M15 1v5h5" fill="none" stroke="#9a9aa2"/><rect x="4" y="13" width="16" height="6" fill="#c9402f"/></g>
+<text x="82" y="1194" class="t">paragon-grudzień.pdf</text>
+<text x="82" y="1210" class="s">Dokumenty › Rachunki</text>
+<text x="46" y="1244" class="cap">PIERWSZY ZNAK ZAWĘŻA</text>
+<rect x="46" y="1258" width="24" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="58.0" y="1271" class="k" text-anchor="middle">?</text>
+<text x="78" y="1272" class="t">pliki</text>
+<rect x="150" y="1258" width="24" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="162.0" y="1271" class="k" text-anchor="middle">=</text>
+<text x="182" y="1272" class="t">obliczenia</text>
+<rect x="290" y="1258" width="24" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="302.0" y="1271" class="k" text-anchor="middle">&gt;</text>
+<text x="322" y="1272" class="t">polecenie</text>
+<text x="46" y="1306" class="s">Bez znaku szuka we wszystkim naraz, a „12*7” i tak policzy.</text>
+<rect x="516" y="1042" width="460" height="358" rx="8" fill="#f3f3f3" filter="url(#shadow)"/>
+<rect x="532" y="1058" width="428" height="32" rx="6" fill="#dfe9f6"/><g fill="#1a1a1a"><rect x="546" y="1067" width="6" height="6" rx="1.500"/><rect x="546" y="1075" width="6" height="6" rx="1.500"/><rect x="554" y="1067" width="6" height="6" rx="1.500"/><rect x="554" y="1075" width="6" height="6" rx="1.500"/></g>
+<rect x="570" y="1062" width="28" height="24" rx="5" fill="#c9d9ee"/>
+<use href="#lens" transform="translate(576 1066) scale(0.85)" stroke="#1a1a1a"/>
+<text x="612" y="1079" class="h2">Paint</text>
+<text x="946" y="1079" class="s" text-anchor="end">lupa na pasku, obok Start</text>
+<text x="536" y="1116" class="cap">USTAWIENIA › START I WYSZUKIWANIE</text>
+<rect x="532" y="1126" width="428" height="48" rx="5" fill="#fff" stroke="#e3e3e6"/>
+<text x="546" y="1147" class="t">Skrót klawiszowy</text>
+<text x="546" y="1164" class="s">Zamiast menu okna. Gdy jest zajęty, podsuniemy inny.</text>
+<rect x="862" y="1141" width="84" height="18" rx="4" fill="#fff" stroke="#c9c9cf"/>
+<text x="904.0" y="1154" class="k" text-anchor="middle">Alt+Spacja</text>
+<rect x="532" y="1179" width="428" height="48" rx="5" fill="#fff" stroke="#e3e3e6"/>
+<text x="546" y="1200" class="t">Przycisk Start otwiera tę wyszukiwarkę</text>
+<text x="546" y="1217" class="s">Menu Windows zostaje pod klawiszem Windows</text>
+<rect x="906" y="1193" width="40" height="20" rx="10" fill="#fff" stroke="#8a8a90"/><circle cx="916" cy="1203" r="6" fill="#5f5f66"/>
+<rect x="532" y="1232" width="428" height="48" rx="5" fill="#fff" stroke="#e3e3e6"/>
+<text x="546" y="1253" class="t">Pliki</text>
+<text x="546" y="1270" class="s">Z indeksu Windows</text>
+<rect x="906" y="1246" width="40" height="20" rx="10" fill="#0a84ff" stroke="#0a84ff"/><circle cx="936" cy="1256" r="6" fill="#fff"/>
+<rect x="532" y="1285" width="428" height="48" rx="5" fill="#fff" stroke="#e3e3e6"/>
+<text x="546" y="1306" class="t">Pokazuj „Ostatnio”</text>
+<text x="546" y="1323" class="s">Lista zostaje na tym komputerze</text>
+<rect x="906" y="1299" width="40" height="20" rx="10" fill="#0a84ff" stroke="#0a84ff"/><circle cx="936" cy="1309" r="6" fill="#fff"/>
+<rect x="532" y="1338" width="428" height="48" rx="5" fill="#fff" stroke="#e3e3e6"/>
+<text x="546" y="1359" class="t">Podpowiedź „Szukaj w internecie”</text>
+<text x="546" y="1376" class="s">Na samym dole listy</text>
+<rect x="906" y="1352" width="40" height="20" rx="10" fill="#0a84ff" stroke="#0a84ff"/><circle cx="936" cy="1362" r="6" fill="#fff"/>
+</svg>

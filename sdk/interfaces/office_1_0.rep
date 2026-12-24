@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "office", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// What an office worker checks every day: the VPN, the network drives, the
+// printer. Lists change as a whole and are small: list properties.
+
+#include <QtCore>
+
+class OfficeV1_0
+{
+    // The user's VPN connections:
+    //   id         QString  for connect / disconnect
+    //   name       QString
+    //   state      QString  "connected", "connecting", "disconnected"
+    PROP(QVariantList vpns READONLY);
+
+    // Network drives the user mapped (Windows) or listed in fstab (Linux):
+    //   id         QString  for reconnect: "Z:" or the mount point
+    //   name       QString  "Z:" or the mount point
+    //   remote     QString  \\server\share, server:/export
+    //   connected  bool     false: shown in red, reconnect offered
+    PROP(QVariantList drives READONLY);
+
+    // Printers, the default first:
+    //   id         QString  for cancelJob
+    //   name       QString
+    //   isDefault  bool
+    //   state      QString  "ready", "printing", "offline", "paper", "jam", "error", "paused"
+    //   jobs       QVariantList  { id int, document QString, owner QString, state QString
+    //                              ("printing", "waiting", "error", "paused") }
+    PROP(QVariantList printers READONLY);
+
+    SLOT(void connectVpn(QString id));
+    SLOT(void disconnectVpn(QString id));
+    SLOT(void reconnectDrive(QString id));
+    SLOT(void cancelJob(QString printerId, int jobId));
+    // Opens the system's own page for printers, or the VPN settings: "printers", "vpn".
+    SLOT(void openSettings(QString page));
+};

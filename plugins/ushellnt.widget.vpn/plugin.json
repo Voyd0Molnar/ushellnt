@@ -1,0 +1,47 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.vpn",
+  "name": {
+    "en": "VPN",
+    "pl": "VPN",
+    "de": "VPN",
+    "da": "VPN",
+    "ru": "VPN"
+  },
+  "description": {
+    "en": "The VPN: connected or not; a click connects and disconnects the user's VPN connections.",
+    "pl": "VPN: połączony czy nie; kliknięcie łączy i rozłącza połączenia VPN użytkownika.",
+    "de": "Das VPN: verbunden oder nicht; ein Klick verbindet und trennt die VPN-Verbindungen des Benutzers.",
+    "da": "VPN: forbundet eller ej; et klik opretter og afbryder brugerens VPN-forbindelser.",
+    "ru": "VPN: подключён или нет; щелчок подключает и отключает VPN-подключения пользователя."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Vpn.qml"
+  },
+  "requires": {
+    "office": "^1"
+  },
+  "widget": {
+    "glyph": "M9 1.5l6.5 2.3v4.7c0 4-2.7 6.6-6.5 8-3.8-1.4-6.5-4-6.5-8V3.8zM7.3 8a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0zM9 9.7v2.6",
+    "waits": {
+      "en": "No connections on this computer",
+      "pl": "Brak połączeń na tym komputerze",
+      "de": "Keine Verbindungen auf diesem Computer",
+      "da": "Ingen forbindelser på denne computer",
+      "ru": "Нет подключений на этом компьютере"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {}
+}

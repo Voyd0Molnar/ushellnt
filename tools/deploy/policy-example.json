@@ -1,0 +1,6 @@
+{
+  "lockLayout": true,
+  "defaultLayout": "/etc/xdg/ushellnt/office-layout.json",
+  "settings": { "theme": "ushellnt.theme.liquid", "accent": "#0063b1" },
+  "disablePlugins": ["ushellnt.panel.getapps", "ushellnt.panel.tasks"]
+}

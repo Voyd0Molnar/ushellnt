@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "tray", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The notification-area icons. On Windows the provider hosts the tray next
+// to Explorer (prototypes/win32/tray-host); on Linux it would be a
+// StatusNotifierItem host.
+
+#include <QtCore>
+
+class TrayV1_0
+{
+    // One map per icon, in the order the icons appeared. A list property,
+    // not a MODEL: a Qt Remote Objects model replica crashed under frequent
+    // per-value updates (processes/1, 2026-12-02), and tray icons change
+    // often (blinking, tooltips with progress).
+    //   iconId     QString  opaque; the same again after the app restarts
+    //                       when the app gives its icon a stable identity
+    //   appId      QString  see sdk/interfaces/README.md
+    //   appName    QString  display name of the app
+    //   tooltip    QString  may contain line breaks
+    //   iconUrl    QUrl     file: URL in the provider's cache; a changed icon
+    //                       is a new URL
+    //   monochrome bool     a white-only icon made for a dark taskbar: draw it
+    //                       tinted or on a dark backing
+    //   blinking   bool     the app changes its icon for attention
+    //   hidden     bool     the app asked to hide it: do not show the icon
+    PROP(QVariantList icons READONLY);
+
+    // User actions. x and y are physical screen pixels: where the app should
+    // open its menu or window; -1, -1 means "where the pointer is". The core
+    // gives the provider the right to bring windows to the front before
+    // each call.
+    SLOT(void activate(QString iconId, int x, int y));          // left click
+    SLOT(void doubleClick(QString iconId, int x, int y));
+    SLOT(void middleClick(QString iconId, int x, int y));
+    SLOT(void contextMenu(QString iconId, int x, int y));       // right click
+    // Vertical wheel movement in eighths of a degree (120 = one step).
+    SLOT(void wheel(QString iconId, int delta));
+    // The pointer entered or left the icon (some apps show a rich tooltip).
+    SLOT(void hover(QString iconId, bool entered, int x, int y));
+
+    // A balloon the app asked for. Consumers may show it as a notification.
+    //   kind: 0 none, 1 info, 2 warning, 3 error
+    SIGNAL(balloon(QString iconId, QString title, QString text, int kind));
+};

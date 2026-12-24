@@ -1,0 +1,53 @@
+{
+    "##": "Scoop manifest for the GitHub edition - a template: tools/package-manifests.py fills version, url, hash and extract_dir, and the PLACEHOLDER owner/repo (docs/packages.md). SPDX-License-Identifier: MPL-2.0",
+    "version": "0.0.0",
+    "description": "A light desktop shell for Windows: a dock, a menu bar, a tray and widgets on every monitor, built from plugins you choose (GitHub edition: unsigned, no updater).",
+    "homepage": "https://github.com/PLACEHOLDER-owner/PLACEHOLDER-repo",
+    "license": "MPL-2.0",
+    "notes": [
+        "Start it: ushellnt-guard (or the uShellNT shortcut in the Start menu).",
+        "Settings live in %LOCALAPPDATA%\\uShellNT and survive updates; the portable mode (bin\\portable) is not for Scoop installs.",
+        "Before 'scoop uninstall ushellnt': ushellnt msg cleanup now - it undoes what uShellNT set up in Windows."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/PLACEHOLDER-owner/PLACEHOLDER-repo/releases/download/v0.0.0/uShellNT-0.0.0-github-x64.zip",
+            "hash": "PLACEHOLDER-sha256",
+            "extract_dir": "uShellNT-0.0.0-x64"
+        }
+    },
+    "bin": [
+        [
+            "bin\\ushellnt.com",
+            "ushellnt"
+        ],
+        "bin\\ushellnt-guard.exe"
+    ],
+    "shortcuts": [
+        [
+            "bin\\ushellnt-guard.exe",
+            "uShellNT"
+        ]
+    ],
+    "pre_uninstall": [
+        "if (Test-Path \"$dir\\bin\\ushellnt.com\") {",
+        "    & \"$dir\\bin\\ushellnt.com\" msg quit 2>$null | Out-Null",
+        "    Start-Sleep -Seconds 3",
+        "    & \"$dir\\bin\\ushellnt.com\" restore-taskbar 2>$null | Out-Null",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/PLACEHOLDER-owner/PLACEHOLDER-repo"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/PLACEHOLDER-owner/PLACEHOLDER-repo/releases/download/v$version/uShellNT-$version-github-x64.zip",
+                "hash": {
+                    "url": "$url.sha256"
+                },
+                "extract_dir": "uShellNT-$version-x64"
+            }
+        }
+    }
+}

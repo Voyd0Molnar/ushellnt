@@ -1,0 +1,35 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.plugins",
+  "name": {
+    "en": "Plugins",
+    "pl": "Wtyczki",
+    "de": "Plugins",
+    "da": "Plugins",
+    "ru": "Плагины"
+  },
+  "description": {
+    "en": "Every installed plugin: what it is, whether it runs here or why not, and what it is allowed to do, in plain words.",
+    "pl": "Wszystkie zainstalowane wtyczki: czym są, czy tu działają albo dlaczego nie, i na co mają pozwolenie, prostymi słowami.",
+    "de": "Alle installierten Plugins: was sie sind, ob sie hier laufen oder warum nicht, und was sie dürfen, in einfachen Worten.",
+    "da": "Alle installerede plugins: hvad de er, om de kører her, eller hvorfor ikke, og hvad de må, i almindelige ord.",
+    "ru": "Все установленные плагины: что это, работают ли они здесь или почему нет и что им разрешено, простыми словами."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "entry": {
+    "qml": "Plugins.qml"
+  },
+  "panel": {
+    "width": 760,
+    "height": 600,
+    "minWidth": 480,
+    "minHeight": 360
+  }
+}

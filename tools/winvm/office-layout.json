@@ -1,0 +1,87 @@
+{
+  "theme": "ushellnt.theme.liquid",
+  "surfaces": [
+    {
+      "plugin": "ushellnt.dock",
+      "edge": "bottom",
+      "screens": "all",
+      "mode": "reserve",
+      "slots": {
+        "center": [
+          {
+            "id": "apps",
+            "plugin": "ushellnt.widget.apps",
+            "size": "4x1"
+          }
+        ],
+        "end": [
+          {
+            "id": "machine",
+            "plugin": "ushellnt.widget.machine",
+            "size": "2x1",
+            "settings": {
+              "tags": "SRV-PROD-*=PROD #d70015; remote=REMOTE orange; *=VM #0a84ff"
+            }
+          },
+          {
+            "id": "vpn",
+            "plugin": "ushellnt.widget.vpn",
+            "size": "1x1"
+          },
+          {
+            "id": "netdrives",
+            "plugin": "ushellnt.widget.netdrives",
+            "size": "1x1",
+            "settings": {
+              "always": true
+            }
+          },
+          {
+            "id": "printer",
+            "plugin": "ushellnt.widget.printer",
+            "size": "1x1"
+          },
+          {
+            "id": "security",
+            "plugin": "ushellnt.widget.security",
+            "size": "1x1",
+            "settings": {
+              "always": true
+            }
+          },
+          {
+            "id": "weather",
+            "plugin": "ushellnt.widget.weather",
+            "settings": {
+              "city": "Berlin"
+            }
+          },
+          {
+            "id": "nowplaying",
+            "plugin": "ushellnt.widget.nowplaying",
+            "size": "4x1",
+            "settings": {
+              "showIdle": true,
+              "showNext": true
+            }
+          },
+          {
+            "id": "volume",
+            "plugin": "ushellnt.widget.volume"
+          },
+          {
+            "id": "brightness",
+            "plugin": "ushellnt.widget.brightness",
+            "settings": {
+              "showPercent": true
+            }
+          },
+          {
+            "id": "clock",
+            "plugin": "ushellnt.widget.clock"
+          }
+        ]
+      }
+    }
+  ]
+}

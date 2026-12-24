@@ -1,0 +1,47 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.printer",
+  "name": {
+    "en": "Printer",
+    "pl": "Drukarka",
+    "de": "Drucker",
+    "da": "Printer",
+    "ru": "Принтер"
+  },
+  "description": {
+    "en": "The default printer's state (offline, paper, jam) and its queue; cancel a stuck job.",
+    "pl": "Stan domyślnej drukarki (offline, papier, zacięcie) i jej kolejka; anulowanie zablokowanego wydruku.",
+    "de": "Der Zustand des Standarddruckers (offline, Papier, Stau) und seine Warteschlange; einen hängenden Auftrag abbrechen.",
+    "da": "Standardprinterens tilstand (offline, papir, papirstop) og dens kø; annullér et job, der sidder fast.",
+    "ru": "Состояние принтера по умолчанию (не в сети, бумага, замятие) и его очередь; отмена застрявшего задания."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Printer.qml"
+  },
+  "requires": {
+    "office": "^1"
+  },
+  "widget": {
+    "glyph": "M5 6V2h8v4M5 13H2.5V6h13v7H13M5 10.5h8v5.5h-8z",
+    "waits": {
+      "en": "None on this computer",
+      "pl": "Brak na tym komputerze",
+      "de": "Keiner auf diesem Computer",
+      "da": "Ingen på denne computer",
+      "ru": "Нет на этом компьютере"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {}
+}

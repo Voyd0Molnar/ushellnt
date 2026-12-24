@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MPL-2.0
+# winget installer manifest for the GitHub edition - a template:
+# tools/package-manifests.py fills the {{...}} fields (docs/packages.md).
+# The zip holds one folder, uShellNT-<version>-<arch>\, with bin\ in it
+# (tools\package-windows.cmd); winget unpacks it as a portable app and puts
+# bin\ on PATH (ArchiveBinariesDependOnPath), so the programs find the Qt
+# and VC runtime DLLs beside them. The zip is unsigned on purpose
+# (docs/store-compliance.md): its SHA-256 is what winget checks.
+PackageIdentifier: {{PACKAGE_ID}}
+PackageVersion: {{VERSION}}
+MinimumOSVersion: 10.0.19045.0
+InstallerType: zip
+NestedInstallerType: portable
+ArchiveBinariesDependOnPath: true
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/{{REPO}}/releases/download/v{{VERSION}}/uShellNT-{{VERSION}}-github-x64.zip
+    InstallerSha256: {{SHA256_X64}}
+    NestedInstallerFiles:
+      - RelativeFilePath: uShellNT-{{VERSION}}-x64\bin\ushellnt.com
+        PortableCommandAlias: ushellnt
+      - RelativeFilePath: uShellNT-{{VERSION}}-x64\bin\ushellnt-guard.exe
+        PortableCommandAlias: ushellnt-guard
+# ARM64: once an arm64 zip is built and tested on Windows on ARM (Windows 11
+# only - Qt 6.8), uncomment and run the tool with --arm64-zip.
+#  - Architecture: arm64
+#    MinimumOSVersion: 10.0.22000.0
+#    InstallerUrl: https://github.com/{{REPO}}/releases/download/v{{VERSION}}/uShellNT-{{VERSION}}-github-arm64.zip
+#    InstallerSha256: {{SHA256_ARM64}}
+#    NestedInstallerFiles:
+#      - RelativeFilePath: uShellNT-{{VERSION}}-arm64\bin\ushellnt.com
+#        PortableCommandAlias: ushellnt
+#      - RelativeFilePath: uShellNT-{{VERSION}}-arm64\bin\ushellnt-guard.exe
+#        PortableCommandAlias: ushellnt-guard
+ManifestType: installer
+ManifestVersion: 1.10.0

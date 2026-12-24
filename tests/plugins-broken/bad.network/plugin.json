@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "bad.network",
+  "name": "network",
+  "description": "Broken on purpose: a host the manifest does not name.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "widget",
+  "entry": {
+    "qml": "Widget.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ]
+  },
+  "permissions": {
+    "network": [
+      "api.example.com"
+    ],
+    "secrets": false,
+    "launch": false,
+    "processes": false,
+    "windows": false,
+    "files": [],
+    "system": []
+  }
+}

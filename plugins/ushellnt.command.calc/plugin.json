@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.command.calc",
+  "name": {
+    "en": "Calculator",
+    "pl": "Kalkulator",
+    "de": "Rechner",
+    "da": "Lommeregner",
+    "ru": "Калькулятор"
+  },
+  "description": {
+    "en": "Sums and unit conversions in the search: type \"2 + 3 * 4\" or \"10 km in mi\", Enter copies the answer.",
+    "pl": "Obliczenia i przeliczanie jednostek w wyszukiwarce: wpisz „2 + 3 * 4” albo „10 km in mi”, Enter kopiuje wynik.",
+    "de": "Rechnen und Einheiten umrechnen in der Suche: „2 + 3 * 4“ oder „10 km in mi“ eingeben, die Eingabetaste kopiert das Ergebnis.",
+    "da": "Regnestykker og enheder i søgningen: skriv “2 + 3 * 4” eller “10 km in mi”, Enter kopierer svaret.",
+    "ru": "Вычисления и перевод единиц в поиске: введите «2 + 3 * 4» или «10 km in mi», Enter скопирует ответ."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "command",
+  "entry": {
+    "qml": "Calc.qml"
+  }
+}

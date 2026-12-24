@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "bad.command",
+  "name": "command",
+  "description": "Broken on purpose: a command plugin with neither commands nor a search.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "command",
+  "entry": {
+    "qml": "Commands.qml"
+  }
+}

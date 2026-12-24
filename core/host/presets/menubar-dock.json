@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "Menu bar and dock",
+    "pl": "Pasek menu i dok",
+    "de": "Menüleiste und Dock",
+    "da": "Menulinje og dock",
+    "ru": "Строка меню и док"
+  },
+  "description": {
+    "en": "Status in a slim bar on top, apps in a dock at the bottom.",
+    "pl": "Stan na wąskim pasku u góry, aplikacje w doku na dole.",
+    "de": "Der Status in einer schmalen Leiste oben, die Apps in einem Dock unten.",
+    "da": "Status i en smal bjælke øverst, apps i en dock nederst.",
+    "ru": "Состояние на узкой панели сверху, приложения в доке снизу."
+  },
+  "parts": {
+    "bars": {
+      "surfaces": [
+        {
+          "plugin": "ushellnt.menubar",
+          "edge": "top",
+          "screens": "all",
+          "mode": "reserve",
+          "slots": {
+            "end": [
+              {
+                "plugin": "ushellnt.widget.sysmon"
+              },
+              {
+                "plugin": "ushellnt.widget.privacy"
+              },
+              {
+                "plugin": "ushellnt.widget.tray",
+                "size": "2x1"
+              },
+              {
+                "plugin": "ushellnt.widget.volume"
+              },
+              {
+                "plugin": "ushellnt.widget.battery"
+              },
+              {
+                "plugin": "ushellnt.widget.clock"
+              }
+            ]
+          }
+        },
+        {
+          "plugin": "ushellnt.dock",
+          "edge": "bottom",
+          "screens": "all",
+          "mode": "reserve",
+          "slots": {
+            "center": [
+              {
+                "plugin": "ushellnt.widget.apps",
+                "size": "8x1"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

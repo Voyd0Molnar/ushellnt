@@ -1,0 +1,22 @@
+{
+  "theme": "ushellnt.theme.liquid",
+  "surfaces": [
+    {
+      "plugin": "ushellnt.dock",
+      "edge": "bottom",
+      "screens": "all",
+      "mode": "reserve",
+      "slots": {
+        "center": [
+          { "id": "apps", "plugin": "ushellnt.widget.apps", "size": "4x1" }
+        ],
+        "end": [
+          { "id": "privacy", "plugin": "ushellnt.widget.privacy", "settings": { "showNames": true } },
+          { "id": "tray", "plugin": "ushellnt.widget.tray", "size": "2x1" },
+          { "id": "volume", "plugin": "ushellnt.widget.volume" },
+          { "id": "clock", "plugin": "ushellnt.widget.clock" }
+        ]
+      }
+    }
+  ]
+}

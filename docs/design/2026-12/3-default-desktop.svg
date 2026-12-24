@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif">
+  <!-- Proposal 3 (2026-12-19): the default when µShellNT replaces Windows' taskbar. Liquid theme.
+       Top bar 28 px; floating dock 8 px above the edge; the dock's window is taller than the reserved
+       strip so icons grow to 1.7x over the wallpaper; calendar and quick settings drop from the bar, inside the screen. -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b7d3f3"/><stop offset=".55" stop-color="#4f7fc9"/><stop offset="1" stop-color="#1b3a78"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0a1a3a" flood-opacity=".28"/>
+    </filter>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0a1a3a" flood-opacity=".3"/>
+    </filter>
+    <filter id="blurwall"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="screen"><rect width="1280" height="800"/></clipPath>
+    <style>
+      .bar { fill:#1d1d1f; font-size:13px; }
+      .bs { fill:#1d1d1f; font-size:13px; font-weight:600; }
+      .pt { fill:#1d1d1f; font-size:13px; }
+      .ps { fill:#5f5f66; font-size:11.5px; }
+      .ico { fill:none; stroke:#1d1d1f; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+      .note { fill:#ffffff; font-size:12px; }
+      .noteline { stroke:#ffffff; stroke-width:1; stroke-dasharray:3 3; opacity:.8; }
+    </style>
+  </defs>
+  <g clip-path="url(#screen)">
+  <rect width="1280" height="800" fill="url(#wall)"/>
+  <path d="M0 560 C 260 470, 520 640, 820 520 S 1180 430, 1280 470 L1280 800 L0 800z" fill="#183468" opacity=".35"/>
+
+  <!-- TOP BAR (glass: tint + 1px inner highlight + faint shadow) -->
+  <g filter="url(#sh)"><rect x="0" y="0" width="1280" height="28" fill="#f7f7fa" fill-opacity=".72"/></g>
+  <rect x="0" y="27" width="1280" height="1" fill="#000" opacity=".08"/>
+  <rect x="0" y="0" width="1280" height="1" fill="#fff" opacity=".9"/>
+  <!-- left: start glyph + active app -->
+  <g transform="translate(14,7)"><rect x="0" y="0" width="6" height="6" rx="1.5" fill="#1d1d1f"/><rect x="8" y="0" width="6" height="6" rx="1.5" fill="#1d1d1f"/><rect x="0" y="8" width="6" height="6" rx="1.5" fill="#1d1d1f"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="#1d1d1f" opacity=".45"/></g>
+  <text x="44" y="19" class="bs">File Explorer</text>
+  <!-- centre: clock (open) -->
+  <rect x="572" y="4" width="136" height="20" rx="5" fill="#000" opacity=".07"/>
+  <text x="634" y="19" class="bs" text-anchor="middle">Sat 19 Dec  21:14</text>
+  <circle cx="697" cy="14" r="6.5" fill="#1d1d1f"/><text x="697" y="18" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">2</text>
+  <!-- right: tray overflow, network, volume, battery, quick settings -->
+  <g class="ico" transform="translate(1054,8)"><path d="M2 8l5-5 5 5"/></g>
+  <g transform="translate(1082,7)"><rect width="14" height="14" rx="3" fill="#3a7bd5"/></g>
+  <g transform="translate(1104,7)"><rect width="14" height="14" rx="3" fill="#5aa469"/></g>
+  <g class="ico" transform="translate(1130,7)"><path d="M1 6a10 10 0 0 1 14 0M3.5 9a6.5 6.5 0 0 1 9 0M6 12a3 3 0 0 1 4 0"/></g>
+  <g class="ico" transform="translate(1156,7)"><path d="M1 5h3l4-3v10L4 9H1z M11 4a4 4 0 0 1 0 6"/></g>
+  <g class="ico" transform="translate(1182,8)"><rect x="0" y="1" width="18" height="10" rx="2.5"/><rect x="2" y="3" width="11" height="6" rx="1" fill="#1d1d1f" stroke="none"/><path d="M20 4.5v3"/></g>
+  <rect x="1218" y="4" width="50" height="20" rx="5" fill="#000" opacity=".0"/>
+  <g class="ico" transform="translate(1238,7)"><path d="M0 4h16M0 11h16"/><circle cx="5" cy="4" r="2.4" fill="#f7f7fa"/><circle cx="11" cy="11" r="2.4" fill="#f7f7fa"/></g>
+
+  <!-- CALENDAR POPOVER: under the clock, inside the screen, never wider than ~300 -->
+  <g filter="url(#sh)"><rect x="500" y="36" width="280" height="432" rx="12" fill="#f7f7fa" fill-opacity=".9"/></g>
+  <rect x="500.5" y="36.5" width="279" height="431" rx="11.5" fill="none" stroke="#fff" stroke-opacity=".9"/>
+  <text x="518" y="64" class="bs" style="font-size:15px">December 2026</text>
+  <g class="ico" transform="translate(728,54)"><path d="M6 1L1 6l5 5"/><path d="M22 1l5 5-5 5"/></g>
+  <g class="ps" style="font-size:11px" text-anchor="middle">
+    <text x="534" y="90">Mo</text><text x="569" y="90">Tu</text><text x="604" y="90">We</text><text x="639" y="90">Th</text><text x="674" y="90">Fr</text><text x="709" y="90">Sa</text><text x="744" y="90">Su</text>
+  </g>
+  <g class="pt" text-anchor="middle" style="font-size:12.5px">
+    <text x="569" y="116">1</text><text x="604" y="116">2</text><text x="639" y="116">3</text><text x="674" y="116">4</text><text x="709" y="116">5</text><text x="744" y="116">6</text>
+    <text x="534" y="144">7</text><text x="569" y="144">8</text><text x="604" y="144">9</text><text x="639" y="144">10</text><text x="674" y="144">11</text><text x="709" y="144">12</text><text x="744" y="144">13</text>
+    <text x="534" y="172">14</text><text x="569" y="172">15</text><text x="604" y="172">16</text><text x="639" y="172">17</text><text x="674" y="172">18</text>
+    <text x="744" y="172">20</text>
+    <text x="534" y="200">21</text><text x="569" y="200">22</text><text x="604" y="200">23</text><text x="639" y="200">24</text><text x="674" y="200">25</text><text x="709" y="200">26</text><text x="744" y="200">27</text>
+    <text x="534" y="228">28</text><text x="569" y="228">29</text><text x="604" y="228">30</text><text x="639" y="228">31</text>
+  </g>
+  <circle cx="709" cy="168" r="13" fill="#0a84ff"/><text x="709" y="172" fill="#fff" font-size="12.5" font-weight="600" text-anchor="middle">19</text>
+  <rect x="514" y="244" width="252" height="1" fill="#000" opacity=".08"/>
+  <rect x="518" y="258" width="3" height="28" rx="1.5" fill="#8e8e93"/>
+  <text x="530" y="270" class="pt">No events today</text>
+  <text x="530" y="286" class="ps">From your Windows calendar</text>
+  <rect x="514" y="300" width="252" height="1" fill="#000" opacity=".08"/>
+  <text x="518" y="324" class="bs">Notifications</text><text x="762" y="324" class="ps" text-anchor="end">Clear all</text>
+  <rect x="514" y="334" width="252" height="48" rx="8" fill="#fff" stroke="#e3e3e6"/>
+  <rect x="524" y="344" width="20" height="20" rx="5" fill="#3a7bd5"/>
+  <text x="552" y="355" class="pt" style="font-size:12.5px" font-weight="600">Mail</text><text x="756" y="355" class="ps" text-anchor="end">21:02</text>
+  <text x="552" y="372" class="ps">2 new messages from the team</text>
+  <rect x="514" y="388" width="252" height="48" rx="8" fill="#fff" stroke="#e3e3e6"/>
+  <rect x="524" y="398" width="20" height="20" rx="5" fill="#40464f"/>
+  <text x="552" y="409" class="pt" style="font-size:12.5px" font-weight="600">Terminal</text><text x="756" y="409" class="ps" text-anchor="end">20:47</text>
+  <text x="552" y="426" class="ps">Build finished</text>
+  <text x="518" y="456" class="ps">Open Calendar ›</text>
+
+  <!-- QUICK SETTINGS: from the right end of the bar -->
+  <g filter="url(#sh)"><rect x="932" y="36" width="336" height="330" rx="12" fill="#f7f7fa" fill-opacity=".9"/></g>
+  <rect x="932.5" y="36.5" width="335" height="329" rx="11.5" fill="none" stroke="#fff" stroke-opacity=".9"/>
+  <g transform="translate(948,52)">
+    <rect width="96" height="62" rx="9" fill="#0a84ff" fill-opacity=".2"/>
+    <g fill="none" stroke="#0864c4" stroke-width="1.5" stroke-linecap="round" transform="translate(10,10)"><path d="M1 6a10 10 0 0 1 14 0M3.5 9a6.5 6.5 0 0 1 9 0M6 12a3 3 0 0 1 4 0"/></g>
+    <text x="10" y="44" fill="#0864c4" font-size="12" font-weight="600">Wi-Fi</text><text x="10" y="56" class="ps" style="font-size:10.5px">Home</text>
+    <g transform="translate(106,0)">
+      <rect width="96" height="62" rx="9" fill="#0a84ff" fill-opacity=".2"/>
+      <g fill="none" stroke="#0864c4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(12,9)"><path d="M1 4l8 7-4 3V0l4 3-8 7"/></g>
+      <text x="10" y="44" fill="#0864c4" font-size="12" font-weight="600">Bluetooth</text><text x="10" y="56" class="ps" style="font-size:10.5px">On</text>
+    </g>
+    <g transform="translate(212,0)">
+      <rect width="96" height="62" rx="9" fill="#fff" stroke="#e3e3e6"/>
+      <g class="ico" transform="translate(10,10)"><path d="M12 9A6 6 0 1 1 6 1a5 5 0 0 0 6 8z"/></g>
+      <text x="10" y="44" class="pt" style="font-size:12px" font-weight="600">Focus</text><text x="10" y="56" class="ps" style="font-size:10.5px">Off</text>
+    </g>
+    <g transform="translate(0,72)">
+      <rect width="96" height="62" rx="9" fill="#fff" stroke="#e3e3e6"/>
+      <g class="ico" transform="translate(10,10)"><circle cx="7" cy="7" r="3"/><path d="M7 0v1.5M7 12.5V14M0 7h1.5M12.5 7H14M2 2l1 1M11 11l1 1M2 12l1-1M11 3l1-1"/></g>
+      <text x="10" y="44" class="pt" style="font-size:12px" font-weight="600">Night light</text><text x="10" y="56" class="ps" style="font-size:10.5px">At 22:00</text>
+    </g>
+    <g transform="translate(106,72)">
+      <rect width="96" height="62" rx="9" fill="#fff" stroke="#e3e3e6"/>
+      <g class="ico" transform="translate(10,10)"><rect x="0" y="1" width="16" height="11" rx="2"/><path d="M5 15h6"/></g>
+      <text x="10" y="44" class="pt" style="font-size:12px" font-weight="600">Project</text><text x="10" y="56" class="ps" style="font-size:10.5px">One screen</text>
+    </g>
+    <g transform="translate(212,72)">
+      <rect width="96" height="62" rx="9" fill="#fff" stroke="#e3e3e6"/>
+      <g class="ico" transform="translate(10,11)"><rect x="0" y="1" width="16" height="9" rx="2"/><path d="M18 4v3"/><path d="M7 3l-2 3h4l-2 3" /></g>
+      <text x="10" y="44" class="pt" style="font-size:12px" font-weight="600">Battery saver</text><text x="10" y="56" class="ps" style="font-size:10.5px">Off · 84 %</text>
+    </g>
+    <!-- sliders -->
+    <g transform="translate(0,152)">
+      <g class="ico" transform="translate(2,-6)"><circle cx="6" cy="6" r="2.5"/><path d="M6 0v1M6 11v1M0 6h1M11 6h1"/></g>
+      <rect x="26" y="-2" width="280" height="6" rx="3" fill="#000" opacity=".1"/><rect x="26" y="-2" width="190" height="6" rx="3" fill="#0a84ff"/><circle cx="216" cy="1" r="8" fill="#fff" stroke="#d0d0d5"/>
+    </g>
+    <g transform="translate(0,184)">
+      <g class="ico" transform="translate(2,-6)"><path d="M0 3h2.5l3-2.5v11l-3-2.5H0z M8 3a3 3 0 0 1 0 6"/></g>
+      <rect x="26" y="-2" width="280" height="6" rx="3" fill="#000" opacity=".1"/><rect x="26" y="-2" width="130" height="6" rx="3" fill="#0a84ff"/><circle cx="156" cy="1" r="8" fill="#fff" stroke="#d0d0d5"/>
+    </g>
+    <!-- media -->
+    <g transform="translate(0,206)">
+      <rect width="308" height="60" rx="9" fill="#fff" stroke="#e3e3e6"/>
+      <rect x="10" y="10" width="40" height="40" rx="6" fill="#c7d6ea"/>
+      <text x="60" y="27" class="pt" style="font-size:12.5px" font-weight="600">Nothing playing</text>
+      <text x="60" y="43" class="ps">Media players show here</text>
+      <g fill="#1d1d1f" transform="translate(232,22)"><path d="M0 8l8-6v12z M10 2h2v12h-2z" opacity=".35"/><path d="M26 1l12 7-12 7z"/><path d="M50 2h2v12h-2z M54 2l8 6-8 6z" opacity=".35"/></g>
+    </g>
+  </g>
+  <text x="948" y="350" class="ps">All settings ›</text>
+
+  <!-- DOCK: floating, 8 px gap; pinned | separator | running | stacks; dots under running -->
+  <!-- reserved work-area strip (dashed): only this much is taken from windows -->
+  <rect x="0" y="726" width="1280" height="74" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="6 6"/>
+  <g filter="url(#sh)"><rect x="330" y="732" width="634" height="60" rx="18" fill="#f7f7fa" fill-opacity=".62"/></g>
+  <rect x="330.5" y="732.5" width="633" height="59" rx="17.5" fill="none" stroke="#fff" stroke-opacity=".85"/>
+  <!-- icons: 44 px base; under the pointer grows to 1.7x with cosine falloff over 3 neighbours -->
+  <g>
+    <!-- base y=740, size s; grown icons rise from the dock's edge -->
+    <rect x="344" y="740" width="44" height="44" rx="10" fill="#3a7bd5"/>
+    <rect x="396" y="740" width="44" height="44" rx="10" fill="#e8a33d"/>
+    <rect x="446" y="734" width="50" height="50" rx="11" fill="#5aa469"/>
+    <g filter="url(#lift)">
+    <rect x="502" y="718" width="66" height="66" rx="14" fill="#7a5cc9"/>
+    <rect x="574" y="709" width="75" height="75" rx="16" fill="#d9534f"/>
+    <rect x="655" y="718" width="66" height="66" rx="14" fill="#2b9aa8"/>
+    </g>
+    <rect x="727" y="734" width="50" height="50" rx="11" fill="#40464f"/>
+    <rect x="784" y="744" width="1.2" height="36" fill="#1d1d1f" opacity=".25"/>
+    <rect x="794" y="740" width="44" height="44" rx="10" fill="#8a8f98"/>
+    <rect x="846" y="744" width="1.2" height="36" fill="#1d1d1f" opacity=".25"/>
+    <!-- stacks: fanned, so they read as folders -->
+    <g transform="rotate(-8 878 762)"><rect x="858" y="742" width="40" height="40" rx="8" fill="#c9cdd3" opacity=".7"/></g>
+    <rect x="858" y="740" width="40" height="44" rx="8" fill="#e4e7eb" stroke="#b9bec6"/>
+    <path d="M868 752h20l-2 24h-16z M865 752h26" fill="none" stroke="#5f6670" stroke-width="1.6" stroke-linejoin="round"/>
+    <g transform="rotate(-8 928 762)"><rect x="908" y="742" width="40" height="40" rx="8" fill="#9fb4cf" opacity=".7"/></g>
+    <g transform="rotate(5 928 762)"><rect x="908" y="741" width="40" height="42" rx="8" fill="#b9cbe2"/></g>
+    <rect x="908" y="740" width="40" height="44" rx="8" fill="#d6e2f1" stroke="#9fb4cf"/>
+    <path d="M928 750v18M921 761l7 7 7-7M918 776h20" fill="none" stroke="#3b5a85" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- running dots; focused = pill -->
+  <circle cx="366" cy="788" r="2" fill="#1d1d1f" opacity=".7"/>
+  <rect x="603" y="787" width="16" height="3.5" rx="1.75" fill="#1d1d1f"/>
+  <circle cx="688" cy="788" r="2" fill="#1d1d1f" opacity=".7"/>
+  <circle cx="816" cy="788" r="2" fill="#1d1d1f" opacity=".7"/>
+  <!-- tooltip -->
+  <g filter="url(#sh)"><rect x="571" y="676" width="80" height="24" rx="6" fill="#1d1d1f" fill-opacity=".86"/></g>
+  <text x="611" y="692" fill="#fff" font-size="12" text-anchor="middle">Mail</text>
+  <!-- pointer -->
+  <path d="M612 752l0 16 4-4 3 7 2-1-3-7 6 0z" fill="#fff" stroke="#000" stroke-width="1"/>
+
+  <!-- notes -->
+  <line x1="972" y1="756" x2="1040" y2="722" class="noteline"/>
+  <text x="1046" y="704" class="note">Recycle bin and</text><text x="1046" y="720" class="note">Downloads stacks</text>
+  <line x1="300" y1="712" x2="500" y2="740" class="noteline"/>
+  <text x="40" y="690" class="note">Icons grow to 1.7× above the dock;</text>
+  <text x="40" y="706" class="note">only the dashed strip is kept from windows.</text>
+  <text x="40" y="60" class="note" font-weight="600">Default when µShellNT replaces Windows' taskbar</text>
+  <text x="40" y="78" class="note">Top bar: Start, the app's name, clock, tray, quick settings.</text>
+  <text x="40" y="94" class="note">Dock: 7 pins shipped (Explorer, Edge, Mail, Calendar,</text>
+  <text x="40" y="110" class="note">Photos, Terminal, Settings), running apps, two stacks.</text>
+  <text x="40" y="380" class="note">Calendar: drops from the clock, 280 px wide,</text>
+  <text x="40" y="396" class="note">always inside the screen; events and</text>
+  <text x="40" y="412" class="note">notifications below the month (badge on the clock).</text>
+  </g>
+</svg>

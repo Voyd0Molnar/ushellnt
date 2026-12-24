@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "Nacre",
+    "pl": "Masa perłowa",
+    "de": "Perlmutt",
+    "da": "Perlemor",
+    "ru": "Перламутр"
+  },
+  "description": {
+    "en": "Deep violet glass with a pearly sheen, a glowing accent and the colours of the wallpaper in the glass.",
+    "pl": "Głębokie fioletowe szkło o perłowym połysku, świecący akcent i kolory tapety w szkle.",
+    "de": "Tiefviolettes Glas mit Perlglanz, ein leuchtender Akzent und die Farben des Hintergrundbilds im Glas.",
+    "da": "Dybt violet glas med perleskær, en glødende accentfarve og baggrundens farver i glasset.",
+    "ru": "Тёмно-фиолетовое стекло с жемчужным отливом, светящийся акцент и цвета обоев в стекле."
+  },
+  "parts": {
+    "look": {
+      "theme": "ushellnt.theme.nacre",
+      "glassColour": "wallpaper",
+      "glassTint": 0.55
+    }
+  }
+}

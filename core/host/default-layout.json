@@ -1,0 +1,83 @@
+{
+  "theme": "ushellnt.theme.liquid",
+  "offerOtherScreens": true,
+  "surfaces": [
+    {
+      "plugin": "ushellnt.menubar",
+      "edge": "top",
+      "screens": "primary",
+      "mode": "reserve",
+      "slots": {
+        "start": [
+          {
+            "id": "activeapp",
+            "plugin": "ushellnt.widget.activeapp",
+            "size": "2x1"
+          }
+        ],
+        "center": [
+          {
+            "id": "clock",
+            "plugin": "ushellnt.widget.clock",
+            "size": "1x1"
+          }
+        ],
+        "end": [
+          {
+            "id": "privacy",
+            "plugin": "ushellnt.widget.privacy",
+            "size": "1x1"
+          },
+          {
+            "id": "tray",
+            "plugin": "ushellnt.widget.tray",
+            "size": "2x1"
+          },
+          {
+            "id": "network",
+            "plugin": "ushellnt.widget.network",
+            "size": "1x1"
+          },
+          {
+            "id": "volume",
+            "plugin": "ushellnt.widget.volume",
+            "size": "1x1"
+          },
+          {
+            "id": "battery",
+            "plugin": "ushellnt.widget.battery",
+            "size": "1x1"
+          },
+          {
+            "id": "control",
+            "plugin": "ushellnt.widget.control",
+            "size": "1x1"
+          }
+        ]
+      }
+    },
+    {
+      "plugin": "ushellnt.dock",
+      "edge": "bottom",
+      "screens": "primary",
+      "mode": "reserve",
+      "slots": {
+        "center": [
+          {
+            "id": "apps",
+            "plugin": "ushellnt.widget.apps",
+            "size": "8x1",
+            "settings": {
+              "showStart": false
+            }
+          },
+          {
+            "id": "stacks",
+            "plugin": "ushellnt.widget.stacks",
+            "size": "2x1"
+          }
+        ]
+      }
+    }
+  ]
+}

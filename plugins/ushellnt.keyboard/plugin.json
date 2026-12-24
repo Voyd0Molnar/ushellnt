@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.keyboard",
+  "name": {
+    "en": "Keyboard",
+    "pl": "Klawiatura",
+    "de": "Tastatur",
+    "da": "Tastatur",
+    "ru": "Клавиатура"
+  },
+  "description": {
+    "en": "Caps Lock, Num Lock, the keyboard layout in use and a switch; when a domain account's password runs out.",
+    "pl": "Caps Lock, Num Lock, używany układ klawiatury i jego zmiana; kiedy wygasa hasło konta domenowego.",
+    "de": "Feststelltaste, Num-Taste, die aktive Tastaturbelegung und ihr Wechsel; wann das Kennwort eines Domänenkontos abläuft.",
+    "da": "Caps Lock, Num Lock, det aktive tastaturlayout og skift af det; hvornår en domænekontos adgangskode udløber.",
+    "ru": "Caps Lock, Num Lock, текущая раскладка и её смена; когда истекает пароль доменной учётной записи."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_keyboard"
+  },
+  "provides": [
+    {
+      "service": "keyboard",
+      "version": "1.1",
+      "priority": 100
+    }
+  ]
+}

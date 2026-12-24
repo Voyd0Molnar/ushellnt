@@ -1,0 +1,53 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.sysmon",
+  "name": {
+    "en": "System monitor",
+    "pl": "Monitor systemu",
+    "de": "Systemmonitor",
+    "da": "Systemovervågning",
+    "ru": "Монитор системы"
+  },
+  "description": {
+    "en": "CPU and memory load as two small gauges.",
+    "pl": "Obciążenie procesora i pamięci jako dwa małe wskaźniki.",
+    "de": "CPU- und Speicherauslastung als zwei kleine Anzeigen.",
+    "da": "Belastning af CPU og hukommelse som to små målere.",
+    "ru": "Загрузка ЦП и памяти двумя маленькими индикаторами."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "SysMon.qml"
+  },
+  "requires": {
+    "sysstats": "^1"
+  },
+  "widget": {
+    "glyph": "M1.5 9H5l2-5 3.5 10 2-5h4",
+    "sizes": [
+      "1x1",
+      "2x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "showNetwork": {
+      "type": "boolean",
+      "title": {
+        "en": "Show network speed",
+        "pl": "Pokazuj prędkość sieci",
+        "de": "Netzwerkgeschwindigkeit anzeigen",
+        "da": "Vis netværkshastighed",
+        "ru": "Показывать скорость сети"
+      },
+      "default": false
+    }
+  }
+}

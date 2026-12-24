@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "test.commands.plain",
+  "name": {
+    "en": "Plain commands"
+  },
+  "description": "tst_palette: a command plugin without the processes permission.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "command",
+  "entry": {
+    "qml": "Commands.qml"
+  }
+}

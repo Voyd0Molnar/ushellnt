@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// "providerauth", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// Not a service: the handshake between the core and the provider process
+// it started (docs/plugin-api.md, "Provider authentication"). Every
+// provider process publishes it first, and nothing else until the core has
+// proved itself; widgets cannot ask for it. Implemented once, in
+// sdk/include/ushellnt/providerauth.h, for every provider.
+
+#include <QtCore>
+
+class ProviderAuthV1_0
+{
+    // 32 random bytes, new in every provider process.
+    PROP(QByteArray providerNonce READONLY);
+    // hostProof = HMAC-SHA256(secret, "ushellnt-auth/1 host" 0x00 providerNonce).
+    // Returns HMAC-SHA256(secret, "ushellnt-auth/1 provider" 0x00 hostNonce)
+    // when hostProof is right, otherwise an empty array (and from then on
+    // only empty arrays).
+    SLOT(QByteArray challenge(QByteArray hostNonce, QByteArray hostProof));
+};

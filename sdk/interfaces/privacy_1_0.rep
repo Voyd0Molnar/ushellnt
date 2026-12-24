@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "privacy", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// Which apps use the microphone, the camera or the location right now - what
+// Explorer's own microphone icon says, which a replaced taskbar loses.
+
+#include <QtCore>
+
+class PrivacyV1_0
+{
+    // One row per app and kind, as a whole list (it changes as a whole):
+    //   kind     QString  "microphone", "camera" or "location"
+    //   appId    QString  the program's path, or a Store app's package family name
+    //   appName  QString  display name
+    //   iconUrl  QString  file: URL of the app's icon in the provider's cache, or empty
+    //   since    qint64   when it started, ms since the epoch (0 = unknown)
+    PROP(QVariantList inUse READONLY);
+
+    // Opens the system's privacy settings for that kind.
+    SLOT(void openSettings(QString kind));
+};

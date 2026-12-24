@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "audio", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The default output device: its volume and mute. A list of devices and
+// switching between them, and the per-app mixer, come in a later minor
+// version (ROADMAP 0.3, "Audio").
+
+#include <QtCore>
+
+class AudioV1_0
+{
+    PROP(bool hasDevice = false READONLY);     // false: no output device at all
+    PROP(QString deviceName READONLY);         // "Speakers (Realtek(R) Audio)"
+    PROP(double volume = -1 READONLY);         // 0..1, -1 while unknown
+    PROP(bool muted = false READONLY);
+
+    // Requests: the properties above change once the device has done it.
+    SLOT(void requestVolume(double volume));   // 0..1, clamped
+    // Adds to the volume as the device has it now, so fast mouse wheel steps
+    // add up even before the replica has seen the previous ones.
+    SLOT(void stepVolume(double delta));
+    SLOT(void requestMuted(bool muted));
+};

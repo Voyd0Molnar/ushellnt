@@ -1,0 +1,39 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.win.tray",
+  "name": {
+    "en": "Windows tray",
+    "pl": "Zasobnik Windows",
+    "de": "Windows-Infobereich",
+    "da": "Windows' meddelelsesområde",
+    "ru": "Область уведомлений Windows"
+  },
+  "description": {
+    "en": "Hosts the notification-area icons next to Explorer: every app's tray icon, its tooltip, clicks and menus.",
+    "pl": "Obsługuje ikony obszaru powiadomień obok Eksploratora: ikonę każdej aplikacji, jej podpowiedź, kliknięcia i menu.",
+    "de": "Verwaltet die Symbole des Infobereichs neben dem Explorer: das Symbol jeder App, ihre QuickInfo, Klicks und Menüs.",
+    "da": "Håndterer ikonerne i meddelelsesområdet ved siden af Stifinder: hver apps ikon, dens værktøjstip, klik og menuer.",
+    "ru": "Ведёт значки области уведомлений рядом с Проводником: значок каждого приложения, его подсказку, щелчки и меню."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows"
+  ],
+  "entry": {
+    "library": "ushellnt_win_tray"
+  },
+  "provides": [
+    {
+      "service": "tray",
+      "version": "1.1",
+      "priority": 100
+    }
+  ]
+}

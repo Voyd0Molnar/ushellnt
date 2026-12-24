@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../sdk/schema/colors.schema.json",
+  "name": "Jig",
+  "source": "µShellNT (MPL-2.0): high contrast for long working days, the Jig theme's own colours",
+  "palette": {
+    "page": "#ffffff", "bench": "#fafafa", "steel": "#f0f0f0", "rule": "#8a8a8a",
+    "ink": "#0d0d0d", "graphite": "#3d3d3d", "cobalt": "#0047b3",
+    "pit": "#0a0b0c", "iron": "#0f1012", "anvil": "#17191c", "edge": "#6e727a",
+    "spark": "#f4f4f4", "filings": "#c6c6c6", "arc": "#6cb4ff"
+  },
+  "dark": {
+    "surface": "$iron", "surfaceBorder": "$edge", "highlight": "#00ffffff",
+    "text": "$spark", "textSecondary": "$filings", "accent": "$arc", "shadow": "#80000000",
+    "error": "#ff8a8a", "success": "#7ddc93", "warning": "#ffcf5c",
+    "background": "$pit", "card": "$anvil"
+  },
+  "light": {
+    "surface": "$bench", "surfaceBorder": "$rule", "highlight": "#00ffffff",
+    "text": "$ink", "textSecondary": "$graphite", "accent": "$cobalt", "shadow": "#26000000",
+    "error": "#a8001c", "success": "#00632a", "warning": "#7a4a00",
+    "background": "$page", "card": "$steel"
+  }
+}

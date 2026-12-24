@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "From the wallpaper",
+    "pl": "Z tapety",
+    "de": "Aus dem Hintergrundbild",
+    "da": "Fra baggrunden",
+    "ru": "Из обоев"
+  },
+  "description": {
+    "en": "Liquid glass in your wallpaper's colours: its accent, and a little of its colour in the glass.",
+    "pl": "Szkło Liquid w kolorach Twojej tapety: jej akcent i odrobina jej koloru w szkle.",
+    "de": "Liquid-Glas in den Farben Ihres Hintergrundbilds: sein Akzent und ein wenig seiner Farbe im Glas.",
+    "da": "Liquid-glas i din baggrunds farver: dens accentfarve og lidt af dens farve i glasset.",
+    "ru": "Стекло Liquid в цветах ваших обоев: их акцент и немного их цвета в стекле."
+  },
+  "parts": {
+    "look": {
+      "theme": "ushellnt.theme.liquid",
+      "accent": "wallpaper",
+      "glassColour": "wallpaper"
+    }
+  }
+}

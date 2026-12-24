@@ -1,0 +1,2 @@
+{ "surfaces": [ { "plugin": "ushellnt.dock", "slots": { "center": [
+  { "plugin": "ushellnt.widget.apps", "settings": %SETTINGS% } ] } } ] }

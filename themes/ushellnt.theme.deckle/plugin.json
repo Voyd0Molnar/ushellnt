@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.theme.deckle",
+  "name": {
+    "en": "Deckle",
+    "pl": "Czerpany",
+    "de": "Deckle",
+    "da": "Deckle",
+    "ru": "Deckle"
+  },
+  "description": {
+    "en": "Ink on warm paper: solid, quiet, hairline edges, room to breathe and one muted accent.",
+    "pl": "Atrament na ciepłym papierze: pełne tło, spokój, cienkie krawędzie, dużo miejsca i jeden stonowany akcent.",
+    "de": "Tinte auf warmem Papier: deckend, ruhig, haarfeine Kanten, Luft zum Atmen und ein gedämpfter Akzent.",
+    "da": "Blæk på varmt papir: tæt, rolig, hårfine kanter, god plads og én dæmpet accent.",
+    "ru": "Чернила на тёплой бумаге: плотный фон, спокойствие, тончайшие края, много воздуха и один приглушённый акцент."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "theme",
+  "entry": {
+    "tokens": "tokens.json"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.security",
+  "name": {
+    "en": "Security state",
+    "pl": "Stan zabezpieczeń",
+    "de": "Sicherheitsstatus",
+    "da": "Sikkerhedstilstand",
+    "ru": "Состояние безопасности"
+  },
+  "description": {
+    "en": "A shield: antivirus, firewall, disk encryption and updates; shown when something needs a look.",
+    "pl": "Tarcza: antywirus, zapora, szyfrowanie dysku i aktualizacje; widoczna, gdy coś wymaga uwagi.",
+    "de": "Ein Schild: Virenschutz, Firewall, Laufwerksverschlüsselung und Updates; sichtbar, wenn etwas Aufmerksamkeit braucht.",
+    "da": "Et skjold: antivirus, firewall, diskkryptering og opdateringer; vises, når noget kræver opmærksomhed.",
+    "ru": "Щит: антивирус, брандмауэр, шифрование диска и обновления; виден, когда что-то требует внимания."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Security.qml"
+  },
+  "requires": {
+    "security": "^1"
+  },
+  "widget": {
+    "glyph": "M9 1.5l6.5 2.3v4.7c0 4-2.7 6.6-6.5 8-3.8-1.4-6.5-4-6.5-8V3.8zM6 8.7l2.2 2.2 3.8-4",
+    "waits": {
+      "en": "Shows when something needs attention",
+      "pl": "Pokaże się, gdy coś wymaga uwagi",
+      "de": "Erscheint, wenn etwas Aufmerksamkeit braucht",
+      "da": "Vises, når noget kræver opmærksomhed",
+      "ru": "Появится, когда что-то потребует внимания"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "always": {
+      "type": "boolean",
+      "title": {
+        "en": "Show also when all is well",
+        "pl": "Pokazuj też, gdy wszystko w porządku",
+        "de": "Auch anzeigen, wenn alles in Ordnung ist",
+        "da": "Vis også, når alt er i orden",
+        "ru": "Показывать, даже когда всё в порядке"
+      },
+      "default": false
+    }
+  }
+}

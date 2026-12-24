@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "network", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The connection the computer uses now, the Wi-Fi networks nearby and the
+// Wi-Fi and Bluetooth radios: what the taskbar's network button and its
+// quick settings show. The connection is sent as Windows reports it, on its
+// own events; the Wi-Fi list is looked for only while a consumer watches it
+// (watchNetworks), as an open popover does.
+//
+// Never a password: a secured network without a saved profile is joined in
+// Windows' own list (`connectFinished` says "needsSettings"), never through
+// the shell.
+
+#include <QtCore>
+
+class NetworkV1_0
+{
+    // What the connection to the internet goes through: 0 nothing, 1 a
+    // wired network, 2 Wi-Fi, 3 mobile broadband, 4 something else.
+    PROP(int kind = 0 READONLY);
+    // How far it reaches: 0 nowhere, 1 the local network only, 2 limited
+    // (a sign-in page, a captive portal), 3 the internet.
+    PROP(int connectivity = 0 READONLY);
+    // The connection's name as Windows lists it ("Home", "Ethernet 2");
+    // "" when nothing is connected.
+    PROP(QString name READONLY);
+    // Signal of a Wi-Fi or mobile connection, 0..5 bars; -1 for any other.
+    PROP(int signalBars = -1 READONLY);
+    // A metered connection (a data plan, a phone's hotspot): apps should
+    // download less.
+    PROP(bool metered = false READONLY);
+
+    // There is a Wi-Fi adapter: the list below can be asked for.
+    PROP(bool hasWifi = false READONLY);
+    // The radios' switches: -1 none (or not allowed), 0 off, 1 on.
+    PROP(int wifiRadio = -1 READONLY);
+    PROP(int bluetoothRadio = -1 READONLY);
+
+    // While watched, the Wi-Fi networks in reach, strongest first (the one
+    // connected first of all); empty while nobody watches. One entry per name:
+    //   ssid       QString  the network's name ("" hidden networks are left out)
+    //   strength   int      0..100
+    //   secured    bool     asks for a key or a sign-in
+    //   known      bool     Windows has a profile for it (joined before)
+    //   connected  bool
+    PROP(QVariantList wifiNetworks READONLY);
+    // Looking for networks now (a scan asked for and not finished).
+    PROP(bool scanning = false READONLY);
+    // Windows hides the networks' names from the shell: its location switch
+    // is off for it (Windows 11 24H2 and later). The list is empty then.
+    PROP(bool namesHidden = false READONLY);
+
+    // A consumer shows the list (true) or stopped (false): the provider
+    // looks for networks only while at least one watches, and stops by
+    // itself five minutes after the last `true` nobody took back.
+    SLOT(void watchNetworks(bool on));
+    // Joins a network of the list: one Windows has a profile for, or an open
+    // one (the consumer warns first). Anything else answers "needsSettings".
+    SLOT(void connectWifi(QString ssid));
+    // Leaves the Wi-Fi network connected now.
+    SLOT(void disconnectWifi());
+    // radio: "wifi" or "bluetooth". The property changes once Windows did it.
+    SLOT(void setRadio(QString radio, bool on));
+
+    // What came of connectWifi: "connected", "failed", or "needsSettings"
+    // (a key is needed: the consumer opens Windows' own list of networks).
+    SIGNAL(connectFinished(QString ssid, QString result));
+};

@@ -1,0 +1,36 @@
+{
+  "manifest": 1,
+  "id": "@ID@",
+  "name": "@NAME@",
+  "description": "@NAME@: what it shows, in one sentence.",
+  "version": "0.1.0",
+  "api": "@API@",
+  "license": "@LICENSE@",
+  "kind": "widget",
+  "entry": {
+    "qml": "Widget.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ],
+    "category": "other"
+  },
+  "cards": [
+    {
+      "id": "main",
+      "qml": "Card.qml",
+      "name": "@NAME@",
+      "order": 100
+    }
+  ],
+  "permissions": {
+    "network": [],
+    "secrets": false,
+    "launch": false,
+    "processes": false,
+    "windows": false,
+    "files": [],
+    "system": []
+  }
+}

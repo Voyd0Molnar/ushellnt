@@ -1,0 +1,43 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.notifications",
+  "name": {
+    "en": "Windows notifications",
+    "pl": "Powiadomienia Windows",
+    "de": "Windows-Benachrichtigungen",
+    "da": "Windows-meddelelser",
+    "ru": "Уведомления Windows"
+  },
+  "description": {
+    "en": "Windows' notifications in the Control Center: a history kept only on this computer, searchable, with a rule per app (show, keep silent, hide). Needs the Store version and your yes.",
+    "pl": "Powiadomienia Windows w Centrum sterowania: historia trzymana tylko na tym komputerze, z wyszukiwaniem i regułą dla każdej aplikacji (pokazuj, wycisz, ukryj). Wymaga wersji ze Sklepu i Twojej zgody.",
+    "de": "Die Benachrichtigungen von Windows im Kontrollzentrum: ein Verlauf, der nur auf diesem Computer bleibt, durchsuchbar, mit einer Regel je App (anzeigen, stumm lassen, ausblenden). Braucht die Store-Version und Ihre Zustimmung.",
+    "da": "Windows' meddelelser i Kontrolcenter: en historik, der kun gemmes på denne computer, kan gennemsøges og har en regel pr. app (vis, hold lydløs, skjul). Kræver Store-versionen og dit ja.",
+    "ru": "Уведомления Windows в Центре управления: журнал хранится только на этом компьютере, с поиском и правилом для каждого приложения (показывать, без звука, скрывать). Нужны версия из Microsoft Store и ваше согласие."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_notifications"
+  },
+  "permissions": {
+    "system": ["notifications"]
+  },
+  "provides": [
+    {
+      "service": "notifications",
+      "version": "1.1",
+      "priority": 100
+    }
+  ]
+}

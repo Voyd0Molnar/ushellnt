@@ -1,0 +1,39 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.win.media",
+  "name": {
+    "en": "Windows: media",
+    "pl": "Windows: multimedia",
+    "de": "Windows: Medien",
+    "da": "Windows: medier",
+    "ru": "Windows: мультимедиа"
+  },
+  "description": {
+    "en": "Now playing and playback control through Windows media sessions.",
+    "pl": "Odtwarzana muzyka i sterowanie nią przez sesje multimediów Windows.",
+    "de": "Aktuelle Wiedergabe und ihre Steuerung über die Mediensitzungen von Windows.",
+    "da": "Det, der afspilles nu, og styring af det via Windows' mediesessioner.",
+    "ru": "Текущее воспроизведение и управление им через сеансы мультимедиа Windows."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows"
+  ],
+  "entry": {
+    "library": "ushellnt_win_media"
+  },
+  "provides": [
+    {
+      "service": "media",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.fonts",
+  "name": {
+    "en": "Fonts",
+    "pl": "Czcionki",
+    "de": "Schriften",
+    "da": "Skrifttyper",
+    "ru": "Шрифты"
+  },
+  "description": {
+    "en": "Pick the shell's interface and code fonts from the installed ones and the two that come with it (Inter, Symbols Nerd Font), with a preview.",
+    "pl": "Wybór czcionki interfejsu i kodu spośród zainstalowanych i dwóch dołączonych do powłoki (Inter, Symbols Nerd Font), z podglądem.",
+    "de": "Die Schriften für Oberfläche und Code wählen, aus den installierten und den zwei mitgelieferten (Inter, Symbols Nerd Font), mit Vorschau.",
+    "da": "Vælg skallens skrifttyper til brugerflade og kode blandt de installerede og de to medfølgende (Inter, Symbols Nerd Font), med eksempel.",
+    "ru": "Выбор шрифтов интерфейса и кода из установленных и двух входящих в комплект (Inter, Symbols Nerd Font), с просмотром."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "entry": {
+    "qml": "Fonts.qml"
+  },
+  "panel": {
+    "width": 820,
+    "height": 620,
+    "minWidth": 560,
+    "minHeight": 380
+  }
+}

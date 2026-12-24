@@ -1,0 +1,32 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.command.settings",
+  "name": {
+    "en": "Windows' Settings pages",
+    "pl": "Strony Ustawień Windows",
+    "de": "Seiten der Windows-Einstellungen",
+    "da": "Sider i Windows-indstillinger",
+    "ru": "Страницы параметров Windows"
+  },
+  "description": {
+    "en": "The pages of Windows' Settings in the search: type \"bluetooth\", \"display\" or \"default apps\", Enter opens the page.",
+    "pl": "Strony Ustawień Windows w wyszukiwarce: wpisz „bluetooth”, „ekran” albo „aplikacje domyślne”, Enter otwiera stronę.",
+    "de": "Die Seiten der Windows-Einstellungen in der Suche: „Bluetooth“, „Anzeige“ oder „Standard-Apps“ eingeben, die Eingabetaste öffnet die Seite.",
+    "da": "Siderne i Windows' Indstillinger i søgningen: skriv “bluetooth”, “skærm” eller “standardapps”, Enter åbner siden.",
+    "ru": "Страницы параметров Windows в поиске: введите «bluetooth», «экран» или «приложения по умолчанию», Enter откроет страницу."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "command",
+  "entry": {
+    "qml": "WindowsSettings.qml"
+  },
+  "permissions": {
+    "launch": true
+  }
+}

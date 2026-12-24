@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "bad.api",
+  "name": "api",
+  "description": "Broken on purpose: a core API this SDK is not.",
+  "version": "0.1.0",
+  "api": "^9",
+  "license": "MPL-2.0",
+  "kind": "widget",
+  "entry": {
+    "qml": "Widget.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ]
+  },
+  "permissions": {
+    "network": [],
+    "secrets": false,
+    "launch": false,
+    "processes": false,
+    "windows": false,
+    "files": [],
+    "system": []
+  }
+}

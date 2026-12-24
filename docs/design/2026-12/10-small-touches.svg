@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="710" viewBox="0 0 1000 710" font-family="'Segoe UI Variable Text','Segoe UI',Inter,system-ui,sans-serif">
+  <!-- Proposal 10 (2026-12-23), nothing of it is built: small motion and touches under one switch. All still when Windows' animation effects are off. Redrawn the same day after a second look: half a line of travel and a fade for the minute, one picture fading into the other for the theme, the bin's lid on its hinge, the volume line itself instead of the whole card, one switch instead of four; the glint on the glass is advised against. -->
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#000" flood-opacity="0.18"/></filter>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c8ef"/><stop offset="1" stop-color="#2b58a8"/></linearGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="c1"><rect x="0" y="0" width="16" height="26"/></clipPath>
+    <style>
+      .t { fill:#1a1a1a; font-size:14px; } .s { fill:#5f5f66; font-size:12.5px; }
+      .h1 { fill:#1a1a1a; font-size:21px; font-weight:600; } .h2 { fill:#1a1a1a; font-size:15px; font-weight:600; }
+      .cap { fill:#5f5f66; font-size:11px; letter-spacing:1.2px; font-weight:600; }
+      .bar { fill:#1a1a1a; font-size:15px; font-weight:600; }
+    </style>
+  </defs>
+  <rect width="1000" height="710" fill="url(#wall)"/>
+<rect x="24" y="24" width="306" height="250" rx="8" fill="#f7f7f8" filter="url(#shadow)"/>
+<text x="42" y="56" class="h2">1 · Minuta się przewija</text>
+<text x="42" y="216" class="s">Cyfry, które się zmieniają, przesuwają się</text>
+<text x="42" y="234" class="s">razem o pół wysokości i przenikają, 0,18 s.</text>
+<text x="42" y="252" class="s">Po odblokowaniu od razu stoi właściwa.</text>
+<rect x="42" y="72" width="270" height="118" rx="6" fill="#8fb2e0"/>
+<rect x="347" y="24" width="306" height="250" rx="8" fill="#f7f7f8" filter="url(#shadow)"/>
+<text x="365" y="56" class="h2">2 · Błysk na krawędzi szkła</text>
+<text x="365" y="216" class="s">Jasna kreska idzie za kursorem.</text>
+<text x="365" y="234" class="s">Odradzam: dok ma już falę pod kursorem,</text>
+<text x="365" y="252" class="s">a to drugi efekt w tym samym miejscu.</text>
+<rect x="365" y="72" width="270" height="118" rx="6" fill="#8fb2e0"/>
+<rect x="670" y="24" width="306" height="250" rx="8" fill="#f7f7f8" filter="url(#shadow)"/>
+<text x="688" y="56" class="h2">3 · Motyw zmienia się płynnie</text>
+<text x="688" y="216" class="s">Stary obraz przenika w nowy przez 0,25 s,</text>
+<text x="688" y="234" class="s">wszystkie paski w tej samej klatce.</text>
+<text x="688" y="252" class="s">Dziś kolory przeskakują.</text>
+<rect x="688" y="72" width="270" height="118" rx="6" fill="#8fb2e0"/>
+<rect x="24" y="291" width="306" height="250" rx="8" fill="#f7f7f8" filter="url(#shadow)"/>
+<text x="42" y="323" class="h2">4 · Kosz uchyla klapkę</text>
+<text x="42" y="483" class="s">Gdy trzymasz nad nim coś, co przyjmie.</text>
+<text x="42" y="501" class="s">Klapka obraca się na zawiasie: 0,12 s</text>
+<text x="42" y="519" class="s">w górę, 0,16 s w dół.</text>
+<rect x="42" y="339" width="270" height="118" rx="6" fill="#8fb2e0"/>
+<rect x="347" y="291" width="306" height="250" rx="8" fill="#f7f7f8" filter="url(#shadow)"/>
+<text x="365" y="323" class="h2">5 · Głośność czuje koniec</text>
+<text x="365" y="483" class="s">Przy 100% i przy 0% sama kreska na chwilę</text>
+<text x="365" y="501" class="s">grubieje (0,15 s), raz na dojście do końca.</text>
+<text x="365" y="519" class="s"></text>
+<rect x="365" y="339" width="270" height="118" rx="6" fill="#8fb2e0"/>
+<rect x="670" y="291" width="306" height="250" rx="8" fill="#f7f7f8" filter="url(#shadow)"/>
+<text x="688" y="323" class="h2">6 · Nazwa programu działa</text>
+<text x="688" y="483" class="s">Dziś kliknięcie nic nie robi. Tu otwiera</text>
+<text x="688" y="501" class="s">listę okien, także przy jednym. Kropka:</text>
+<text x="688" y="519" class="s">to na wierzchu. Strzałki, Enter, Esc.</text>
+<rect x="688" y="339" width="270" height="118" rx="6" fill="#8fb2e0"/>
+<g transform="translate(42 72)"><rect y="0" width="270" height="34" rx="6" fill="#eef3fa"/>
+<text x="82" y="22" class="t">śr. 23 gru</text><text x="156" y="22" class="bar">16:00</text>
+<g transform="translate(16 58)" fill="#fff" font-size="22" font-weight="600"><text x="0" y="22">15:59</text><path d="M68 13h14m-5-4l5 4-5 4" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(92 0)"><text x="0" y="22">1</text><text x="24.500" y="21">:</text><text x="10.5" y="11" opacity=".28">5</text><text x="10.5" y="29" opacity=".9">6</text><text x="31.5" y="11" opacity=".28">5</text><text x="31.5" y="29" opacity=".9">0</text><text x="46.5" y="11" opacity=".28">9</text><text x="46.5" y="29" opacity=".9">0</text></g><path d="M160 13h14m-5-4l5 4-5 4" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/><text x="184" y="22">16:00</text></g></g>
+<g transform="translate(365 72)"><rect x="30" y="50" width="210" height="46" rx="14" fill="#eaf1fb" fill-opacity=".82" stroke="#fff" stroke-opacity=".5"/>
+<rect x="44" y="60" width="26" height="26" rx="6" fill="#f2b632"/>
+<rect x="82" y="60" width="26" height="26" rx="6" fill="#2f7fd6"/>
+<rect x="120" y="60" width="26" height="26" rx="6" fill="#3b3b40"/>
+<rect x="158" y="60" width="26" height="26" rx="6" fill="#37a884"/>
+<rect x="196" y="60" width="26" height="26" rx="6" fill="#d2553f"/>
+<rect x="88" y="49" width="96" height="2.4" rx="1.2" fill="url(#gl)"/><ellipse cx="136" cy="52" rx="44" ry="8" fill="#fff" fill-opacity=".28"/>
+<path d="M134 74l0 18 4.500-4 3 7 3-1.300-3-6.700 6 0z" fill="#fff" stroke="#1a1a1a" stroke-width="1.100" stroke-linejoin="round"/></g>
+<g transform="translate(688 72)">
+<rect x="20" y="12" width="230" height="26" rx="8" fill="#f4f7fb"/>
+<rect x="34" y="18" width="14" height="14" rx="4" fill="#0a84ff"/>
+<rect x="60" y="18" width="14" height="14" rx="4" fill="#0a84ff"/>
+<rect x="86" y="18" width="14" height="14" rx="4" fill="#0a84ff"/>
+<rect x="112" y="18" width="14" height="14" rx="4" fill="#0a84ff"/>
+<rect x="138" y="18" width="14" height="14" rx="4" fill="#0a84ff"/>
+<text x="238" y="30" text-anchor="end" font-size="12.5" fill="#1a1a1a">Liquid</text>
+<rect x="20" y="46" width="230" height="26" rx="8" fill="#f4f7fb"/><rect x="34" y="52" width="14" height="14" rx="4" fill="#0a84ff"/><rect x="60" y="52" width="14" height="14" rx="4" fill="#0a84ff"/><rect x="86" y="52" width="14" height="14" rx="4" fill="#0a84ff"/><rect x="112" y="52" width="14" height="14" rx="4" fill="#0a84ff"/><rect x="138" y="52" width="14" height="14" rx="4" fill="#0a84ff"/><text x="238" y="64" text-anchor="end" font-size="12.5" fill="#1a1a1a">Liquid</text><g opacity=".55"><rect x="20" y="46" width="230" height="26" rx="8" fill="#2a211b"/><rect x="34" y="52" width="14" height="14" rx="4" fill="#d98a3d"/><rect x="60" y="52" width="14" height="14" rx="4" fill="#d98a3d"/><rect x="86" y="52" width="14" height="14" rx="4" fill="#d98a3d"/><rect x="112" y="52" width="14" height="14" rx="4" fill="#d98a3d"/><rect x="138" y="52" width="14" height="14" rx="4" fill="#d98a3d"/></g>
+<rect x="20" y="80" width="230" height="26" rx="8" fill="#2a211b"/>
+<rect x="34" y="86" width="14" height="14" rx="4" fill="#d98a3d"/>
+<rect x="60" y="86" width="14" height="14" rx="4" fill="#d98a3d"/>
+<rect x="86" y="86" width="14" height="14" rx="4" fill="#d98a3d"/>
+<rect x="112" y="86" width="14" height="14" rx="4" fill="#d98a3d"/>
+<rect x="138" y="86" width="14" height="14" rx="4" fill="#d98a3d"/>
+<text x="238" y="98" text-anchor="end" font-size="12.5" fill="#f3e6d8">Tallow</text>
+</g>
+<g transform="translate(42 339)"><rect x="60" y="56" width="150" height="50" rx="14" fill="#eaf1fb" fill-opacity=".85"/>
+<rect x="76" y="68" width="26" height="26" rx="6" fill="#f2b632"/>
+<rect x="114" y="68" width="26" height="26" rx="6" fill="#2f7fd6"/>
+<g transform="translate(160 66)" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l1.800 20h12.400l1.800-20"/><path d="M10.500 15v9M15.500 15v9"/><circle cx="4" cy="8.500" r="1.200" fill="#1a1a1a"/><g transform="rotate(-20 4 8.500)"><path d="M4 8.500h19.500M10 8.500v-3h7v3"/></g></g>
+<g transform="translate(176 20) rotate(8)"><path d="M0 0h16l7 7v23h-23z" fill="#fff" stroke="#6d7a8c"/><path d="M16 0v7h7" fill="none" stroke="#6d7a8c"/><path d="M5 14h12M5 19h12M5 24h8" stroke="#b7c0cd" stroke-width="1.500"/></g></g>
+<g transform="translate(365 339)">
+<g transform="translate(0 0)"><rect x="34" y="16" width="200" height="36" rx="10" fill="#fff"/><path d="M48 31h4l5-4v14l-5-4h-4z" fill="#1a1a1a"/><path d="M61 30q3 4 0 8" fill="none" stroke="#1a1a1a" stroke-width="1.600" stroke-linecap="round"/><rect x="74" y="32" width="104" height="4" rx="2" fill="#0a84ff"/><text x="224" y="39" text-anchor="end" font-size="13" font-weight="600" fill="#1a1a1a">100%</text></g>
+<g><rect x="34" y="68" width="200" height="36" rx="10" fill="#fff"/><path d="M48 83h4l5-4v14l-5-4h-4z" fill="#1a1a1a"/><path d="M61 82q3 4 0 8" fill="none" stroke="#1a1a1a" stroke-width="1.600" stroke-linecap="round"/><rect x="74" y="83" width="104" height="6" rx="3" fill="#0a84ff"/><text x="224" y="91" text-anchor="end" font-size="13" font-weight="600" fill="#1a1a1a">100%</text></g>
+</g>
+<g transform="translate(688 339)"><rect width="270" height="28" rx="6" fill="#eef3fa"/><rect x="36" y="3" width="66" height="22" rx="5" fill="#d3dfee"/><g fill="#1a1a1a"><rect x="12" y="8" width="5" height="5" rx="1"/><rect x="19" y="8" width="5" height="5" rx="1"/><rect x="12" y="15" width="5" height="5" rx="1"/><rect x="19" y="15" width="5" height="5" rx="1"/></g><text x="46" y="19" font-size="13.500" font-weight="600" fill="#1a1a1a">Paint</text>
+<rect x="36" y="34" width="176" height="74" rx="8" fill="#fff"/><rect x="42" y="40" width="164" height="28" rx="5" fill="#e8eef7"/><circle cx="53" cy="54" r="2.500" fill="#0a84ff"/><text x="64" y="59" font-size="13" fill="#1a1a1a">szkic.png</text><text x="64" y="91" font-size="13" fill="#1a1a1a">Bez tytułu</text><path d="M190 50l8 8m0-8l-8 8" stroke="#5f5f66" stroke-width="1.400" stroke-linecap="round"/></g>
+<rect x="24" y="558" width="952" height="128" rx="8" fill="#f3f3f3" filter="url(#shadow)"/>
+<text x="44" y="588" class="s">Ustawienia › Wygląd</text>
+<rect x="44" y="604" width="560" height="56" rx="5" fill="#fff" stroke="#e3e3e6"/><text x="60" y="628" class="t">Drobny ruch</text><text x="60" y="647" class="s">Zegar, zmiana motywu i kosz</text>
+<rect x="548" y="622" width="40" height="20" rx="10" fill="#0a84ff" stroke="#0a84ff"/><circle cx="578" cy="632" r="6" fill="#fff"/>
+<text x="632" y="604" class="s">Jeden przełącznik na wszystko.</text>
+<text x="632" y="630" class="s">Głośność i nazwa programu go nie mają:</text>
+<text x="632" y="648" class="s">to poprawki, nie ozdoby.</text>
+<text x="632" y="674" class="s">Wyłączone animacje Windows gaszą i to.</text>
+</svg>

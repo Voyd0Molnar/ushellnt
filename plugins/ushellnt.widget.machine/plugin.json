@@ -1,0 +1,114 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.machine",
+  "name": {
+    "en": "This machine",
+    "pl": "Ten komputer",
+    "de": "Dieser Computer",
+    "da": "Denne computer",
+    "ru": "Этот компьютер"
+  },
+  "description": {
+    "en": "The computer's name and an environment tag (PROD in red); a click shows user, domain, addresses, system, uptime, sign-in, gateways, DNS, model, a pending restart and why - to copy for the help desk.",
+    "pl": "Nazwa komputera i oznaczenie środowiska (PROD na czerwono); kliknięcie pokazuje użytkownika, domenę, adresy, system, czas pracy, logowanie, bramy, DNS, model oraz oczekujące ponowne uruchomienie i jego powód – do skopiowania dla pomocy technicznej.",
+    "de": "Der Name des Computers und eine Umgebungsmarke (PROD in Rot); ein Klick zeigt Benutzer, Domäne, Adressen, System, Betriebszeit, Anmeldung, Gateways, DNS, Modell und einen ausstehenden Neustart mit Grund – zum Kopieren für den Helpdesk.",
+    "da": "Computerens navn og et miljømærke (PROD i rødt); et klik viser bruger, domæne, adresser, system, oppetid, logon, gateways, DNS, model og en ventende genstart med årsag – til at kopiere til helpdesk.",
+    "ru": "Имя компьютера и метка среды (PROD красным); щелчок показывает пользователя, домен, адреса, систему, время работы, вход, шлюзы, DNS, модель, ожидающую перезагрузку и её причину — чтобы скопировать для техподдержки."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Machine.qml"
+  },
+  "requires": {
+    "machine": "^1"
+  },
+  "widget": {
+    "glyph": "M3.5 3h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1 -1.5 1.5h-11a1.5 1.5 0 0 1 -1.5 -1.5v-6a1.5 1.5 0 0 1 1.5 -1.5zM9 12v3M6 15h6",
+    "waits": {
+      "en": "Shows once this computer's details are known",
+      "pl": "Pokaże się, gdy pozna dane komputera",
+      "de": "Erscheint, sobald die Daten des Computers bekannt sind",
+      "da": "Vises, når computerens oplysninger er kendt",
+      "ru": "Появится, когда станут известны данные компьютера"
+    },
+    "sizes": [
+      "1x1",
+      "2x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "show": {
+      "type": "enum",
+      "title": {
+        "en": "On the bar",
+        "pl": "Na pasku",
+        "de": "Auf der Leiste",
+        "da": "På bjælken",
+        "ru": "На панели"
+      },
+      "default": "both",
+      "options": [
+        {
+          "value": "both",
+          "title": {
+            "en": "The tag and the computer's name",
+            "pl": "Etykieta i nazwa komputera",
+            "de": "Das Schild und der Computername",
+            "da": "Mærkaten og computerens navn",
+            "ru": "Метка и имя компьютера"
+          }
+        },
+        {
+          "value": "name",
+          "title": {
+            "en": "The computer's name",
+            "pl": "Nazwa komputera",
+            "de": "Der Computername",
+            "da": "Computerens navn",
+            "ru": "Имя компьютера"
+          }
+        },
+        {
+          "value": "tag",
+          "title": {
+            "en": "Only the tag (nothing without one)",
+            "pl": "Tylko etykieta (bez niej nic)",
+            "de": "Nur das Schild (ohne Schild nichts)",
+            "da": "Kun mærkaten (intet uden en)",
+            "ru": "Только метка (без неё ничего)"
+          }
+        }
+      ]
+    },
+    "tags": {
+      "type": "string",
+      "title": {
+        "en": "Tags: name pattern=LABEL colour; … (remote=… for a remote session)",
+        "pl": "Etykiety: wzorzec nazwy=ETYKIETA kolor; … (remote=… dla sesji zdalnej)",
+        "de": "Schilder: Namensmuster=TEXT Farbe; … (remote=… für eine Remotesitzung)",
+        "da": "Mærkater: navnemønster=TEKST farve; … (remote=… for en fjernsession)",
+        "ru": "Метки: шаблон имени=ТЕКСТ цвет; … (remote=… для удалённого сеанса)"
+      },
+      "default": ""
+    },
+    "tintBars": {
+      "type": "boolean",
+      "title": {
+        "en": "Tint the bars with the tag's colour",
+        "pl": "Zabarwiaj paski kolorem etykiety",
+        "de": "Leisten mit der Farbe des Schilds tönen",
+        "da": "Ton bjælkerne med mærkatens farve",
+        "ru": "Тонировать панели цветом метки"
+      },
+      "default": true
+    }
+  }
+}

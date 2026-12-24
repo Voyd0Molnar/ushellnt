@@ -1,0 +1,15 @@
+{
+  "surfaces": [
+    {
+      "plugin": "ushellnt.dock",
+      "edge": "bottom",
+      "screens": "all",
+      "mode": "reserve",
+      "slots": {
+        "end": [
+          { "id": "clock", "plugin": "ushellnt.widget.clock", "size": "1x1" }
+        ]
+      }
+    }
+  ]
+}

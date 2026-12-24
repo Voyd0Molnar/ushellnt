@@ -1,0 +1,36 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.control",
+  "name": {
+    "en": "Control Center",
+    "pl": "Centrum sterowania",
+    "de": "Kontrollzentrum",
+    "da": "Kontrolcenter",
+    "ru": "Центр управления"
+  },
+  "description": {
+    "en": "A button that opens the Control Center: sound, brightness, what is playing, the battery and the modes.",
+    "pl": "Przycisk, który otwiera Centrum sterowania: dźwięk, jasność, co gra, bateria i tryby.",
+    "de": "Eine Schaltfläche, die das Kontrollzentrum öffnet: Sound, Helligkeit, Wiedergabe, Akku und die Modi.",
+    "da": "En knap, der åbner Kontrolcenter: lyd, lysstyrke, det der afspilles, batteriet og tilstandene.",
+    "ru": "Кнопка, открывающая Центр управления: звук, яркость, воспроизведение, батарея и режимы."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Control.qml"
+  },
+  "widget": {
+    "glyph": "M2 6h7M13 6h3M2 12h3M9 12h7M9 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM5 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z",
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../sdk/schema/colors.schema.json",
+  "name": "Tokyo Night",
+  "source": "https://github.com/enkia/tokyo-night-vscode-theme (MIT)",
+  "palette": {
+    "bg": "#1a1b26", "bgDark": "#16161e", "bgHighlight": "#292e42", "terminalBlack": "#414868",
+    "fg": "#c0caf5", "fgDark": "#a9b1d6", "comment": "#565f89", "blue": "#7aa2f7",
+    "cyan": "#7dcfff", "purple": "#9d7cd8", "magenta": "#bb9af7", "green": "#9ece6a",
+    "orange": "#ff9e64", "red": "#f7768e", "yellow": "#e0af68"
+  },
+  "dark": {
+    "surface": "$bg/85", "surfaceBorder": "$terminalBlack/70", "highlight": "$fg/16",
+    "text": "$fg", "textSecondary": "$fgDark", "accent": "$blue", "shadow": "#99000000",
+    "error": "$red", "success": "$green", "warning": "$yellow",
+    "background": "$bgDark", "card": "$bg"
+  }
+}

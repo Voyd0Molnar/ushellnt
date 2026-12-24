@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "bad.missing-qml",
+  "name": "missing-qml",
+  "description": "Broken on purpose: a QML file that is not there.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "widget",
+  "entry": {
+    "qml": "Missing.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ]
+  },
+  "permissions": {
+    "network": [],
+    "secrets": false,
+    "launch": false,
+    "processes": false,
+    "windows": false,
+    "files": [],
+    "system": []
+  }
+}

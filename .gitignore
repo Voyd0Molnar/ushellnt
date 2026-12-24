@@ -1,0 +1,17 @@
+/build*/
+prototypes/**/build*/
+prototypes/**/*.log
+icon-probe-out/
+/out/
+CMakeLists.txt.user*
+CMakeUserPresets.json
+*.qmlc
+*.jsc
+.qtcreator/
+.cache/
+.vs/
+.vscode/
+compile_commands.json
+*.pkg.tar.zst
+tools/winvm/vm-shot.ppm
+__pycache__/

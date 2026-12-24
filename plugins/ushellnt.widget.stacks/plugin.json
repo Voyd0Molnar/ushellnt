@@ -1,0 +1,66 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.stacks",
+  "name": {
+    "en": "Recycle Bin and Downloads",
+    "pl": "Kosz i Pobrane",
+    "de": "Papierkorb und Downloads",
+    "da": "Papirkurv og Overførsler",
+    "ru": "Корзина и Загрузки"
+  },
+  "description": {
+    "en": "Two folders at the end of the dock, drawn as stacks: the Recycle Bin and Downloads. A click opens the folder.",
+    "pl": "Dwa foldery na końcu doku, rysowane jak stosy: Kosz i Pobrane. Kliknięcie otwiera folder.",
+    "de": "Zwei Ordner am Ende des Docks, als Stapel gezeichnet: der Papierkorb und Downloads. Ein Klick öffnet den Ordner.",
+    "da": "To mapper i enden af docken, tegnet som stakke: Papirkurv og Overførsler. Et klik åbner mappen.",
+    "ru": "Две папки в конце дока в виде стопок: «Корзина» и «Загрузки». Щелчок открывает папку."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "platforms": [
+    "windows"
+  ],
+  "entry": {
+    "qml": "Stacks.qml"
+  },
+  "permissions": {
+    "launch": true
+  },
+  "widget": {
+    "glyph": "M9 2l7 3.5-7 3.5-7-3.5zM2 9l7 3.5L16 9M2 12.5L9 16l7-3.5",
+    "sizes": [
+      "2x1"
+    ],
+    "category": "productivity"
+  },
+  "settings": {
+    "downloads": {
+      "type": "boolean",
+      "title": {
+        "en": "Downloads",
+        "pl": "Pobrane",
+        "de": "Downloads",
+        "da": "Overførsler",
+        "ru": "Загрузки"
+      },
+      "default": true
+    },
+    "recycleBin": {
+      "type": "boolean",
+      "title": {
+        "en": "Recycle Bin",
+        "pl": "Kosz",
+        "de": "Papierkorb",
+        "da": "Papirkurv",
+        "ru": "Корзина"
+      },
+      "default": true
+    }
+  }
+}

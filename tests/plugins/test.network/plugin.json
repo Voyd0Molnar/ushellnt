@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "test.network",
+  "name": "Mock network: a Wi-Fi connection, four networks, two radios",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "provider",
+  "entry": { "library": "ushellnt_test_network" },
+  "provides": [
+    { "service": "network", "version": "1.0", "priority": 1000 }
+  ]
+}

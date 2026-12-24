@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ushellnt:schema:plugin-manifest:1",
+  "$comment": "SPDX-License-Identifier: MPL-2.0. The µShellNT plugin manifest (plugin.json), format version 1.",
+  "title": "µShellNT plugin manifest",
+  "type": "object",
+  "required": ["manifest", "id", "name", "version", "api", "kind", "license", "entry"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "manifest": {
+      "description": "Manifest format version.",
+      "const": 1
+    },
+    "id": {
+      "description": "Unique plugin ID: lowercase dotted name. 'ushellnt.*' is reserved for official plugins.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$",
+      "maxLength": 128
+    },
+    "name": { "$ref": "#/$defs/localized", "description": "Display name." },
+    "description": { "$ref": "#/$defs/localized" },
+    "version": { "$ref": "#/$defs/semver", "description": "The plugin's own version." },
+    "api": {
+      "$ref": "#/$defs/range",
+      "description": "Core API versions this plugin works with, e.g. \"^0.1\"."
+    },
+    "kind": {
+      "enum": ["provider", "widget", "surface", "panel", "theme", "command", "language"]
+    },
+    "license": {
+      "description": "SPDX license expression of the plugin.",
+      "type": "string",
+      "minLength": 1
+    },
+    "authors": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "homepage": { "type": "string", "format": "uri" },
+    "platforms": {
+      "description": "Platforms the plugin runs on. Missing means all.",
+      "type": "array",
+      "items": { "enum": ["windows", "linux"] },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "entry": {
+      "description": "What the core loads.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "qml": {
+          "description": "Main QML file, relative to the plugin folder.",
+          "$ref": "#/$defs/relpath"
+        },
+        "library": {
+          "description": "Native library base name, without prefix or suffix (the core adds .dll / lib….so).",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "tokens": {
+          "description": "Theme tokens file (themes only).",
+          "$ref": "#/$defs/relpath"
+        },
+        "translations": {
+          "description": "Folder with .qm files (language plugins, or any plugin's own translations).",
+          "$ref": "#/$defs/relpath"
+        }
+      }
+    },
+    "process": {
+      "description": "Native providers only: run in their own process (default) or inside the host.",
+      "enum": ["isolated", "in-process"],
+      "default": "isolated"
+    },
+    "provides": {
+      "description": "Service interfaces this plugin implements.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["service", "version"],
+        "additionalProperties": false,
+        "properties": {
+          "service": { "$ref": "#/$defs/serviceName" },
+          "version": {
+            "description": "Interface version as major.minor, e.g. \"1.0\".",
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+$"
+          },
+          "priority": {
+            "description": "Higher wins when several providers fit and the user has not chosen.",
+            "type": "integer",
+            "default": 0
+          }
+        }
+      }
+    },
+    "requires": {
+      "description": "Service interfaces this plugin cannot work without, e.g. {\"media\": \"^1\"}.",
+      "$ref": "#/$defs/serviceRanges"
+    },
+    "optional": {
+      "description": "Service interfaces this plugin uses when they are there.",
+      "$ref": "#/$defs/serviceRanges"
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "network": {
+          "description": "Host names the plugin may reach over HTTPS. '*.example.com' allows subdomains.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(\\*\\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"
+          },
+          "uniqueItems": true
+        },
+        "secrets": {
+          "description": "May store and read its own secrets (API keys, tokens).",
+          "type": "boolean",
+          "default": false
+        },
+        "launch": {
+          "description": "May open apps, files and URLs.",
+          "type": "boolean",
+          "default": false
+        },
+        "processes": {
+          "description": "May run programs and read their output (through the core).",
+          "type": "boolean",
+          "default": false
+        },
+        "windows": {
+          "description": "May act on other apps' windows through the windows service: minimise, restore, maximise, close, move, hide, slide, press their thumbnail buttons. Reading the list, activate() and cycle() need nothing; terminate() needs processes as well.",
+          "type": "boolean",
+          "default": false
+        },
+        "files": {
+          "description": "Folders outside its own data folder the plugin may read.",
+          "type": "array",
+          "items": { "enum": ["home", "documents", "downloads", "pictures", "music", "videos", "config"] },
+          "uniqueItems": true
+        },
+        "system": {
+          "description": "Windows privacy settings the plugin needs turned on (Settings - Privacy): the user turns them on, the shell never does; the welcome's What is missing lists those that are off.",
+          "type": "array",
+          "items": {
+            "enum": ["location", "microphone", "camera", "notifications"]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "widget": {
+      "description": "Widgets only.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sizes"],
+      "properties": {
+        "glyph": {
+          "description": "The widget's sign in the list of widgets and on a bar while it has nothing to show: SVG path data in an 18 x 18 box, drawn as lines 1.6 wide in the text's colour.",
+          "type": "string",
+          "pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9 ,.-]+$",
+          "maxLength": 1000
+        },
+        "waits": {
+          "description": "For a widget that takes no room while it has nothing to show: what it waits for, or what is missing, in a few words that also read well after the widget's name and a colon.",
+          "$ref": "#/$defs/localized"
+        },
+        "sizes": {
+          "description": "Slot sizes the widget supports, columns x rows.",
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[1-8]x[1-4]$" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "surfaces": {
+          "description": "Surface kinds the widget fits. Missing means all.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "popover": {
+          "description": "QML file of the card that opens on click.",
+          "$ref": "#/$defs/relpath"
+        },
+        "category": {
+          "enum": ["system", "productivity", "media", "weather-time", "ai", "finance", "developer", "social", "other"]
+        }
+      }
+    },
+    "panel": {
+      "description": "Panels only: the window opened by Shell.openPanel().",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 200 },
+        "height": { "type": "integer", "minimum": 150 },
+        "frameless": { "description": "No title bar or frame, on top, a quarter down the screen (the command palette).", "type": "boolean" },
+        "drop": { "description": "Frameless only: opened from a bar's widget (Shell.togglePanel(id, item)), it drops from that item - under a bar at the top, over one at the bottom - and is as tall as its root item's implicitHeight, up to 'height'. Opened by a key or a command: where frameless panels go.", "type": "boolean" },
+        "closeOnDeactivate": { "description": "Closes as soon as another window gets the focus.", "type": "boolean" },
+        "keep": { "description": "Closing only hides the window: the next open shows the same one at once, after calling its root item's reopened() function if it has one. For panels opened many times a day (the command palette); its services keep their interest while it is hidden.", "type": "boolean" },
+        "minWidth": { "type": "integer", "minimum": 200 },
+        "minHeight": { "type": "integer", "minimum": 150 }
+      }
+    },
+    "cards": {
+      "description": "Cards this plugin offers to the Control Center (ushellnt.panel.control): each a QML file shown as one card, in 'order' unless the user moved it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "qml"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 64 },
+          "qml": { "$ref": "#/$defs/relpath" },
+          "name": { "$ref": "#/$defs/localized" },
+          "order": { "description": "Lower first; 100 when missing.", "type": "integer" }
+        }
+      },
+      "uniqueItems": true
+    },
+    "surface": {
+      "description": "Surfaces only.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "description": "Surface kind widgets refer to in widget.surfaces, e.g. 'dock' or 'menubar'.",
+          "type": "string",
+          "minLength": 1
+        },
+        "edges": {
+          "type": "array",
+          "items": { "enum": ["top", "bottom", "left", "right"] },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "settings": {
+      "description": "The plugin's settings; the core builds the settings page from this.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+      "additionalProperties": { "$ref": "#/$defs/setting" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "widget" } } },
+      "then": { "required": ["widget"], "properties": { "entry": { "required": ["qml"] } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "surface" } } },
+      "then": { "required": ["surface"], "properties": { "entry": { "required": ["qml"] } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "theme" } } },
+      "then": { "properties": { "entry": { "required": ["tokens"] } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "provider" } } },
+      "then": { "required": ["provides"], "properties": { "provides": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "language" } } },
+      "then": { "properties": { "entry": { "required": ["translations"] } } }
+    },
+    {
+      "if": { "required": ["process"] },
+      "then": { "properties": { "kind": { "const": "provider" }, "entry": { "required": ["library"] } } }
+    }
+  ],
+  "$defs": {
+    "localized": {
+      "description": "A string, or a map from language code to string with at least 'en'.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["en"],
+          "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      ]
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "range": {
+      "description": "'^1.2', '~1.2.3', '>=1.0 <2.0', or an exact version.",
+      "type": "string",
+      "pattern": "^(\\^|~|>=|<=|>|<|=)?[0-9]+(\\.[0-9]+){0,2}( +(>=|<=|>|<)[0-9]+(\\.[0-9]+){0,2})?$"
+    },
+    "relpath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?![A-Za-z]:)[^\\\\]+$"
+    },
+    "serviceName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)*$"
+    },
+    "serviceRanges": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/serviceName" },
+      "additionalProperties": { "$ref": "#/$defs/range" }
+    },
+    "setting": {
+      "type": "object",
+      "required": ["type", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["string", "integer", "number", "boolean", "enum", "color", "secret"] },
+        "title": { "$ref": "#/$defs/localized" },
+        "description": { "$ref": "#/$defs/localized" },
+        "default": {},
+        "minimum": { "type": "number" },
+        "maximum": { "type": "number" },
+        "usual": {
+          "type": "number",
+          "description": "For a number whose 0 means \"as usual\": about how much that is. The settings page steps from 0 to it, not to 1."
+        },
+        "smallest": {
+          "type": "number",
+          "description": "The least such a number can be besides 0: the settings page keeps out of what lies between."
+        },
+        "options": {
+          "description": "Choices for type 'enum'.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["value", "title"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": ["string", "number"] },
+              "title": { "$ref": "#/$defs/localized" }
+            }
+          }
+        },
+        "scope": {
+          "description": "'plugin' = one value for the plugin; 'instance' = per widget instance.",
+          "enum": ["plugin", "instance"],
+          "default": "instance"
+        },
+        "tweak": {
+          "description": "Also listed under 'Tweaks' in the bar's settings card: one of the few settings people look for first (bar height, icon size, labels, the wheel, magnify). Only official plugins' tweaks are listed there.",
+          "type": "boolean",
+          "default": false
+        },
+        "required": {
+          "description": "Type 'secret' only: the plugin does nothing useful without it (an API token). While it is not set, the welcome's 'What is missing' and `ushellnt msg missing` list it, with a field to give it. Leave it out for an optional key.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "enum" } } },
+          "then": { "required": ["options"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "secret" } } },
+          "then": { "not": { "required": ["default"] } }
+        }
+      ]
+    }
+  }
+}

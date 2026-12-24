@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "audio", version 1.2 (frozen from the first release on: a later minor version is a new file).
+//
+// 1.2: 1.1 plus the default recording device - one mute for every app (the
+// next-meeting widget's microphone button). A provider publishes 1.0, 1.1
+// and 1.2 from one object.
+//
+// 1.0 (the default output device: volume and mute) plus the list of
+// output devices with switching between them, and the apps playing sound
+// with their own volume and mute (the mixer). Lists are list properties,
+// not models: they change often and are short.
+
+#include <QtCore>
+
+class AudioV1_2
+{
+    PROP(bool hasDevice = false READONLY);     // false: no output device at all
+    PROP(QString deviceName READONLY);         // "Speakers (Realtek(R) Audio)"
+    PROP(double volume = -1 READONLY);         // 0..1, -1 while unknown
+    PROP(bool muted = false READONLY);
+
+    // Requests: the properties above change once the device has done it.
+    SLOT(void requestVolume(double volume));   // 0..1, clamped
+    // Adds to the volume as the device has it now, so fast mouse wheel steps
+    // add up even before the replica has seen the previous ones.
+    SLOT(void stepVolume(double delta));
+    SLOT(void requestMuted(bool muted));
+
+    // --- 1.1 ---------------------------------------------------------------
+
+    // Output devices, the default one included:
+    //   id        QString  the system's id of the device
+    //   name      QString  "Headphones (USB Audio)"
+    //   isDefault bool
+    PROP(QVariantList devices READONLY);
+    // Makes a device the default output (for every role).
+    SLOT(void setDefaultDevice(QString id));
+
+    // Apps playing sound (their audio sessions):
+    //   sessionId QString  opaque
+    //   appId     QString  see sdk/interfaces/README.md ("" when unknown)
+    //   name      QString  "Firefox", "System sounds"
+    //   iconUrl   QUrl     file: URL in the provider's cache, or empty
+    //   volume    double   0..1, the app's own (on top of the device's)
+    //   muted     bool
+    //   active    bool     playing right now
+    PROP(QVariantList apps READONLY);
+    SLOT(void requestAppVolume(QString sessionId, double volume));
+    SLOT(void requestAppMuted(QString sessionId, bool muted));
+
+    // The default recording device (the communications one on Windows: what
+    // call apps use), and its mute - which silences it for every app.
+    PROP(bool hasMicrophone = false READONLY);
+    PROP(QString microphoneName READONLY);
+    PROP(bool microphoneMuted = false READONLY);
+    SLOT(void requestMicrophoneMuted(bool muted));
+};

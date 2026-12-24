@@ -1,0 +1,23 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.theme.liquid",
+  "name": "Liquid",
+  "description": {
+    "en": "Translucent glass that refracts the wallpaper behind it.",
+    "pl": "Przezroczyste szkło, które załamuje tapetę pod sobą.",
+    "de": "Durchscheinendes Glas, das den Hintergrund dahinter bricht.",
+    "da": "Gennemsigtigt glas, der bryder baggrundsbilledet bag sig.",
+    "ru": "Полупрозрачное стекло, преломляющее обои за собой."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "theme",
+  "entry": {
+    "tokens": "tokens.json"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.command.timer",
+  "name": {
+    "en": "Timer",
+    "pl": "Minutnik",
+    "de": "Timer",
+    "da": "Timer",
+    "ru": "Таймер"
+  },
+  "description": {
+    "en": "A timer from the search: type \"10 min tea\", Enter starts it, and a notification says when the time is up.",
+    "pl": "Minutnik w wyszukiwarce: wpisz „10 min herbata”, Enter go uruchamia, a powiadomienie mówi, że czas minął.",
+    "de": "Ein Timer in der Suche: „10 min Tee“ eingeben, die Eingabetaste startet ihn, eine Benachrichtigung meldet das Ende.",
+    "da": "En timer i søgningen: skriv “10 min te”, Enter starter den, og en meddelelse siger, når tiden er gået.",
+    "ru": "Таймер в поиске: введите «10 мин чай», Enter запустит его, а уведомление сообщит, что время вышло."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "command",
+  "entry": {
+    "qml": "Timer.qml"
+  }
+}

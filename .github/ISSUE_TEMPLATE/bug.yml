@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: MPL-2.0
+# The problem report form (docs/support.md). The fields follow the
+# report folder's summary.txt (core/host/bugreport.h, BugReport::summaryFields):
+# change both together.
+name: Problem report
+description: Something in µShellNT does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. First, if your desktop is stuck: Ctrl+Alt+Shift+F11 starts µShellNT in safe mode, and Win+R `ushellnt restore-taskbar` brings Windows' taskbar back.
+        Then make a report folder: the bar's menu, **Report a problem…** (or `ushellnt msg bug`). Nothing is sent anywhere; look at the files before you attach them.
+  - type: textarea
+    id: summary
+    attributes:
+      label: summary.txt
+      description: Paste the whole of summary.txt from the report folder. It holds the version, the edition, the Windows build, safe mode, the graphics adapter, the screens and their scales, touch and power.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Microsoft Store
+        - GitHub zip
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows build
+      description: As in summary.txt (or winver).
+      placeholder: "10.0.26100"
+    validations:
+      required: true
+  - type: textarea
+    id: screens
+    attributes:
+      label: Monitors and their scale
+      description: How many, each one's resolution and scale (100 %, 150 % …), and whether one was plugged in or out when it happened.
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card
+      description: As in summary.txt's GPU line, or Device Manager > Display adapters.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Does it happen in safe mode too?
+    validations:
+      required: true
+  - type: textarea
+    id: folder
+    attributes:
+      label: The report folder
+      description: Zip the folder and drop it here, after removing what you do not want to share (the screenshots may show private things).

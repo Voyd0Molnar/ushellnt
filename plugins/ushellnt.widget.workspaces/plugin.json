@@ -1,0 +1,121 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.workspaces",
+  "name": {
+    "en": "Workspaces",
+    "pl": "Pulpity",
+    "de": "Arbeitsbereiche",
+    "da": "Arbejdsområder",
+    "ru": "Рабочие столы"
+  },
+  "description": {
+    "en": "Virtual desktops or a tiling manager's workspaces (Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway, i3): show, step with the wheel, make, rename, send a window; an experimental grid with an overview.",
+    "pl": "Pulpity wirtualne albo obszary robocze menedżera kafelkowego (Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway, i3): podgląd, zmiana kółkiem, tworzenie, zmiana nazwy, przenoszenie okna; eksperymentalna siatka z przeglądem.",
+    "de": "Virtuelle Desktops oder die Arbeitsbereiche eines Kachel-Managers (Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway, i3): anzeigen, mit dem Mausrad wechseln, anlegen, umbenennen, ein Fenster verschieben; ein experimentelles Raster mit Übersicht.",
+    "da": "Virtuelle skriveborde eller arbejdsområder fra et program, der lægger vinduer i felter (Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway, i3): vis, skift med musehjulet, opret, omdøb, send et vindue; et eksperimentelt gitter med oversigt.",
+    "ru": "Виртуальные рабочие столы или рабочие области тайлового менеджера (Windows, GlazeWM, komorebi, KDE Plasma, Hyprland, sway, i3): показ, переключение колесом, создание, переименование, отправка окна; экспериментальная сетка с обзором."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Workspaces.qml"
+  },
+  "requires": {
+    "workspaces": "^1"
+  },
+  "widget": {
+    "glyph": "M3.2 3h3.6a1.2 1.2 0 0 1 1.2 1.2v9.6a1.2 1.2 0 0 1 -1.2 1.2h-3.6a1.2 1.2 0 0 1 -1.2 -1.2v-9.6a1.2 1.2 0 0 1 1.2 -1.2zM11.2 3h3.6a1.2 1.2 0 0 1 1.2 1.2v2.6a1.2 1.2 0 0 1 -1.2 1.2h-3.6a1.2 1.2 0 0 1 -1.2 -1.2v-2.6a1.2 1.2 0 0 1 1.2 -1.2zM11.2 10h3.6a1.2 1.2 0 0 1 1.2 1.2v2.6a1.2 1.2 0 0 1 -1.2 1.2h-3.6a1.2 1.2 0 0 1 -1.2 -1.2v-2.6a1.2 1.2 0 0 1 1.2 -1.2z",
+    "waits": {
+      "en": "Shows when there are desktops to switch between",
+      "pl": "Pokaże się, gdy będzie między czym przełączać",
+      "de": "Erscheint, wenn es etwas zum Wechseln gibt",
+      "da": "Vises, når der er noget at skifte mellem",
+      "ru": "Появится, когда будет между чем переключаться"
+    },
+    "sizes": [
+      "1x1",
+      "2x1",
+      "4x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "names": {
+      "type": "boolean",
+      "title": {
+        "en": "Show workspace names (else numbers)",
+        "pl": "Pokazuj nazwy pulpitów (inaczej numery)",
+        "de": "Namen der Arbeitsbereiche zeigen (sonst Nummern)",
+        "da": "Vis arbejdsområdernes navne (ellers numre)",
+        "ru": "Показывать названия рабочих столов (иначе номера)"
+      },
+      "default": true
+    },
+    "hideEmpty": {
+      "type": "boolean",
+      "title": {
+        "en": "Hide empty workspaces",
+        "pl": "Ukrywaj puste pulpity",
+        "de": "Leere Arbeitsbereiche ausblenden",
+        "da": "Skjul tomme arbejdsområder",
+        "ru": "Скрывать пустые рабочие столы"
+      },
+      "default": false
+    },
+    "gridColumns": {
+      "type": "integer",
+      "title": {
+        "en": "Grid: workspaces per row (0: one row) - experimental",
+        "pl": "Siatka: pulpitów w rzędzie (0: jeden rząd) – eksperymentalne",
+        "de": "Raster: Arbeitsbereiche pro Zeile (0: eine Zeile) – experimentell",
+        "da": "Gitter: arbejdsområder pr. række (0: én række) - eksperimentelt",
+        "ru": "Сетка: рабочих столов в ряду (0: один ряд) — экспериментально"
+      },
+      "description": {
+        "en": "The workspaces laid out as a grid (2: two columns). The wheel moves up and down a row, with Shift along it; the overview shows the grid.",
+        "pl": "Pulpity ułożone w siatkę (2: dwie kolumny). Kółko przechodzi w górę i w dół o rząd, z Shift w poprzek; podgląd pokazuje siatkę.",
+        "de": "Die Arbeitsbereiche als Raster (2: zwei Spalten). Das Mausrad wechselt eine Zeile nach oben oder unten, mit Umschalt innerhalb der Zeile; die Übersicht zeigt das Raster.",
+        "da": "Arbejdsområderne lagt ud i et gitter (2: to kolonner). Hjulet flytter en række op og ned, med Skift langs rækken; oversigten viser gitteret.",
+        "ru": "Рабочие столы в виде сетки (2: два столбца). Колесо мыши переходит на ряд вверх или вниз, с Shift — вдоль ряда; обзор показывает сетку."
+      },
+      "default": 0,
+      "minimum": 0,
+      "maximum": 9
+    },
+    "gridWrap": {
+      "type": "boolean",
+      "title": {
+        "en": "Grid: wrap around at the edges",
+        "pl": "Siatka: przechodź przez krawędzie na drugą stronę",
+        "de": "Raster: an den Rändern auf die andere Seite springen",
+        "da": "Gitter: fortsæt på den anden side ved kanterne",
+        "ru": "Сетка: с края переходить на противоположную сторону"
+      },
+      "default": true
+    },
+    "gridKeys": {
+      "type": "boolean",
+      "title": {
+        "en": "Grid: Ctrl+Win+arrows move in the grid (when the shell replaces the taskbar)",
+        "pl": "Siatka: Ctrl+Win+strzałki w siatce (gdy powłoka zastępuje pasek zadań)",
+        "de": "Raster: Strg+Win+Pfeiltasten im Raster (wenn die Shell die Taskleiste ersetzt)",
+        "da": "Gitter: Ctrl+Win+piletaster i gitteret (når skallen erstatter proceslinjen)",
+        "ru": "Сетка: Ctrl+Win+стрелки по сетке (когда оболочка заменяет панель задач)"
+      },
+      "description": {
+        "en": "Takes Ctrl+Win+arrows from Windows while the grid is on.",
+        "pl": "Przejmuje Ctrl+Win+strzałki od Windows, gdy siatka jest włączona.",
+        "de": "Übernimmt Strg+Win+Pfeiltasten von Windows, solange das Raster an ist.",
+        "da": "Overtager Ctrl+Win+piletaster fra Windows, mens gitteret er slået til.",
+        "ru": "Перехватывает Ctrl+Win+стрелки у Windows, пока сетка включена."
+      },
+      "default": false
+    }
+  }
+}

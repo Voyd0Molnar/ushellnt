@@ -1,0 +1,66 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.activeapp",
+  "name": {
+    "en": "Start and active app",
+    "pl": "Start i aktywna aplikacja",
+    "de": "Start und aktive App",
+    "da": "Start og aktiv app",
+    "ru": "«Пуск» и активное приложение"
+  },
+  "description": {
+    "en": "The Start button and the name of the app you are working in, for the left end of a bar on top.",
+    "pl": "Przycisk Start i nazwa aplikacji, w której pracujesz, na lewy koniec górnego paska.",
+    "de": "Die Start-Schaltfläche und der Name der App, in der Sie arbeiten, für das linke Ende einer oberen Leiste.",
+    "da": "Startknappen og navnet på den app, du arbejder i, til venstre ende af en bjælke øverst.",
+    "ru": "Кнопка «Пуск» и название приложения, в котором вы работаете, для левого конца верхней панели."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "ActiveApp.qml"
+  },
+  "requires": {
+    "windows": "^1"
+  },
+  "permissions": {
+    "windows": true
+  },
+  "widget": {
+    "glyph": "M4 3h10a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2zM2 6.5h14",
+    "sizes": [
+      "2x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "showStart": {
+      "type": "boolean",
+      "title": {
+        "en": "Show the Start button",
+        "pl": "Pokazuj przycisk Start",
+        "de": "Startschaltfläche anzeigen",
+        "da": "Vis startknappen",
+        "ru": "Показывать кнопку «Пуск»"
+      },
+      "default": true
+    },
+    "showSearch": {
+      "type": "boolean",
+      "title": {
+        "en": "Show the search button",
+        "pl": "Pokazuj przycisk wyszukiwania",
+        "de": "Suchschaltfläche anzeigen",
+        "da": "Vis søgeknappen",
+        "ru": "Показывать кнопку поиска"
+      },
+      "default": true
+    }
+  }
+}

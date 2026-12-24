@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.remotes",
+  "name": {
+    "en": "Remote hosts",
+    "pl": "Zdalne hosty",
+    "de": "Remotehosts",
+    "da": "Fjernværter",
+    "ru": "Удалённые узлы"
+  },
+  "description": {
+    "en": "Places to connect to, for the search: SSH config hosts, saved .rdp files, WSL distributions, Docker containers, Hyper-V machines.",
+    "pl": "Miejsca do połączenia, dla wyszukiwarki: hosty z konfiguracji SSH, zapisane pliki .rdp, dystrybucje WSL, kontenery Docker, maszyny Hyper-V.",
+    "de": "Verbindungsziele für die Suche: Hosts der SSH-Konfiguration, gespeicherte .rdp-Dateien, WSL-Distributionen, Docker-Container, Hyper-V-Maschinen.",
+    "da": "Steder at forbinde til, til søgningen: værter fra SSH-konfigurationen, gemte .rdp-filer, WSL-distributioner, Docker-containere, Hyper-V-maskiner.",
+    "ru": "Места для подключения, для поиска: хосты из конфигурации SSH, сохранённые файлы .rdp, дистрибутивы WSL, контейнеры Docker, машины Hyper-V."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_remotes"
+  },
+  "provides": [
+    {
+      "service": "remotes",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

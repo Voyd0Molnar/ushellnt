@@ -1,0 +1,23 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.theme.gloss",
+  "name": "Gloss",
+  "description": {
+    "en": "Glossy blue-green glass: the bright, shiny look of the 2000s.",
+    "pl": "Błyszczące niebiesko-zielone szkło: jasny, lśniący wygląd lat dwutysięcznych.",
+    "de": "Glänzendes blaugrünes Glas: der helle, glänzende Look der 2000er.",
+    "da": "Blankt blågrønt glas: 2000'ernes lyse, skinnende udseende.",
+    "ru": "Глянцевое сине-зелёное стекло: яркий, блестящий вид двухтысячных."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "theme",
+  "entry": {
+    "tokens": "tokens.json"
+  }
+}

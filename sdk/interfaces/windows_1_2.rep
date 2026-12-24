@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "windows", version 1.2 (frozen from the first release on: a later minor version is a new file).
+//
+// 1.1 plus placing and hiding windows, for scratchpads (a window a key brings
+// over the work and puts away again). 1.1 is 1.0 plus what apps put on their
+// taskbar buttons (ITaskbarList3 on Windows): progress and badges. A provider
+// publishes 1.0, 1.1 and 1.2 from one object.
+//
+// The open top-level windows a taskbar would show. Live previews are not
+// part of this interface: they need the host's own window and are the core's
+// WindowPreview item, which takes a windowId from here.
+
+#include <QtCore>
+
+class WindowsV1_2
+{
+    ENUM WindowState { Normal, Minimized, Maximized, Fullscreen };
+
+    // One row per window, in z-order (topmost first).
+    //   windowId   quint64  opaque ID of the window
+    //   appId      QString  see sdk/interfaces/README.md
+    //   appName    QString  display name of the app
+    //   title      QString  window title
+    //   iconUrl    QUrl     file: URL of the window's icon in the provider's cache
+    //   state      int      WindowState
+    //   active     bool     has the keyboard focus
+    //   attention  bool     is flashing / asks for attention
+    //   screen     QString  name of the screen it is mostly on (QScreen::name())
+    MODEL windows(windowId, appId, appName, title, iconUrl, state, active, attention, screen)
+
+    PROP(quint64 activeWindowId = 0 READONLY);
+    // True while any window covers a whole screen (game, video, presentation).
+    PROP(bool fullscreenActive = false READONLY);
+
+    // Progress an app shows on its button (a download, a copy), by window:
+    //   windowId as a string -> { state QString "normal", "paused", "error" or
+    //                             "indeterminate"; value double 0..1 }
+    // Windows without progress are left out.
+    PROP(QVariantMap progress READONLY);
+    // Badges ("overlay icons": unread mail, a status) an app puts on its
+    // button, by window:
+    //   windowId as a string -> { iconUrl QUrl  file: URL of a PNG in the provider's cache;
+    //                             description QString  what it means, may be empty }
+    PROP(QVariantMap badges READONLY);
+
+    SLOT(void activate(quint64 windowId));
+    SLOT(void minimize(quint64 windowId));
+    SLOT(void restore(quint64 windowId));
+    SLOT(void maximize(quint64 windowId));
+    // Asks the window to close, like its X button.
+    SLOT(void close(quint64 windowId));
+    // Ends the window's process ("End task"). Consumers must confirm with the user first.
+    SLOT(void terminate(quint64 windowId));
+    // Starts the app, or a new window of it when it already runs.
+    SLOT(void launch(QString appId));
+    // Brings up the next window of an app in z-order (clicking a running app again).
+    SLOT(void cycle(QString appId));
+
+    // Windows this provider hid (setHidden), as rows like the model's:
+    //   windowId quint64, appId QString, title QString
+    // They are not in `windows` (no taskbar button). All come back when the
+    // provider ends, and after a crash when it starts again.
+    PROP(QVariantList hiddenWindows READONLY);
+
+    // Shows the window (also a hidden one), not minimised or maximised, at
+    // x, y with that size - physical pixels of the virtual desktop - and
+    // brings it to the front.
+    SLOT(void place(quint64 windowId, int x, int y, int width, int height));
+    // Takes the window off the screen and the taskbar, or puts it back where it was.
+    SLOT(void setHidden(quint64 windowId, bool hidden));
+
+    SIGNAL(windowOpened(quint64 windowId));
+    SIGNAL(windowClosed(quint64 windowId));
+    SIGNAL(attentionRequested(quint64 windowId));
+};

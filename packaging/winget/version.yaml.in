@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MPL-2.0
+# winget version manifest for the GitHub edition - a template:
+# tools/package-manifests.py fills the {{...}} fields (docs/packages.md).
+PackageIdentifier: {{PACKAGE_ID}}
+PackageVersion: {{VERSION}}
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.10.0

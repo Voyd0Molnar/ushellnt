@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="'Segoe UI Variable Text','Segoe UI',Inter,system-ui,sans-serif">
+  <!-- Proposal 12b (2026-12-24), chosen and built the same day: variant B after the ZORIA session's notes. -->
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#000" flood-opacity="0.18"/></filter>
+    <filter id="low" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.22"/></filter>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c8ef"/><stop offset="1" stop-color="#2b58a8"/></linearGradient>
+    <style>
+      .t { fill:#1a1a1a; font-size:14px; } .s { fill:#5f5f66; font-size:12.5px; } .n { fill:#77777f; font-size:12.5px; }
+      .h2 { fill:#1a1a1a; font-size:15px; font-weight:600; } .b { fill:#1a1a1a; font-size:12.5px; font-weight:600; }
+      .i { fill:none; stroke:#1a1a1a; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect width="1000" height="560" fill="url(#wall)"/>
+<rect x="24" y="24" width="306" height="376" rx="8" fill="#f7f7f8" filter="url(#shadow)"/><text x="42" y="56" class="h2">B · przed uwagami</text>
+<rect x="42" y="72" width="270" height="238" rx="6" fill="#8fb2e0"/>
+<rect x="42" y="72" width="270" height="32" rx="6" fill="#eef3fa"/>
+<rect x="64" y="76" width="72" height="24" rx="5" fill="#1a1a1a" fill-opacity=".09"/>
+<text x="72" y="90" class="b">C: 30 GB</text><rect x="72" y="95" width="56" height="3" rx="1.500" fill="#c9d3e2"/><rect x="72" y="95" width="38" height="3" rx="1.500" fill="#0a84ff"/>
+<text x="164" y="93" class="b">CPU 7%</text><text x="230" y="93" class="b">RAM 30%</text>
+<rect x="64" y="110" width="196" height="176" rx="8" fill="#fbfbfc" stroke="#000" stroke-opacity=".08" filter="url(#low)"/>
+<text x="80" y="134" class="n">Dyski</text>
+<path d="M68 148.5h188" stroke="#000" stroke-opacity=".09"/>
+<text x="80" y="173" class="t">Otwórz dysk C:</text>
+<path d="M68 187.5h188" stroke="#000" stroke-opacity=".09"/>
+<text x="80" y="212" class="t">Ustawienia…</text>
+<text x="80" y="242" class="t">Edytuj paski</text>
+<text x="80" y="272" class="t">Usuń</text>
+<path d="M108 92l0 15 3.600-3.400 2.500 5.600 2.400-1.100-2.500-5.400 5-.3z" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="42" y="336" class="s">Nazwa na górze, wspólna część razem.</text>
+<text x="42" y="354" class="s">Usunięcie cofa Edytuj paski › Cofnij.</text>
+<rect x="347" y="24" width="306" height="376" rx="8" fill="#f7f7f8" filter="url(#shadow)"/><text x="365" y="56" class="h2">B+ · po uwagach</text>
+<rect x="365" y="72" width="270" height="238" rx="6" fill="#8fb2e0"/>
+<rect x="365" y="72" width="270" height="32" rx="6" fill="#eef3fa"/>
+<rect x="387" y="76" width="72" height="24" rx="5" fill="#1a1a1a" fill-opacity=".09"/>
+<text x="395" y="90" class="b">C: 30 GB</text><rect x="395" y="95" width="56" height="3" rx="1.500" fill="#c9d3e2"/><rect x="395" y="95" width="38" height="3" rx="1.500" fill="#0a84ff"/>
+<text x="487" y="93" class="b">CPU 7%</text><text x="553" y="93" class="b">RAM 30%</text>
+<rect x="387" y="110" width="196" height="146" rx="8" fill="#fbfbfc" stroke="#000" stroke-opacity=".08" filter="url(#low)"/>
+<text x="403" y="134" class="t">Otwórz dysk C:</text>
+<path d="M391 148.5h188" stroke="#000" stroke-opacity=".09"/>
+<text x="403" y="173" class="t">Ustawienia widżetu…</text>
+<text x="403" y="203" class="t">Edytuj paski</text>
+<path d="M391 217.5h188" stroke="#000" stroke-opacity=".09"/>
+<text x="403" y="242" class="t">Usuń z paska</text>
+<path d="M431 92l0 15 3.600-3.400 2.500 5.600 2.400-1.100-2.500-5.400 5-.3z" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="365" y="336" class="s">Bez nazwy: widżet i tak jest nad menu.</text>
+<text x="365" y="354" class="s">„Usuń z paska” nie brzmi jak kasowanie</text>
+<text x="365" y="372" class="s">plików i stoi osobno.</text>
+<rect x="670" y="24" width="306" height="376" rx="8" fill="#f7f7f8" filter="url(#shadow)"/><text x="688" y="56" class="h2">B+ · zegar i pulpity</text>
+<rect x="688" y="72" width="270" height="238" rx="6" fill="#8fb2e0"/>
+<rect x="688" y="72" width="270" height="32" rx="6" fill="#eef3fa"/>
+<rect x="762" y="76" width="120" height="24" rx="5" fill="#1a1a1a" fill-opacity=".09"/><text x="772" y="93" class="t" style="font-size:12.5px">czw. 24 gru</text><text x="848" y="93" class="b">0:52</text>
+<rect x="710" y="110" width="196" height="206" rx="8" fill="#fbfbfc" stroke="#000" stroke-opacity=".08" filter="url(#low)"/>
+<text x="726" y="134" class="t">Ustaw datę i godzinę…</text>
+<text x="726" y="164" class="t">Kopiuj datę</text>
+<text x="726" y="194" class="t">Kopiuj godzinę</text>
+<path d="M714 208.5h188" stroke="#000" stroke-opacity=".09"/>
+<text x="726" y="233" class="t">Ustawienia widżetu…</text>
+<text x="726" y="263" class="t">Edytuj paski</text>
+<path d="M714 277.5h188" stroke="#000" stroke-opacity=".09"/>
+<text x="726" y="302" class="t">Usuń z paska</text>
+<text x="688" y="336" class="s">Ta sama wspólna część co wszędzie,</text>
+<text x="688" y="354" class="s">a nie samo „Ustawienia…”.</text>
+<rect x="24" y="417" width="952" height="119" rx="8" fill="#f7f7f8" filter="url(#shadow)"/><text x="42" y="449" class="h2">B+ · po usunięciu</text>
+<rect x="42" y="466" width="300" height="46" rx="8" fill="#fbfbfc" stroke="#000" stroke-opacity=".08" filter="url(#low)"/><text x="60" y="494" class="t">Usunięto: Dyski</text><text x="280" y="494" class="t" style="fill:#0067c0;font-weight:600">Cofnij</text>
+<text x="372" y="482" class="s">Krótka wiadomość przy pasku, sama znika po kilku sekundach.</text><text x="372" y="502" class="s">Widżet bez własnej czynności, np. bateria, ma na górze od razu „Ustawienia widżetu…”.</text>
+</svg>

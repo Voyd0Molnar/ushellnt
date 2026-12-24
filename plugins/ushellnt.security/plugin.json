@@ -1,0 +1,43 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.security",
+  "name": {
+    "en": "Security state",
+    "pl": "Stan zabezpieczeń",
+    "de": "Sicherheitsstatus",
+    "da": "Sikkerhedstilstand",
+    "ru": "Состояние безопасности"
+  },
+  "description": {
+    "en": "Protection against malware, the firewall, the system disk's encryption, updates waiting.",
+    "pl": "Ochrona przed złośliwym oprogramowaniem, zapora, szyfrowanie dysku systemowego, czekające aktualizacje.",
+    "de": "Schutz vor Schadsoftware, die Firewall, die Verschlüsselung des Systemlaufwerks, ausstehende Updates.",
+    "da": "Beskyttelse mod malware, firewallen, kryptering af systemdrevet, ventende opdateringer.",
+    "ru": "Защита от вредоносных программ, брандмауэр, шифрование системного диска, ожидающие обновления."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_security"
+  },
+  "provides": [
+    {
+      "service": "security",
+      "version": "1.0",
+      "priority": 100
+    }
+  ],
+  "permissions": {
+    "processes": true
+  }
+}

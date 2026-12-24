@@ -1,0 +1,59 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.aiusage",
+  "name": {
+    "en": "AI usage",
+    "pl": "Użycie AI",
+    "de": "KI-Nutzung",
+    "da": "AI-forbrug",
+    "ru": "Использование ИИ"
+  },
+  "description": {
+    "en": "Tokens used this month by the AI services, per model, and a plan's limit where it is known; takes no room without use.",
+    "pl": "Tokeny zużyte w tym miesiącu przez usługi AI, według modelu, i limit planu, jeśli jest znany; nieużywany nie zajmuje miejsca.",
+    "de": "In diesem Monat von den KI-Diensten verbrauchte Tokens je Modell und das Limit eines Tarifs, wo es bekannt ist; ohne Nutzung braucht es keinen Platz.",
+    "da": "Tokens brugt denne måned af AI-tjenesterne pr. model og en plans grænse, hvor den kendes; fylder intet uden brug.",
+    "ru": "Токены, потраченные за месяц сервисами ИИ, по моделям, и лимит плана, если он известен; без использования не занимает места."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "AiUsage.qml"
+  },
+  "requires": {
+    "aiusage": "^1"
+  },
+  "widget": {
+    "glyph": "M9 2c.6 4 3 6.4 7 7-4 .6-6.4 3-7 7-.6-4-3-6.4-7-7 4-.6 6.4-3 7-7z",
+    "waits": {
+      "en": "Shows once an AI service has been used",
+      "pl": "Pokaże się, gdy użyjesz usługi AI",
+      "de": "Erscheint, sobald ein KI-Dienst genutzt wurde",
+      "da": "Vises, når en AI-tjeneste er blevet brugt",
+      "ru": "Появится после использования ИИ-сервиса"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "countCache": {
+      "type": "boolean",
+      "title": {
+        "en": "Count tokens read from the cache",
+        "pl": "Licz tokeny odczytane z pamięci podręcznej",
+        "de": "Aus dem Cache gelesene Token mitzählen",
+        "da": "Tæl tokens læst fra cachen med",
+        "ru": "Учитывать токены, прочитанные из кэша"
+      },
+      "default": false
+    }
+  }
+}

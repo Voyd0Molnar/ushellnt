@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "keyboard", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// What laptops without lights do not show: Caps Lock, Num Lock, the
+// keyboard layout in use (and a switch); and when a domain account's
+// password runs out.
+
+#include <QtCore>
+
+class KeyboardV1_0
+{
+    PROP(bool capsLock READONLY);
+    PROP(bool numLock READONLY);
+
+    // The input languages the user has, as a whole list:
+    //   id     QString  the provider's own (Windows: the HKL in hex)
+    //   name   QString  "Polish (Poland)"
+    //   short  QString  "PL"
+    PROP(QVariantList layouts READONLY);
+    // The id of the one in use (in the window in front), or empty.
+    PROP(QString layout READONLY);
+
+    // Days until the password of this domain account must be changed;
+    // -1 when it never does, it is not a domain account, or it is unknown.
+    PROP(int passwordDays READONLY);
+    // The account's domain, or empty.
+    PROP(QString domain READONLY);
+
+    // Switches the window in front to that layout.
+    SLOT(void switchTo(QString id));
+    // Opens the system's way to change the password.
+    SLOT(void changePassword());
+};

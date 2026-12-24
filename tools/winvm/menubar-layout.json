@@ -1,0 +1,31 @@
+{
+  "theme": "ushellnt.theme.liquid",
+  "surfaces": [
+    {
+      "plugin": "ushellnt.menubar",
+      "edge": "top",
+      "screens": "all",
+      "mode": "reserve",
+      "slots": {
+        "end": [
+          { "id": "sysmon", "plugin": "ushellnt.widget.sysmon" },
+          { "id": "tray", "plugin": "ushellnt.widget.tray" },
+          { "id": "volume", "plugin": "ushellnt.widget.volume" },
+          { "id": "clock", "plugin": "ushellnt.widget.clock" }
+        ]
+      }
+    },
+    {
+      "plugin": "ushellnt.dock",
+      "edge": "bottom",
+      "screens": "all",
+      "mode": "reserve",
+      "slots": {
+        "center": [
+          { "id": "apps", "plugin": "ushellnt.widget.apps", "size": "8x1" }
+        ]
+      }
+    }
+  ],
+  "glassTint": 0.5
+}

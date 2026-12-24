@@ -1,0 +1,34 @@
+{
+  "theme": "ushellnt.theme.liquid",
+  "surfaces": [
+    {
+      "plugin": "ushellnt.dock",
+      "edge": "bottom",
+      "screens": "all",
+      "slots": {
+        "start": [
+          {
+            "plugin": "ushellnt.widget.does-not-exist"
+          }
+        ],
+        "end": [
+          {
+            "plugin": "ushellnt.widget.sysmon"
+          },
+          {
+            "plugin": "ushellnt.widget.clock",
+            "settings": {
+              "format": "24h",
+              "showSeconds": true
+            }
+          }
+        ],
+        "center": [
+          {
+            "plugin": "ushellnt.widget.apps"
+          }
+        ]
+      }
+    }
+  ]
+}

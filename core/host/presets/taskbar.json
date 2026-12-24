@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "Taskbar",
+    "pl": "Pasek zadań",
+    "de": "Taskleiste",
+    "da": "Proceslinje",
+    "ru": "Панель задач"
+  },
+  "description": {
+    "en": "A bar along the whole bottom edge, a button with a title for each window, as on a classic taskbar.",
+    "pl": "Pasek wzdłuż całej dolnej krawędzi, przycisk z tytułem dla każdego okna, jak na klasycznym pasku zadań.",
+    "de": "Eine Leiste am ganzen unteren Rand, für jedes Fenster eine Schaltfläche mit Titel, wie auf einer klassischen Taskleiste.",
+    "da": "En bjælke langs hele den nederste kant, en knap med titel for hvert vindue, som på en klassisk proceslinje.",
+    "ru": "Панель вдоль всего нижнего края, для каждого окна кнопка с заголовком, как на классической панели задач."
+  },
+  "parts": {
+    "bars": {
+      "surfaces": [
+        {
+          "plugin": "ushellnt.dock",
+          "edge": "bottom",
+          "screens": "all",
+          "mode": "reserve",
+          "slots": {
+            "center": [
+              {
+                "plugin": "ushellnt.widget.apps",
+                "size": "8x1",
+                "settings": {
+                  "style": "taskbar"
+                }
+              }
+            ],
+            "end": [
+              {
+                "plugin": "ushellnt.widget.sysmon"
+              },
+              {
+                "plugin": "ushellnt.widget.privacy"
+              },
+              {
+                "plugin": "ushellnt.widget.tray",
+                "size": "2x1"
+              },
+              {
+                "plugin": "ushellnt.widget.volume"
+              },
+              {
+                "plugin": "ushellnt.widget.battery"
+              },
+              {
+                "plugin": "ushellnt.widget.clock"
+              }
+            ]
+          },
+          "settings": {
+            "style": "bar"
+          }
+        }
+      ]
+    }
+  }
+}

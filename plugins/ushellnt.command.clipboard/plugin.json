@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.command.clipboard",
+  "name": {
+    "en": "Clipboard text",
+    "pl": "Tekst w schowku",
+    "de": "Text in der Zwischenablage",
+    "da": "Tekst i udklipsholderen",
+    "ru": "Текст в буфере обмена"
+  },
+  "description": {
+    "en": "Changes the text in the clipboard from the search: without formatting, in capitals or small letters, without accents; counts its words. It is read only when you choose one of these.",
+    "pl": "Zmienia tekst w schowku z wyszukiwarki: bez formatowania, wielkimi lub małymi literami, bez polskich znaków; liczy słowa. Czyta go dopiero wtedy, gdy wybierzesz jedno z tych poleceń.",
+    "de": "Ändert den Text in der Zwischenablage aus der Suche: ohne Formatierung, in Groß- oder Kleinbuchstaben, ohne Akzente; zählt die Wörter. Gelesen wird er erst, wenn Sie einen dieser Befehle wählen.",
+    "da": "Ændrer teksten i udklipsholderen fra søgningen: uden formatering, med store eller små bogstaver, uden accenter; tæller ordene. Den læses først, når du vælger en af kommandoerne.",
+    "ru": "Меняет текст в буфере обмена из поиска: без форматирования, прописными или строчными буквами, без диакритики; считает слова. Текст читается, только когда вы выбираете одну из этих команд."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "command",
+  "entry": {
+    "qml": "Clipboard.qml"
+  }
+}

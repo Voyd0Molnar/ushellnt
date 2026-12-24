@@ -1,0 +1,31 @@
+Windows Registry Editor Version 5.00
+
+; uShellNT kiosk mode set by the administrator (docs/deployment.md, section
+; 4). An example for a reception computer: only Calculator, a reset every
+; night at 03:00 and after 10 minutes without input; the code that leaves
+; kiosk mode is 1234 (Ctrl+Alt+Shift+K) - make your own hash:
+;   PBKDF2-HMAC-SHA256, a random salt (the PowerShell lines in
+;   docs/deployment.md, section 4 make one).
+; With Group Policy or Intune: "Locked settings (JSON)" in the uShellNT
+; administrative template (packaging/policy).
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\uShellNT]
+"Settings"="{\"kiosk\": {\"apps\": [\"Microsoft.WindowsCalculator_8wekyb3d8bbwe!App\"], \"code\": \"pbkdf2-sha256$200000$HGJTBKAEq/agu7Ub1IOPPQ==$Sog45Ul4QxnKECtJfAmIqgVMwYk4rhpRJpxKnGvzvZg=\", \"resetAt\": \"03:00\", \"resetAfterIdle\": 600}}"
+
+; Windows' own policies for the kiosk user - uShellNT never sets them
+; (`ushellnt msg kiosk limits` reports Task Manager's). These are per user:
+; import this file while signed in as the kiosk user, or better, set
+; "Remove Task Manager", "Remove Run menu from Start Menu", "Prohibit
+; access to Control Panel and PC settings", "Hide and disable all items on
+; the desktop" and "Remove File Explorer's default context menu" (the
+; desktop behind the apps is Windows' own) under User Configuration in
+; Group Policy (or the matching Intune settings) for the kiosk accounts.
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\System]
+"DisableTaskMgr"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer]
+"NoRun"=dword:00000001
+"NoControlPanel"=dword:00000001
+"NoDesktop"=dword:00000001
+"NoViewContextMenu"=dword:00000001

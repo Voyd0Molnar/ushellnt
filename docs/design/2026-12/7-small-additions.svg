@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" font-family="'Segoe UI Variable Text','Segoe UI',Inter,system-ui,sans-serif">
+  <!-- Proposal 7 (2026-12-22), nothing of it is built: A a theme for the light mode and one for the dark, B what the kiosk still needs, C the versions copied from About. Second drawing, after the Zoria Shell session's remarks (it would leave C out). -->
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.2"/></filter>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c8ef"/><stop offset="1" stop-color="#2b58a8"/></linearGradient>
+    <style>
+      .t { fill:#1a1a1a; font-size:14px; } .s { fill:#5f5f66; font-size:12.5px; }
+      .h1 { fill:#1a1a1a; font-size:21px; font-weight:600; } .h2 { fill:#1a1a1a; font-size:14px; font-weight:600; }
+      .cap { fill:#5f5f66; font-size:11px; letter-spacing:1.2px; font-weight:600; }
+      .tag { fill:#fff; font-size:15px; font-weight:600; }
+    </style>
+  </defs>
+  <rect width="1000" height="700" fill="url(#wall)"/>
+
+  <!-- A -->
+  <text x="24" y="34" class="tag">A · Osobny motyw na tryb jasny i ciemny</text>
+  <rect x="24" y="48" width="470" height="628" rx="8" fill="#f3f3f3" filter="url(#shadow)"/>
+  <text x="44" y="82" class="s">Ustawienia › Wygląd</text>
+  <text x="44" y="112" class="h1">Wygląd</text>
+  <text x="44" y="146" class="cap">MOTYW</text>
+  <rect x="44" y="158" width="430" height="58" rx="6" fill="#fff" stroke="#e3e3e6"/>
+  <text x="60" y="183" class="t">Dwa motywy</text>
+  <text x="60" y="202" class="s">Jeden na tryb jasny Windows, drugi na ciemny.</text>
+  <rect x="418" y="177" width="40" height="20" rx="10" fill="#0a84ff"/><circle cx="448" cy="187" r="7" fill="#fff"/>
+  <!-- day -->
+  <rect x="44" y="230" width="207" height="196" rx="8" fill="#fff" stroke="#e3e3e6"/>
+  <g transform="translate(4 0)"><circle cx="64" cy="252" r="5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+  <path d="M64 242v2.500M64 259.500v2.500M54 252h2.500M71.500 252h2.500M57 245l1.700 1.700M69.300 257.300l1.700 1.700M57 259l1.700-1.700M69.300 246.700l1.700-1.700" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="86" y="257" class="h2">Tryb jasny</text>
+  <rect x="58" y="272" width="179" height="92" rx="5" fill="#d9d2ee"/>
+  <rect x="58" y="272" width="179" height="9" fill="#efebf7"/>
+  <rect x="84" y="290" width="84" height="46" rx="4" fill="#fbf9ff" stroke="#c4b9e6"/><rect x="84" y="290" width="84" height="9" rx="4" fill="#e4dcf6"/><rect x="91" y="306" width="50" height="4" rx="2" fill="#c4b9e6"/><rect x="91" y="315" width="64" height="4" rx="2" fill="#d9d2ee"/>
+  <rect x="103" y="346" width="89" height="13" rx="4" fill="#efebf7"/>
+  <g fill="#6c3fd1"><rect x="109" y="349" width="7" height="7" rx="2"/><rect x="121" y="349" width="7" height="7" rx="2"/><rect x="133" y="349" width="7" height="7" rx="2"/><rect x="145" y="349" width="7" height="7" rx="2"/><rect x="157" y="349" width="7" height="7" rx="2"/><rect x="178" y="349" width="7" height="7" rx="2"/></g>
+  <rect x="58" y="378" width="179" height="32" rx="4" fill="#fbfbfb" stroke="#d6d6da"/>
+  <circle cx="74" cy="394" r="5" fill="#efebf7" stroke="#000" stroke-opacity=".15"/><circle cx="87" cy="394" r="5" fill="#1d1730" stroke="#000" stroke-opacity=".15"/><circle cx="100" cy="394" r="5" fill="#6c3fd1" stroke="#000" stroke-opacity=".15"/><text x="114" y="399" class="t">Nacre</text><path d="M219 392l4 4 4-4" fill="none" stroke="#5f5f66" stroke-width="1.4"/>
+  <!-- night -->
+  <rect x="267" y="230" width="207" height="196" rx="8" fill="#fff" stroke="#e3e3e6"/>
+  <path transform="translate(-2 0)" d="M291 246a7 7 0 1 0 4 11.500a6 6 0 0 1-4-11.500z" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="305" y="257" class="h2">Tryb ciemny</text>
+  <text x="460" y="257" class="s" text-anchor="end" fill="#0a84ff">teraz</text>
+  <rect x="281" y="272" width="179" height="92" rx="5" fill="#1e1a14"/>
+  <rect x="281" y="272" width="179" height="9" fill="#332a1c"/>
+  <rect x="307" y="290" width="84" height="46" rx="4" fill="#2a2318" stroke="#5a4a2e"/><rect x="307" y="290" width="84" height="9" rx="4" fill="#3d321f"/><rect x="314" y="306" width="50" height="4" rx="2" fill="#6b5836"/><rect x="314" y="315" width="64" height="4" rx="2" fill="#4a3d26"/>
+  <rect x="326" y="346" width="89" height="13" rx="4" fill="#332a1c"/>
+  <g fill="#e0a24a"><rect x="332" y="349" width="7" height="7" rx="2"/><rect x="344" y="349" width="7" height="7" rx="2"/><rect x="356" y="349" width="7" height="7" rx="2"/><rect x="368" y="349" width="7" height="7" rx="2"/><rect x="380" y="349" width="7" height="7" rx="2"/><rect x="401" y="349" width="7" height="7" rx="2"/></g>
+  <rect x="281" y="378" width="179" height="32" rx="4" fill="#fbfbfb" stroke="#d6d6da"/>
+  <circle cx="297" cy="394" r="5" fill="#332a1c" stroke="#000" stroke-opacity=".15"/><circle cx="310" cy="394" r="5" fill="#f2e6cf" stroke="#000" stroke-opacity=".15"/><circle cx="323" cy="394" r="5" fill="#e0a24a" stroke="#000" stroke-opacity=".15"/><text x="337" y="399" class="t">Tallow</text><path d="M442 392l4 4 4-4" fill="none" stroke="#5f5f66" stroke-width="1.4"/>
+  <text x="44" y="456" class="s">Kropki przy nazwie to kolory motywu, także na rozwiniętej liście.</text>
+  <text x="44" y="474" class="s">Wyłączone: jeden motyw na oba tryby, jak dziś.</text>
+  <text x="44" y="512" class="cap">DZIŚ</text>
+  <rect x="44" y="524" width="430" height="128" rx="6" fill="#fff" stroke="#e3e3e6"/>
+  <text x="60" y="552" class="t">Jeden motyw. Przy zmianie trybu Windows</text>
+  <text x="60" y="572" class="t">zmieniają się tylko jego jasne i ciemne kolory.</text>
+  <text x="60" y="604" class="s">Nowe są: jeden przełącznik i dwie listy.</text>
+  <text x="60" y="624" class="s">Siatka motywów wraca, gdy przełącznik jest wyłączony.</text>
+
+  <!-- B -->
+  <text x="518" y="34" class="tag">B · Kiosk: czego jeszcze brakuje</text>
+  <rect x="518" y="48" width="458" height="270" rx="8" fill="#f3f3f3" filter="url(#shadow)"/>
+  <text x="538" y="84" class="h1">Tryb kiosku</text>
+  <rect x="538" y="104" width="418" height="136" rx="6" fill="#fff" stroke="#e3e3e6"/>
+  <text x="554" y="130" class="h2">Zanim włączysz</text>
+  <circle cx="562" cy="156" r="8" fill="#0f7b3f"/><path d="M558 156l3 3 5-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="580" y="161" class="t">Aplikacje: wybrano 3</text>
+  <path d="M557.500 186h9" stroke="#8a8a90" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="580" y="191" class="t" style="fill:#0067c0">Brakuje kodu administratora (co najmniej 4 znaki)</text>
+  <path d="M557.500 216h9" stroke="#8a8a90" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="580" y="221" class="t" style="fill:#0067c0">Brakuje powtórzonego kodu</text>
+  <rect x="538" y="258" width="170" height="34" rx="4" fill="#e9e9ec" stroke="#d6d6da"/>
+  <text x="623" y="280" class="t" text-anchor="middle" style="fill:#9a9aa0">Włącz tryb kiosku</text>
+  <text x="722" y="273" class="s">Kliknięcie w brak stawia kursor</text><text x="722" y="289" class="s">w jego polu; gotowa lista znika.</text>
+
+  <!-- C -->
+  <text x="518" y="352" class="tag">C · O programie: kopiuj informacje (można pominąć)</text>
+  <rect x="518" y="366" width="458" height="310" rx="8" fill="#f3f3f3" filter="url(#shadow)"/>
+  <text x="538" y="402" class="h1">Witaj w µShellNT</text>
+  <text x="538" y="430" class="s">Wygląd</text><text x="612" y="430" class="s">Start</text><text x="670" y="430" class="s">Czego brakuje</text><text x="786" y="430" class="s">Skróty</text>
+  <text x="846" y="430" class="h2" style="font-size:12.5px">O programie</text>
+  <rect x="846" y="438" width="74" height="3" rx="1.5" fill="#0a84ff"/>
+  <text x="538" y="475" class="h2">µShellNT 1.0.0 (API wtyczek 0.1.0)</text>
+  <rect x="806" y="454" width="150" height="32" rx="4" fill="#fbfbfb" stroke="#d6d6da"/>
+  <g fill="none" stroke="#1a1a1a" stroke-width="1.3"><rect x="818" y="466" width="8" height="10" rx="1.5"/><path d="M821 466v-2.500h8v10h-3"/></g>
+  <text x="838" y="475" class="t" style="font-size:13px">Kopiuj informacje</text>
+  <text x="538" y="512" class="s">Tak wraca pasek zadań Windows: Win+R, potem</text>
+  <text x="538" y="530" class="s">ushellnt restore-taskbar.</text>
+  <text x="538" y="566" class="cap">CO TRAFIA DO SCHOWKA (NIE JEST CZĘŚCIĄ OKNA)</text>
+  <rect x="538" y="578" width="418" height="58" rx="6" fill="#fff" stroke="#e3e3e6"/>
+  <text x="554" y="602" class="t" font-family="Consolas,'Cascadia Mono',monospace" style="font-size:12px">µShellNT 1.0.0 (store) · Qt 6.8.3 · Windows 11</text>
+  <text x="554" y="621" class="t" font-family="Consolas,'Cascadia Mono',monospace" style="font-size:12px">Version 24H2 (10.0.26100, x86_64) · pl_PL</text>
+  <text x="538" y="658" class="s">Po kliknięciu przycisk przez 2 s mówi „Skopiowano”.</text>
+</svg>

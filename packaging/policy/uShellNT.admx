@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: MPL-2.0
+  uShellNT: administrative template for the values core/host/policy.cpp
+  reads from Software\Policies\uShellNT, under HKEY_LOCAL_MACHINE (Computer
+  Configuration) and HKEY_CURRENT_USER (User Configuration); a value the
+  computer sets wins. Copy it with en-US\uShellNT.adml (and
+  pl-PL\uShellNT.adml) to C:\Windows\PolicyDefinitions or the domain's
+  central store, or ingest it in Intune. tools/check-sources.py and
+  tests/tst_deployment.cpp check that it names the same values as
+  policy.cpp.
+-->
+<policyDefinitions xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   revision="1.2" schemaVersion="1.0"
+                   xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <policyNamespaces>
+    <target prefix="ushellnt" namespace="uShellNT.Policies.uShellNT" />
+  </policyNamespaces>
+  <resources minRequiredRevision="1.1" />
+  <supportedOn>
+    <definitions>
+      <definition name="SUPPORTED_uShellNT_0_6" displayName="$(string.SUPPORTED_uShellNT_0_6)" />
+      <definition name="SUPPORTED_uShellNT_1_0" displayName="$(string.SUPPORTED_uShellNT_1_0)" />
+    </definitions>
+  </supportedOn>
+  <categories>
+    <category name="uShellNT" displayName="$(string.uShellNT)" explainText="$(string.uShellNT_Help)" />
+    <category name="uShellNT_Plugins" displayName="$(string.uShellNT_Plugins)" explainText="$(string.uShellNT_Plugins_Help)">
+      <parentCategory ref="uShellNT" />
+    </category>
+  </categories>
+  <policies>
+    <policy name="LockLayout" class="Both"
+            displayName="$(string.LockLayout)" explainText="$(string.LockLayout_Help)"
+            key="Software\Policies\uShellNT" valueName="LockLayout">
+      <parentCategory ref="uShellNT" />
+      <supportedOn ref="SUPPORTED_uShellNT_0_6" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+    <policy name="DefaultLayout" class="Both"
+            displayName="$(string.DefaultLayout)" explainText="$(string.DefaultLayout_Help)"
+            presentation="$(presentation.DefaultLayout)"
+            key="Software\Policies\uShellNT">
+      <parentCategory ref="uShellNT" />
+      <supportedOn ref="SUPPORTED_uShellNT_0_6" />
+      <elements>
+        <text id="DefaultLayout" valueName="DefaultLayout" required="true" maxLength="1023" />
+      </elements>
+    </policy>
+    <policy name="ForceLayout" class="Both"
+            displayName="$(string.ForceLayout)" explainText="$(string.ForceLayout_Help)"
+            presentation="$(presentation.ForceLayout)"
+            key="Software\Policies\uShellNT">
+      <parentCategory ref="uShellNT" />
+      <supportedOn ref="SUPPORTED_uShellNT_1_0" />
+      <elements>
+        <text id="ForceLayout" valueName="ForceLayout" required="true" maxLength="1023" />
+      </elements>
+    </policy>
+    <policy name="Settings" class="Both"
+            displayName="$(string.Settings)" explainText="$(string.Settings_Help)"
+            presentation="$(presentation.Settings)"
+            key="Software\Policies\uShellNT">
+      <parentCategory ref="uShellNT" />
+      <supportedOn ref="SUPPORTED_uShellNT_0_6" />
+      <elements>
+        <text id="Settings" valueName="Settings" required="true" maxLength="8192" />
+      </elements>
+    </policy>
+    <policy name="DisableWelcome" class="Both"
+            displayName="$(string.DisableWelcome)" explainText="$(string.DisableWelcome_Help)"
+            key="Software\Policies\uShellNT" valueName="DisableWelcome">
+      <parentCategory ref="uShellNT" />
+      <supportedOn ref="SUPPORTED_uShellNT_1_0" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+    <policy name="UpdateWhenLocked" class="Both"
+            displayName="$(string.UpdateWhenLocked)" explainText="$(string.UpdateWhenLocked_Help)"
+            key="Software\Policies\uShellNT" valueName="UpdateWhenLocked">
+      <parentCategory ref="uShellNT" />
+      <supportedOn ref="SUPPORTED_uShellNT_1_0" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+    <policy name="DisablePlugins" class="Both"
+            displayName="$(string.DisablePlugins)" explainText="$(string.DisablePlugins_Help)"
+            presentation="$(presentation.DisablePlugins)"
+            key="Software\Policies\uShellNT">
+      <parentCategory ref="uShellNT_Plugins" />
+      <supportedOn ref="SUPPORTED_uShellNT_0_6" />
+      <elements>
+        <multiText id="DisablePlugins" valueName="DisablePlugins" required="true" />
+      </elements>
+    </policy>
+    <policy name="AllowPlugins" class="Both"
+            displayName="$(string.AllowPlugins)" explainText="$(string.AllowPlugins_Help)"
+            presentation="$(presentation.AllowPlugins)"
+            key="Software\Policies\uShellNT">
+      <parentCategory ref="uShellNT_Plugins" />
+      <supportedOn ref="SUPPORTED_uShellNT_1_0" />
+      <elements>
+        <multiText id="AllowPlugins" valueName="AllowPlugins" required="true" />
+      </elements>
+    </policy>
+    <policy name="DisablePluginInstall" class="Both"
+            displayName="$(string.DisablePluginInstall)" explainText="$(string.DisablePluginInstall_Help)"
+            key="Software\Policies\uShellNT" valueName="DisablePluginInstall">
+      <parentCategory ref="uShellNT_Plugins" />
+      <supportedOn ref="SUPPORTED_uShellNT_1_0" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+  </policies>
+</policyDefinitions>

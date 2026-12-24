@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "brightness", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The displays whose brightness can be set: a laptop's own panel and
+// external monitors that answer DDC/CI. A list property: short, and it
+// changes rarely.
+
+#include <QtCore>
+
+class BrightnessV1_0
+{
+    // Displays:
+    //   id         QString  opaque
+    //   name       QString  "Built-in display", "DELL U2720Q"
+    //   brightness double   0..1
+    //   screen     QString  the screen it shows (as windows/1 "screen"), "" if unknown
+    //   internal   bool     a laptop's own panel
+    PROP(QVariantList displays READONLY);
+
+    // Requests: `displays` changes once the display has done it.
+    SLOT(void setBrightness(QString id, double brightness));   // 0..1, clamped
+    // Adds to the brightness as the display has it now (fast wheel steps add up).
+    SLOT(void stepBrightness(QString id, double delta));
+};

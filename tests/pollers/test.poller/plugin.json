@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "test.poller",
+  "name": {
+    "en": "Poller"
+  },
+  "description": "tst_modes: a widget that polls the way the official ones do - waits while Shell.quiet (Game mode) and catches up after.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "widget",
+  "entry": {
+    "qml": "Poller.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  }
+}

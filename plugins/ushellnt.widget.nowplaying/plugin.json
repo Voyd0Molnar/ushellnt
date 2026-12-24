@@ -1,0 +1,79 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.nowplaying",
+  "name": {
+    "en": "Now Playing",
+    "pl": "Teraz odtwarzane",
+    "de": "Aktuelle Wiedergabe",
+    "da": "Afspilles nu",
+    "ru": "Сейчас играет"
+  },
+  "description": {
+    "en": "What is playing, with play / pause, and a card to seek and switch songs.",
+    "pl": "Co gra, z odtwarzaniem / pauzą i kartą do przewijania i zmiany utworu.",
+    "de": "Was gerade läuft, mit Wiedergabe / Pause und einer Karte zum Spulen und Titelwechsel.",
+    "da": "Det, der afspilles, med afspil / pause og et kort til at spole og skifte nummer.",
+    "ru": "Что играет, с кнопкой воспроизведения и паузы и карточкой для перемотки и смены дорожки."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "NowPlaying.qml"
+  },
+  "requires": {
+    "media": "^1"
+  },
+  "cards": [
+    {
+      "id": "now-playing",
+      "qml": "Card.qml",
+      "name": {"en": "Now Playing", "pl": "Teraz odtwarzane", "de": "Aktuelle Wiedergabe", "da": "Afspilles nu", "ru": "Сейчас играет"},
+      "order": 30
+    }
+  ],
+  "widget": {
+    "glyph": "M7 13.5V4l8-1.5V12M3 13.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM11 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z",
+    "waits": {
+      "en": "Shows when something plays",
+      "pl": "Pokaże się, gdy coś zagra",
+      "de": "Erscheint, wenn etwas abgespielt wird",
+      "da": "Vises, når noget afspilles",
+      "ru": "Появится, когда что-то заиграет"
+    },
+    "sizes": [
+      "2x1",
+      "4x1"
+    ],
+    "category": "media"
+  },
+  "settings": {
+    "showIdle": {
+      "type": "boolean",
+      "title": {
+        "en": "Show when nothing plays",
+        "pl": "Pokazuj, gdy nic nie gra",
+        "de": "Anzeigen, wenn nichts läuft",
+        "da": "Vis, når intet afspilles",
+        "ru": "Показывать, когда ничего не играет"
+      },
+      "default": false
+    },
+    "showNext": {
+      "type": "boolean",
+      "title": {
+        "en": "Next button on the bar",
+        "pl": "Przycisk następnego na pasku",
+        "de": "Weiter-Schaltfläche auf der Leiste",
+        "da": "Næste-knap på bjælken",
+        "ru": "Кнопка следующей дорожки на панели"
+      },
+      "default": false
+    }
+  }
+}

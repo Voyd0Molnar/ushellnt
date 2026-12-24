@@ -1,0 +1,43 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.office",
+  "name": {
+    "en": "Office",
+    "pl": "Biuro",
+    "de": "Büro",
+    "da": "Kontor",
+    "ru": "Офис"
+  },
+  "description": {
+    "en": "The VPN connections, the network drives and the printers.",
+    "pl": "Połączenia VPN, dyski sieciowe i drukarki.",
+    "de": "Die VPN-Verbindungen, die Netzlaufwerke und die Drucker.",
+    "da": "VPN-forbindelserne, netværksdrevene og printerne.",
+    "ru": "VPN-подключения, сетевые диски и принтеры."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_office"
+  },
+  "provides": [
+    {
+      "service": "office",
+      "version": "1.0",
+      "priority": 100
+    }
+  ],
+  "permissions": {
+    "processes": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "Nord night",
+    "pl": "Noc Nord",
+    "de": "Nord bei Nacht",
+    "da": "Nord nat",
+    "ru": "Ночь Nord"
+  },
+  "description": {
+    "en": "Liquid glass in the Nord palette, a little more tinted.",
+    "pl": "Szkło Liquid w palecie Nord, nieco mocniej zabarwione.",
+    "de": "Liquid-Glas in der Nord-Palette, etwas stärker getönt.",
+    "da": "Liquid-glas i Nord-paletten, lidt mere tonet.",
+    "ru": "Стекло Liquid в палитре Nord, чуть сильнее тонированное."
+  },
+  "parts": {
+    "look": {
+      "theme": "ushellnt.theme.liquid",
+      "colors": "nord",
+      "glassTint": 0.7
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "bad.interface",
+  "name": "interface",
+  "description": "Broken on purpose: a service there is not.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "widget",
+  "entry": {
+    "qml": "Widget.qml"
+  },
+  "widget": {
+    "sizes": [
+      "1x1"
+    ]
+  },
+  "permissions": {
+    "network": [],
+    "secrets": false,
+    "launch": false,
+    "processes": false,
+    "windows": false,
+    "files": [],
+    "system": []
+  },
+  "requires": {
+    "teleport": "^1"
+  }
+}

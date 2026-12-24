@@ -1,0 +1,148 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.menubar",
+  "name": {
+    "en": "Menu bar",
+    "pl": "Pasek menu",
+    "de": "Menüleiste",
+    "da": "Menulinje",
+    "ru": "Строка меню"
+  },
+  "description": {
+    "en": "A slim glass bar along the top edge for status and widgets.",
+    "pl": "Wąski szklany pasek przy górnej krawędzi na stan i widżety.",
+    "de": "Eine schmale Glasleiste am oberen Rand für Status und Widgets.",
+    "da": "En smal glasbjælke langs den øverste kant til status og widgets.",
+    "ru": "Узкая стеклянная панель вдоль верхнего края для состояния и виджетов."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "surface",
+  "entry": {
+    "qml": "MenuBar.qml"
+  },
+  "surface": {
+    "type": "menubar",
+    "edges": [
+      "top"
+    ]
+  },
+  "optional": {
+    "audio": "^1"
+  },
+  "settings": {
+    "size": {
+      "type": "enum",
+      "title": {
+        "en": "Height",
+        "pl": "Wysokość",
+        "de": "Höhe",
+        "da": "Højde",
+        "ru": "Высота"
+      },
+      "default": "m",
+      "scope": "plugin",
+      "options": [
+        {
+          "value": "s",
+          "title": "S"
+        },
+        {
+          "value": "m",
+          "title": "M"
+        },
+        {
+          "value": "l",
+          "title": "L"
+        }
+      ]
+    },
+    "height": {
+      "tweak": true,
+      "type": "integer",
+      "title": {
+        "en": "Exact height in pixels (0: by Height)",
+        "pl": "Dokładna wysokość w pikselach (0: według Wysokości)",
+        "de": "Genaue Höhe in Pixeln (0: nach Höhe)",
+        "da": "Nøjagtig højde i pixel (0: efter Højde)",
+        "ru": "Точная высота в пикселях (0: по высоте)"
+      },
+      "default": 0,
+      "minimum": 0,
+      "maximum": 64,
+      "smallest": 20,
+      "usual": 30,
+      "scope": "plugin"
+    },
+    "iconSize": {
+      "tweak": true,
+      "type": "integer",
+      "title": {
+        "en": "Icon size in pixels (0: the widgets' own)",
+        "pl": "Rozmiar ikon w pikselach (0: własny widżetów)",
+        "de": "Symbolgröße in Pixeln (0: wie die Widgets)",
+        "da": "Ikonstørrelse i pixel (0: widgettenes egen)",
+        "ru": "Размер значков в пикселях (0: как у виджетов)"
+      },
+      "default": 0,
+      "minimum": 0,
+      "maximum": 48,
+      "smallest": 12,
+      "usual": 16,
+      "scope": "plugin"
+    },
+    "floating": {
+      "type": "boolean",
+      "title": {
+        "en": "Floating: rounded, off the edge",
+        "pl": "Pływający: zaokrąglony, odsunięty od krawędzi",
+        "de": "Schwebend: abgerundet, vom Rand gelöst",
+        "da": "Svævende: afrundet, fri af kanten",
+        "ru": "Плавающая: скруглённая, с отступом от края"
+      },
+      "default": false,
+      "scope": "plugin"
+    },
+    "tint": {
+      "type": "boolean",
+      "title": {
+        "en": "Tint with the environment tag's colour",
+        "pl": "Zabarwiaj kolorem etykiety środowiska",
+        "de": "Mit der Farbe des Umgebungsschilds tönen",
+        "da": "Ton med miljømærkatens farve",
+        "ru": "Тонировать цветом метки среды"
+      },
+      "default": true
+    },
+    "wheelVolume": {
+      "tweak": true,
+      "type": "boolean",
+      "title": {
+        "en": "Mouse wheel on the bar turns the volume",
+        "pl": "Kółko myszy na pasku zmienia głośność",
+        "de": "Mausrad auf der Leiste ändert die Lautstärke",
+        "da": "Musehjulet på bjælken ændrer lydstyrken",
+        "ru": "Колесо мыши на панели меняет громкость"
+      },
+      "default": false
+    },
+    "wheelStep": {
+      "type": "integer",
+      "title": {
+        "en": "Volume step per wheel notch (%)",
+        "pl": "Krok głośności na ząbek kółka (%)",
+        "de": "Lautstärkeschritt je Rasterung des Mausrads (%)",
+        "da": "Lydstyrketrin pr. hak på hjulet (%)",
+        "ru": "Шаг громкости на щелчок колеса (%)"
+      },
+      "default": 5,
+      "minimum": 1,
+      "maximum": 25
+    }
+  }
+}

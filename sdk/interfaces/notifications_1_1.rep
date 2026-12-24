@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "notifications", version 1.1 (frozen from the first release on: a later minor version is a new file).
+//
+// 1.0 plus taking one notification out of Windows' own list (remove): what
+// the shell does when the user dismisses it in its centre.
+//
+// Windows' notifications (toasts) as Windows keeps them now, for the shell's
+// own notification centre, which keeps the history, the search and the rule
+// per app (core/host/notices.h). Reading them (UserNotificationListener)
+// needs the Store package and the user's yes, which Windows asks for once
+// (requestAccess). Nothing is sent anywhere.
+
+#include <QtCore>
+
+class NotificationsV1_1
+{
+    // Whether they can be read:
+    //   "allowed"      the user said yes
+    //   "not-asked"    requestAccess() asks Windows (it shows its own question)
+    //   "denied"       the user said no; only Windows' Settings changes that
+    //                  (Privacy - Notifications)
+    //   "store-only"   not installed from the Store: Windows lets only an
+    //                  installed (packaged) app read notifications
+    //   "unsupported"  not Windows, or a Windows too old for it
+    PROP(QString access READONLY);
+
+    // What is in Windows' list now (the user clearing it there takes them
+    // away), oldest first; empty unless "allowed":
+    //   id       QString  stable for one notification ("w<Windows' id>-<time>")
+    //   appId    QString  the sending app's AppUserModelID (or its name)
+    //   appName  QString  what to show
+    //   iconUrl  QString  file: URL of the app's logo (a PNG in the
+    //                     provider's cache), or empty
+    //   title    QString  the toast's first line
+    //   body     QString  the rest, lines joined with "\n"
+    //   time     qint64   when Windows got it, ms since the epoch
+    PROP(QVariantList notifications READONLY);
+
+    // Asks Windows for access ("not-asked" only; elsewhere it does nothing).
+    SLOT(void requestAccess());
+
+    // Takes the notification with this id (as in "notifications") out of
+    // Windows' list - its Action Center - as the user dismissing it there
+    // would. Only while "allowed"; an id Windows no longer has, or one it
+    // refuses to take away, changes nothing (no answer comes back: the
+    // list read again after it says what is left). The shell's own call:
+    // widgets cannot make it.
+    SLOT(void remove(QString id));
+};

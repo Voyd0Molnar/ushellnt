@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "workspaces", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// Virtual desktops or a tiling manager's workspaces: which there are, which
+// is shown, switch, make one, send the window in front to one.
+
+#include <QtCore>
+
+class WorkspacesV1_0
+{
+    // Who keeps them: "windows" (virtual desktops), "glazewm", "komorebi",
+    // "kde", "hyprland", "sway" (also i3); empty while there is none.
+    PROP(QString backend READONLY);
+    // One row per workspace, in the order the backend shows them:
+    //   id       QString  what switchTo takes
+    //   name     QString  the user's name for it; may be empty
+    //   index    int      1, 2, … in that order (per monitor where each
+    //                     monitor has its own)
+    //   monitor  QString  the screen it belongs to (a Qt screen name when
+    //                     it can be told); empty when they span every screen
+    //   shown    bool     shown on its monitor right now
+    //   focused  bool     the one the keyboard is on (one at most)
+    //   windows  int      windows on it; -1 when it cannot be told
+    //   urgent   bool     a window on it asks for attention
+    PROP(QVariantList workspaces READONLY);
+    // What the backend can do: "create", "moveWindow", "rename" - a widget
+    // hides what is not there.
+    PROP(QStringList features READONLY);
+
+    SLOT(void switchTo(QString id));
+    // The next (1) or previous (-1) workspace, wrapping around.
+    SLOT(void step(int delta));
+    // A new one at the end, shown.
+    SLOT(void create());
+    // The window in front goes to that workspace (it stays where it is).
+    SLOT(void moveActiveWindow(QString id));
+    SLOT(void rename(QString id, QString name));
+};

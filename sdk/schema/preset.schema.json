@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ushellnt:schema:preset:1",
+  "title": "uShellNT preset",
+  "description": "A whole desktop in one choice, or a part of one (core/host/presets.h). Built in: core/host/presets; the user's: <config>/presets/<id>.json.",
+  "type": "object",
+  "required": ["name", "parts"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": {
+      "description": "Shown in the gallery: a string, or a map from language code to string with at least 'en'.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["en"],
+          "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      ]
+    },
+    "description": {
+      "description": "One sentence under the name, in the same form.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["en"],
+          "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      ]
+    },
+    "author": { "type": "string", "description": "Who shared it (a preset that came as a .ushellpreset file; its picture is <id>.png next to it)." },
+    "parts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "bars": {
+          "type": "object",
+          "description": "The layout's bars. A key left out goes back to its default.",
+          "additionalProperties": false,
+          "properties": {
+            "surfaces": { "type": "array", "items": { "type": "object" } },
+            "replaceTaskbar": { "type": "boolean" }
+          }
+        },
+        "look": {
+          "type": "object",
+          "description": "How it looks. A key left out goes back to its default.",
+          "additionalProperties": false,
+          "properties": {
+            "theme": { "type": "string" },
+            "colors": { "type": "string" },
+            "accent": { "type": "string" },
+            "glassColour": { "enum": ["theme", "wallpaper", "accent"] },
+            "glassTint": { "type": "number", "minimum": 0, "maximum": 1 },
+            "iconTheme": { "type": "string", "description": "Ignored: icon themes are not part of 1.0. Kept so an older preset still validates." },
+            "fonts": { "type": "object", "properties": { "ui": { "type": "string" }, "mono": { "type": "string" } } },
+            "terminal": { "type": "string", "description": "Ignored: the terminal colours are not part of uShellNT 1.0. Kept so older presets still validate." }
+          }
+        },
+        "shortcuts": {
+          "type": "object",
+          "description": "The user's own keys: the layout's \"shortcuts\" (docs/shortcuts.md, \"In a preset\"). Applying replaces the user's keys; a key the shell would refuse is left out and named, and the administrator's policy wins.",
+          "additionalProperties": false,
+          "properties": {
+            "shortcuts": {
+              "type": "object",
+              "description": "Shortcut id (core/host/shortcuts.cpp, as `ushellnt msg keys` lists them) -> key, e.g. \"palette\": \"Ctrl+Alt+Space\"; \"\" turns the shortcut off.",
+              "propertyNames": { "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$" },
+              "additionalProperties": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

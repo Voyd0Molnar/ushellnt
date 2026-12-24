@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: MPL-2.0
+  The MSIX package's manifest (ROADMAP 1.0). tools/msix-windows.cmd fills
+  the @...@ values and packs the staged folder with it:
+    @NAME@, @PUBLISHER@      the identity Partner Center gives the reserved
+                             name (Product identity page); a local test uses
+                             its own, matching the test certificate's subject
+    @PUBLISHER_DISPLAY@      the publisher's display name, also from there
+    @DISPLAY_NAME@           the app's name: exactly the name reserved in
+                             Partner Center (certification refuses any other)
+    @MIN_VERSION@            the oldest Windows: 10.0.17763.0 (Windows 10
+                             1809, Qt 6.8's oldest) for x64, 10.0.22000.0
+                             (Windows 11) for arm64 - Qt 6.8 supports
+                             Windows on ARM on Windows 11 only
+    @VERSION@                major.minor.build.0 (the Store wants .0 last)
+    @ARCH@                   x64 or arm64
+    @VCLIBS_MIN@             MinVersion of the VC runtime framework, from the
+                             Windows SDK's Microsoft.VCLibs.Desktop SDKManifest.xml
+    @NOTIFICATIONS@          the userNotificationListener capability (Windows'
+                             notifications in the Control Center), or nothing
+                             with -NoNotifications (see
+                             docs/research/2026-12-store-policy.md)
+  Everything the programs need is in bin\ (CMake's install rules, then
+  windeployqt); Assets\ comes from tools\msix-assets.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap4="http://schemas.microsoft.com/appx/manifest/uap/windows10/4"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 uap4 uap5 desktop desktop4 rescap">
+
+  <Identity Name="@NAME@" Publisher="@PUBLISHER@" Version="@VERSION@" ProcessorArchitecture="@ARCH@" />
+
+  <Properties>
+    <DisplayName>@DISPLAY_NAME@</DisplayName>
+    <PublisherDisplayName>@PUBLISHER_DISPLAY@</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>A dock and menu bar for Windows, built from plugins.</Description>
+  </Properties>
+
+  <Dependencies>
+    <!-- Qt 6.8 runs on Windows 10 1809 and later (x64), on Windows 11 on ARM. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="@MIN_VERSION@" MaxVersionTested="10.0.26100.0" />
+    <!-- The VC runtime from the Store (windeployqt runs with
+         no compiler runtime). Installed with the app from the Store; a
+         sideloaded test needs it installed first (Add-AppxPackage
+         -DependencyPath). -->
+    <PackageDependency Name="Microsoft.VCLibs.140.00.UWPDesktop" MinVersion="@VCLIBS_MIN@"
+      Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+  </Dependencies>
+
+  <!-- The shell's languages (i18n/, core/host/translations.h); English
+       first, the default. Each one here needs its own Store listing
+       (description, screenshots) in Partner Center. -->
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="pl-pl" />
+    <Resource Language="de-de" />
+    <Resource Language="da-dk" />
+    <Resource Language="ru-ru" />
+  </Resources>
+
+  <Applications>
+    <!-- The shell: the guard starts the host, the host the providers; they
+         all run with this package's identity. The only Application: the
+         Store does not certify packages with several (the kit's
+         "Application count"; tools/check-msix-manifest.py). A console alias
+         (below) needs SupportsMultipleInstances, MakeAppx refuses it
+         without; a second guard ends by itself (core/guard/main.cpp). -->
+    <Application Id="Shell" Executable="bin\ushellnt-guard.exe" EntryPoint="Windows.FullTrustApplication"
+      desktop4:SupportsMultipleInstances="true">
+      <uap:VisualElements DisplayName="@DISPLAY_NAME@" Description="A dock and menu bar for Windows, built from plugins."
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\Square71x71Logo.png"
+          Square310x310Logo="Assets\Square310x310Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- At sign-in, once the user says so: Enabled="false" until the
+             welcome panel asks (StartupTask.RequestEnableAsync) - the
+             Store's policies want consent before the user's Windows
+             changes. The user can turn it off in Settings - Apps - Startup
+             and Task Manager, and then only they can turn it on again. -->
+        <desktop:Extension Category="windows.startupTask" Executable="bin\ushellnt-guard.exe"
+          EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="uShellNTAtSignIn" Enabled="false" DisplayName="@DISPLAY_NAME@" />
+        </desktop:Extension>
+        <!-- The fonts that come with the shell (assets/fonts, staged in
+             bin\fonts): every app can use them while the package is
+             installed, and they go with it - nothing for the user to
+             install, nothing written outside the package. -->
+        <uap4:Extension Category="windows.sharedFonts">
+          <uap4:SharedFonts>
+            <uap4:Font File="bin\fonts\InterVariable.ttf" />
+            <uap4:Font File="bin\fonts\SymbolsNerdFont-Regular.ttf" />
+          </uap4:SharedFonts>
+        </uap4:Extension>
+        <!-- `ushellnt msg ...` from a terminal: an execution alias, since the
+             package's folder is not on PATH (ushellnt.com does not work from
+             a package: an alias is an .exe). -->
+        <uap5:Extension Category="windows.appExecutionAlias" Executable="bin\ushellnt-msg.exe"
+          EntryPoint="Windows.FullTrustApplication">
+          <!-- desktop4:Subsystem belongs on AppExecutionAlias (the uap5
+               schema); "console" keeps the alias in the caller's terminal. -->
+          <uap5:AppExecutionAlias desktop4:Subsystem="console">
+            <uap5:ExecutionAlias Alias="ushellnt.exe" />
+          </uap5:AppExecutionAlias>
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <!-- In the order MakeAppx and Visual Studio write them: the foundation's
+       Capability, then the uap ones, then rescap, DeviceCapability last;
+       tools/check-msix-manifest.py keeps it so. -->
+  <Capabilities>
+    <!-- Weather, calendars, meetings and AI usage, through the netgate,
+         when the user set them up. -->
+    <Capability Name="internetClient" />
+    <!-- Windows' notifications in the Control Center's history
+         (UserNotificationListener; Windows asks the user first). -->
+    @NOTIFICATIONS@
+    <!-- A desktop program (Win32), not an app container: windows,
+         AppBars, the tray, hotkeys. Justified on Partner Center's
+         Submission options page (docs/research/2026-12-store-policy.md). -->
+    <rescap:Capability Name="runFullTrust" />
+    <!-- The network widget's Wi-Fi and Bluetooth switches
+         (Windows.Devices.Radios.Radio; plugins/ushellnt.win.network). -->
+    <DeviceCapability Name="radios" />
+    <!-- The names of the Wi-Fi networks in reach: since Windows 11 24H2
+         Windows gives them only to apps that may use location; read only
+         while the user has the network list open, never sent anywhere. -->
+    <DeviceCapability Name="location" />
+  </Capabilities>
+</Package>

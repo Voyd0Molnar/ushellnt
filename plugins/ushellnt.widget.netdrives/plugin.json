@@ -1,0 +1,59 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.netdrives",
+  "name": {
+    "en": "Network drives",
+    "pl": "Dyski sieciowe",
+    "de": "Netzlaufwerke",
+    "da": "Netværksdrev",
+    "ru": "Сетевые диски"
+  },
+  "description": {
+    "en": "Mapped network drives that are disconnected, in red, reconnected with a click.",
+    "pl": "Zmapowane dyski sieciowe, które są rozłączone, na czerwono; kliknięcie łączy je ponownie.",
+    "de": "Verbundene Netzlaufwerke, die getrennt sind, in Rot; ein Klick verbindet sie wieder.",
+    "da": "Tilknyttede netværksdrev, der er afbrudt, i rødt; et klik forbinder dem igen.",
+    "ru": "Подключённые сетевые диски, с которыми пропала связь, красным; щелчок подключает их снова."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "NetDrives.qml"
+  },
+  "requires": {
+    "office": "^1"
+  },
+  "widget": {
+    "glyph": "M3.5 3h11a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1 -1.5 1.5h-11a1.5 1.5 0 0 1 -1.5 -1.5v-3.5a1.5 1.5 0 0 1 1.5 -1.5zM9 9.5v5M4 15h10M12.5 6.3h.6",
+    "waits": {
+      "en": "Shows when a network drive is disconnected",
+      "pl": "Pokaże się, gdy dysk sieciowy się rozłączy",
+      "de": "Erscheint, wenn ein Netzlaufwerk getrennt ist",
+      "da": "Vises, når et netværksdrev er afbrudt",
+      "ru": "Появится, когда сетевой диск отключится"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "always": {
+      "type": "boolean",
+      "title": {
+        "en": "Show also when every drive is connected",
+        "pl": "Pokazuj też, gdy wszystkie są podłączone",
+        "de": "Auch anzeigen, wenn alle Laufwerke verbunden sind",
+        "da": "Vis også, når alle drev er forbundet",
+        "ru": "Показывать, даже когда все диски подключены"
+      },
+      "default": false
+    }
+  }
+}

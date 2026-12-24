@@ -1,0 +1,39 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.linux.mpris",
+  "name": {
+    "en": "Linux: media (MPRIS)",
+    "pl": "Linux: multimedia (MPRIS)",
+    "de": "Linux: Medien (MPRIS)",
+    "da": "Linux: medier (MPRIS)",
+    "ru": "Linux: мультимедиа (MPRIS)"
+  },
+  "description": {
+    "en": "Now playing and playback control through MPRIS on D-Bus.",
+    "pl": "Odtwarzana muzyka i sterowanie nią przez MPRIS na D-Bus.",
+    "de": "Aktuelle Wiedergabe und ihre Steuerung über MPRIS auf D-Bus.",
+    "da": "Det, der afspilles nu, og styring af det via MPRIS på D-Bus.",
+    "ru": "Текущее воспроизведение и управление им через MPRIS по D-Bus."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_linux_mpris"
+  },
+  "provides": [
+    {
+      "service": "media",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

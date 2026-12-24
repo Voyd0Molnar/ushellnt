@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: MPL-2.0
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# µShellNT's plugin SDK, for CMake (generated from cmake/UShellNTConfig.cmake.in):
+#
+#   find_package(Qt6 6.8 REQUIRED COMPONENTS Core RemoteObjects)
+#   find_package(UShellNT 0.1 REQUIRED COMPONENTS SDK)
+#   ushellnt_add_provider(my_provider SOURCES provider.cpp INTERFACES power_1_0)
+#
+# Gives:
+#   UShellNT::sdk                 the SDK's headers (<ushellnt/provider.h> ...)
+#   ushellnt_add_provider()       cmake/UShellNTProvider.cmake
+#   UShellNT_VERSION              the shell this SDK comes from, e.g. 0.1.0
+#   UShellNT_API_VERSION          the core API a manifest's "api" names, e.g. 0.1.0
+#   UShellNT_QT_VERSION           the Qt the shell is built with
+#   USHELLNT_SDK_INTERFACE_DIR    the frozen interfaces (*.rep)
+#   USHELLNT_SDK_SCHEMA_DIR       plugin.schema.json and the other schemas
+#   USHELLNT_SDK_CHECK_PLUGIN     check-plugin.py: a plugin folder, checked offline
+#
+# Found by CMAKE_PREFIX_PATH=<the SDK's folder> (it holds lib/cmake/UShellNT),
+# or UShellNT_DIR=<the folder of this file>. A build of µShellNT writes one
+# for its own source tree in <build>/sdk-export (the SDK consumer test).
+
+set(UShellNT_API_VERSION "@USHELLNT_API_VERSION@")
+set(UShellNT_QT_VERSION "@Qt6_VERSION@")
+
+get_filename_component(_ushellnt_sdk "@USHELLNT_SDK_ROOT_EXPR@" ABSOLUTE)
+get_filename_component(_ushellnt_tools "@USHELLNT_SDK_TOOLS_EXPR@" ABSOLUTE)
+
+# The one component there is.
+set(UShellNT_SDK_FOUND TRUE)
+foreach(_ushellnt_comp IN LISTS UShellNT_FIND_COMPONENTS)
+    if(NOT _ushellnt_comp STREQUAL "SDK")
+        set(UShellNT_${_ushellnt_comp}_FOUND FALSE)
+        if(UShellNT_FIND_REQUIRED_${_ushellnt_comp})
+            set(UShellNT_FOUND FALSE)
+            set(UShellNT_NOT_FOUND_MESSAGE "µShellNT has no component \"${_ushellnt_comp}\": the one there is is SDK")
+            return()
+        endif()
+    endif()
+endforeach()
+
+if(NOT EXISTS "${_ushellnt_sdk}/include/ushellnt/provider.h")
+    set(UShellNT_FOUND FALSE)
+    set(UShellNT_NOT_FOUND_MESSAGE "the SDK's headers are not in ${_ushellnt_sdk}/include")
+    return()
+endif()
+
+include(CMakeFindDependencyMacro)
+find_dependency(Qt6 6.8 COMPONENTS Core RemoteObjects)
+
+# ushellnt-provider (the shell's) loads the library: Qt refuses a plugin built
+# with another minor version of Qt.
+string(REGEX MATCH "^[0-9]+\\.[0-9]+" _ushellnt_qt_want "${UShellNT_QT_VERSION}")
+string(REGEX MATCH "^[0-9]+\\.[0-9]+" _ushellnt_qt_have "${Qt6_VERSION}")
+if(_ushellnt_qt_want AND NOT _ushellnt_qt_want STREQUAL _ushellnt_qt_have)
+    message(WARNING "µShellNT ${UShellNT_VERSION} is built with Qt ${UShellNT_QT_VERSION}, this build uses Qt ${Qt6_VERSION}: "
+        "the shell will not load a provider built so. Build with Qt ${_ushellnt_qt_want}.")
+endif()
+
+if(NOT TARGET UShellNT::sdk)
+    add_library(UShellNT::sdk INTERFACE IMPORTED)
+    set_target_properties(UShellNT::sdk PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES "${_ushellnt_sdk}/include"
+        INTERFACE_LINK_LIBRARIES "Qt6::Core;Qt6::RemoteObjects")
+endif()
+
+set(USHELLNT_SDK_INTERFACE_DIR "${_ushellnt_sdk}/interfaces")
+set(USHELLNT_SDK_SCHEMA_DIR "${_ushellnt_sdk}/schema")
+set(USHELLNT_SDK_CHECK_PLUGIN "${_ushellnt_tools}/check-plugin.py")
+
+include("${CMAKE_CURRENT_LIST_DIR}/UShellNTProvider.cmake")
+
+unset(_ushellnt_sdk)
+unset(_ushellnt_tools)
+unset(_ushellnt_comp)
+unset(_ushellnt_qt_want)
+unset(_ushellnt_qt_have)

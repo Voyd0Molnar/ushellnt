@@ -1,0 +1,39 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.timeuse",
+  "name": {
+    "en": "Where my day went",
+    "pl": "Na co poszedł mój dzień",
+    "de": "Wo mein Tag geblieben ist",
+    "da": "Hvor min dag blev af",
+    "ru": "Куда ушёл мой день"
+  },
+  "description": {
+    "en": "Today's time at the computer and the apps it went to, with the last seven days. Off until you turn it on; kept only on this computer, never sent.",
+    "pl": "Dzisiejszy czas przy komputerze i aplikacje, na które poszedł, oraz ostatnie siedem dni. Wyłączone, dopóki tego nie włączysz; dane zostają tylko na tym komputerze i nigdy nie są wysyłane.",
+    "de": "Die heutige Zeit am Computer und die Apps, in die sie floss, mit den letzten sieben Tagen. Aus, bis Sie es einschalten; bleibt nur auf diesem Computer und wird nie gesendet.",
+    "da": "Dagens tid ved computeren og de apps, den gik til, med de seneste syv dage. Slået fra, indtil du slår det til; gemmes kun på denne computer og sendes aldrig.",
+    "ru": "Сегодняшнее время за компьютером и приложения, на которые оно ушло, с последними семью днями. Выключено, пока вы не включите; хранится только на этом компьютере и никуда не отправляется."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "TimeUse.qml"
+  },
+  "requires": {
+    "timeuse": "^1"
+  },
+  "widget": {
+    "glyph": "M4 2h10M4 16h10M5 2c0 4 4 5 4 7s-4 3-4 7M13 2c0 4-4 5-4 7s4 3 4 7",
+    "sizes": [
+      "1x1"
+    ],
+    "category": "productivity"
+  }
+}

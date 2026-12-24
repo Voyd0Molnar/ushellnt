@@ -1,0 +1,35 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.keys",
+  "name": {
+    "en": "Keyboard shortcuts",
+    "pl": "Skróty klawiszowe",
+    "de": "Tastenkombinationen",
+    "da": "Tastaturgenveje",
+    "ru": "Сочетания клавиш"
+  },
+  "description": {
+    "en": "The shell's system-wide keys (the search, the Control Center, the keys sheet): press new ones, go back to the default or turn one off; keys Windows keeps, keys AltGr types with and keys already in use are refused with the reason.",
+    "pl": "Skróty powłoki działające w całym systemie (wyszukiwarka, Centrum sterowania, lista skrótów): ustaw nowe, wróć do domyślnych albo wyłącz; klawisze zastrzeżone przez Windows, znaki z AltGr i skróty już zajęte są odrzucane z podaniem powodu.",
+    "de": "Die systemweiten Tasten der Shell (Suche, Kontrollzentrum, Tastenübersicht): neue drücken, zum Standard zurück oder ausschalten; Tasten, die Windows für sich behält, die AltGr zum Tippen braucht oder die schon belegt sind, werden mit Begründung abgelehnt.",
+    "da": "Skallens taster i hele systemet (søgningen, Kontrolcenter, tastoversigten): tryk nye, gå tilbage til standard, eller slå en fra; taster, som Windows beholder, som AltGr skriver med, eller som allerede er i brug, afvises med en grund.",
+    "ru": "Общесистемные клавиши оболочки (поиск, Центр управления, список клавиш): нажмите новые, верните исходные или отключите; клавиши, занятые Windows, нужные для AltGr или уже используемые, отклоняются с объяснением."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "entry": {
+    "qml": "Keys.qml"
+  },
+  "panel": {
+    "width": 640,
+    "height": 460,
+    "minWidth": 420,
+    "minHeight": 300
+  }
+}

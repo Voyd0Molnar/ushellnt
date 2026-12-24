@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "files", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The user's files by name, for the shell's search. Names only, never what
+// is in them, and only from the index the system keeps anyway (Windows
+// Search): the provider walks no folder and keeps no list of its own.
+
+#include <QtCore>
+
+class FilesV1_0
+{
+    // "" until the first search, then "ready", or "off": the index does not
+    // answer (the Windows Search service is turned off).
+    PROP(QString indexState READONLY);
+
+    // Looks for files and folders whose names match `text` - the start of
+    // the name, or every word of `text` the start of a word of the name -
+    // the newest `limit` (at most 60) of them. The answer is one found()
+    // with the same ticket. A search asked for while another waits takes its
+    // place: the one that waited is never answered. Tickets grow.
+    SLOT(void search(int ticket, QString text, int limit));
+    // Each row:
+    //   path      QString  the local path (native separators)
+    //   name      QString  what to show ("Report.docx")
+    //   folder    QString  where it is, as people read it ("Documents \u203a
+    //                      Bills": below the user's folder without it, each
+    //                      folder by its name in the system's language)
+    //   time      qint64   last changed, ms since the epoch (0 = unknown)
+    //   isFolder  bool
+    //   iconUrl   QUrl     file: URL of a PNG of the type's icon in the
+    //                      provider's cache, or empty
+    SIGNAL(found(int ticket, QVariantList files));
+
+    // More about one file, for a preview. The answer is one described()
+    // with the same ticket: a row as above, and
+    //   type      QString  the type's name in the system's language
+    //   size      qint64   bytes, -1 for a folder
+    //   pictureUrl QUrl    file: URL of a PNG of what the system shows for
+    //                      the file (a photo, a page), or empty when it has
+    //                      no picture. One file, replaced by the next
+    //                      describe() and gone with the provider. A file
+    //                      that is only in the cloud is never downloaded.
+    // An empty map: the file is gone.
+    SLOT(void describe(int ticket, QString path));
+    SIGNAL(described(int ticket, QVariantMap file));
+
+    // Opens the file (or folder) with its default app.
+    SLOT(void open(QString path));
+    // Opens its folder with the file chosen in it.
+    SLOT(void reveal(QString path));
+    // open() or reveal() did nothing. reason: "gone" (no such file), "path"
+    // (not an absolute local path) or "failed" (the system refused).
+    SIGNAL(openFailed(QString path, QString reason));
+};

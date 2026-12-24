@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "timeuse", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// Where my day went: time per app, from the app in front while someone is
+// at the computer. Off until the user turns it on; kept only on this
+// computer (the shell's state folder, 30 days), never sent anywhere.
+
+#include <QtCore>
+
+class TimeUseV1_0
+{
+    // False where the app in front cannot be known (Linux desktops for now).
+    PROP(bool supported READONLY);
+    // Keeping track; off by default. enable(false) keeps what was kept.
+    PROP(bool enabled READONLY);
+    // Today's date, "2026-12-05".
+    PROP(QString day READONLY);
+    // Today, by most time first, as a whole list:
+    //   appId    QString
+    //   appName  QString  display name
+    //   iconUrl  QString  file: URL of the app's icon, or empty
+    //   seconds  int
+    PROP(QVariantList today READONLY);
+    // The last 7 days, oldest first: { day: "2026-11-29", seconds: int }.
+    PROP(QVariantList week READONLY);
+
+    SLOT(void enable(bool on));
+    // Deletes everything kept (it keeps going if enabled).
+    SLOT(void forget());
+};

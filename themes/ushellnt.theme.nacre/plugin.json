@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.theme.nacre",
+  "name": {
+    "en": "Nacre",
+    "pl": "Masa perłowa",
+    "de": "Perlmutt",
+    "da": "Perlemor",
+    "ru": "Перламутр"
+  },
+  "description": {
+    "en": "Mother-of-pearl at dusk: deep violet glass with a soft sheen, a glowing accent, lively motion and Windows' own blur behind menus and cards.",
+    "pl": "Masa perłowa o zmierzchu: głębokie fioletowe szkło z delikatnym połyskiem, świecący akcent, żywy ruch i rozmycie Windows za menu i kartami.",
+    "de": "Perlmutt in der Dämmerung: tiefes violettes Glas mit sanftem Schimmer, ein leuchtender Akzent, lebendige Bewegung und die Unschärfe von Windows hinter Menüs und Karten.",
+    "da": "Perlemor i tusmørket: dybt violet glas med en blød glans, en lysende accent, livlig bevægelse og Windows' egen sløring bag menuer og kort.",
+    "ru": "Перламутр в сумерках: глубокое фиолетовое стекло с мягким блеском, светящийся акцент, живое движение и размытие Windows за меню и карточками."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "theme",
+  "entry": {
+    "tokens": "tokens.json"
+  }
+}

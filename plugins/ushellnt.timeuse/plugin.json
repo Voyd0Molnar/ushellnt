@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.timeuse",
+  "name": {
+    "en": "Where my day went",
+    "pl": "Na co poszedł mój dzień",
+    "de": "Wo mein Tag geblieben ist",
+    "da": "Hvor min dag blev af",
+    "ru": "Куда ушёл мой день"
+  },
+  "description": {
+    "en": "Time per app, from the app in front while you are at the computer. Off until you turn it on; kept only on this computer, never sent.",
+    "pl": "Czas w każdej aplikacji, liczony dla tej na wierzchu, gdy jesteś przy komputerze. Wyłączone, dopóki tego nie włączysz; dane zostają tylko na tym komputerze i nigdy nie są wysyłane.",
+    "de": "Zeit je App, gezählt für die App im Vordergrund, während Sie am Computer sind. Aus, bis Sie es einschalten; bleibt nur auf diesem Computer und wird nie gesendet.",
+    "da": "Tid pr. app, talt for den forreste app, mens du er ved computeren. Slået fra, indtil du slår det til; gemmes kun på denne computer og sendes aldrig.",
+    "ru": "Время в каждом приложении: считается то, что на переднем плане, пока вы за компьютером. Выключено, пока вы не включите; хранится только на этом компьютере и никуда не отправляется."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_timeuse"
+  },
+  "provides": [
+    {
+      "service": "timeuse",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

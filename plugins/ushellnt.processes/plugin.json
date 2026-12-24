@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.processes",
+  "name": {
+    "en": "Processes",
+    "pl": "Procesy",
+    "de": "Prozesse",
+    "da": "Processer",
+    "ru": "Процессы"
+  },
+  "description": {
+    "en": "Every running process with its CPU and memory use; end, kill, priority.",
+    "pl": "Wszystkie działające procesy z użyciem procesora i pamięci; kończenie, wymuszenie, priorytet.",
+    "de": "Alle laufenden Prozesse mit CPU- und Speicherverbrauch; beenden, hart beenden, Priorität.",
+    "da": "Alle kørende processer med forbrug af CPU og hukommelse; afslut, dræb, prioritet.",
+    "ru": "Все запущенные процессы с расходом ЦП и памяти; завершение, принудительное завершение, приоритет."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_processes"
+  },
+  "provides": [
+    {
+      "service": "processes",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

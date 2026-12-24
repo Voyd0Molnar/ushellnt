@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.sysstats",
+  "name": {
+    "en": "System statistics",
+    "pl": "Statystyki systemu",
+    "de": "Systemstatistik",
+    "da": "Systemstatistik",
+    "ru": "Статистика системы"
+  },
+  "description": {
+    "en": "CPU, memory, network, disks and the busiest processes.",
+    "pl": "Procesor, pamięć, sieć, dyski i najbardziej obciążające procesy.",
+    "de": "CPU, Speicher, Netzwerk, Datenträger und die aktivsten Prozesse.",
+    "da": "CPU, hukommelse, netværk, diske og de travleste processer.",
+    "ru": "ЦП, память, сеть, диски и самые активные процессы."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_sysstats"
+  },
+  "provides": [
+    {
+      "service": "sysstats",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

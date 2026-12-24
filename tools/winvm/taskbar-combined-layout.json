@@ -1,0 +1,63 @@
+{
+  "theme": "ushellnt.theme.liquid",
+  "surfaces": [
+    {
+      "plugin": "ushellnt.dock",
+      "edge": "bottom",
+      "screens": "all",
+      "mode": "reserve",
+      "slots": {
+        "end": [
+          {
+            "id": "sysmon",
+            "plugin": "ushellnt.widget.sysmon",
+            "size": "1x1"
+          },
+          {
+            "id": "disks",
+            "plugin": "ushellnt.widget.disks",
+            "size": "1x1",
+            "settings": {
+              "allDrives": true
+            }
+          },
+          {
+            "id": "tray",
+            "plugin": "ushellnt.widget.tray",
+            "size": "2x1"
+          },
+          {
+            "id": "volume",
+            "plugin": "ushellnt.widget.volume",
+            "size": "1x1",
+            "settings": {
+              "showPercent": true
+            }
+          },
+          {
+            "id": "battery",
+            "plugin": "ushellnt.widget.battery",
+            "size": "1x1"
+          },
+          {
+            "id": "clock",
+            "plugin": "ushellnt.widget.clock",
+            "size": "1x1"
+          }
+        ],
+        "center": [
+          {
+            "id": "apps",
+            "plugin": "ushellnt.widget.apps",
+            "size": "8x1",
+            "settings": {
+              "style": "taskbar",
+              "combine": "always"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "glassTint": 0.5
+}

@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "media", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// The current media session (Windows: GlobalSystemMediaTransportControls,
+// Linux: MPRIS) and the other sessions the user can switch to.
+
+#include <QtCore>
+
+class MediaV1_0
+{
+    ENUM PlaybackStatus { Stopped, Playing, Paused, Changing };
+
+    // False when nothing has a media session.
+    PROP(bool hasSession = false READONLY);
+
+    // The current session.
+    PROP(QString sourceAppId READONLY);
+    PROP(QString sourceAppName READONLY);
+    PROP(QString title READONLY);
+    PROP(QString artist READONLY);
+    PROP(QString album READONLY);
+    // file: URL of the cover art in the provider's cache; empty when there is none.
+    PROP(QUrl artworkUrl READONLY);
+    PROP(int status = 0 READONLY);   // PlaybackStatus
+
+    // Position at the moment positionTime was taken. While playing, consumers
+    // compute the current position as
+    //   positionMs + (now - positionTime) * playbackRate
+    // instead of expecting an update every second.
+    PROP(qint64 positionMs = -1 READONLY);
+    PROP(QDateTime positionTime READONLY);
+    PROP(qint64 durationMs = -1 READONLY);
+    PROP(double playbackRate = 1.0 READONLY);
+
+    PROP(bool canPlay = false READONLY);
+    PROP(bool canPause = false READONLY);
+    PROP(bool canNext = false READONLY);
+    PROP(bool canPrevious = false READONLY);
+    PROP(bool canSeek = false READONLY);
+
+    // Every session, the current one included.
+    //   sourceAppId, sourceAppName, title, artist  QString
+    //   status                                     int (PlaybackStatus)
+    //   current                                    bool
+    MODEL sessions(sourceAppId, sourceAppName, title, artist, status, current)
+
+    SLOT(void play());
+    SLOT(void pause());
+    SLOT(void playPause());
+    SLOT(void next());
+    SLOT(void previous());
+    SLOT(void seek(qint64 positionMs));
+    // Makes another session the current one.
+    SLOT(void selectSession(QString sourceAppId));
+};

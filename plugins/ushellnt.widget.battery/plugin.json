@@ -1,0 +1,83 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.battery",
+  "name": {
+    "en": "Battery",
+    "pl": "Bateria",
+    "de": "Akku",
+    "da": "Batteri",
+    "ru": "Батарея"
+  },
+  "description": {
+    "en": "How full the battery is and whether it charges; the time left in the tooltip. Hidden on computers without a battery.",
+    "pl": "Poziom baterii i czy się ładuje; pozostały czas w podpowiedzi. Ukryty na komputerach bez baterii.",
+    "de": "Wie voll der Akku ist und ob er lädt; die Restzeit in der QuickInfo. Auf Computern ohne Akku ausgeblendet.",
+    "da": "Hvor fuldt batteriet er, og om det lader; resterende tid i værktøjstippet. Skjult på computere uden batteri.",
+    "ru": "Заряд батареи и идёт ли зарядка; оставшееся время в подсказке. Скрыт на компьютерах без батареи."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Battery.qml"
+  },
+  "requires": {
+    "power": "^1"
+  },
+  "permissions": {
+    "launch": true
+  },
+  "cards": [
+    {
+      "id": "battery",
+      "qml": "Card.qml",
+      "name": {"en": "Battery", "pl": "Bateria", "de": "Akku", "da": "Batteri", "ru": "Батарея"},
+      "order": 40
+    }
+  ],
+  "widget": {
+    "glyph": "M3 5h10a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2zM17 8v2M4 8v2M7 8v2",
+    "waits": {
+      "en": "None in this computer",
+      "pl": "Brak w tym komputerze",
+      "de": "Keiner in diesem Computer",
+      "da": "Intet i denne computer",
+      "ru": "Нет в этом компьютере"
+    },
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "showPercent": {
+      "type": "boolean",
+      "title": {
+        "en": "Show the percentage",
+        "pl": "Pokazuj procent",
+        "de": "Prozentwert anzeigen",
+        "da": "Vis procenten",
+        "ru": "Показывать проценты"
+      },
+      "default": true
+    },
+    "lowAt": {
+      "type": "integer",
+      "title": {
+        "en": "Low below (%)",
+        "pl": "Niski poniżej (%)",
+        "de": "Niedrig unter (%)",
+        "da": "Lavt under (%)",
+        "ru": "Низкий заряд ниже (%)"
+      },
+      "default": 20,
+      "minimum": 5,
+      "maximum": 50
+    }
+  }
+}

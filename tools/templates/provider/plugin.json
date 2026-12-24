@@ -1,0 +1,29 @@
+{
+  "manifest": 1,
+  "id": "@ID@",
+  "name": "@NAME@",
+  "description": "@NAME@: where its data comes from, in one sentence.",
+  "version": "0.1.0",
+  "api": "@API@",
+  "license": "@LICENSE@",
+  "kind": "provider",
+  "entry": {
+    "library": "@LIB@"
+  },
+  "provides": [
+    {
+      "service": "power",
+      "version": "1.0",
+      "priority": 0
+    }
+  ],
+  "permissions": {
+    "network": [],
+    "secrets": false,
+    "launch": false,
+    "processes": false,
+    "windows": false,
+    "files": [],
+    "system": []
+  }
+}

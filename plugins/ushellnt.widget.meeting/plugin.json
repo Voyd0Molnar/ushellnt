@@ -1,0 +1,114 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.meeting",
+  "name": {
+    "en": "Next meeting",
+    "pl": "Następne spotkanie",
+    "de": "Nächste Besprechung",
+    "da": "Næste møde",
+    "ru": "Следующая встреча"
+  },
+  "description": {
+    "en": "The next meeting from your calendars with a countdown and one Join button (Teams, Zoom, Meet, Webex); a microphone mute for every app while a call holds it.",
+    "pl": "Następne spotkanie z Twoich kalendarzy z odliczaniem i jednym przyciskiem Dołącz (Teams, Zoom, Meet, Webex); wyciszenie mikrofonu dla wszystkich aplikacji, gdy trwa rozmowa.",
+    "de": "Das nächste Treffen aus Ihren Kalendern mit Countdown und einer Schaltfläche zum Beitreten (Teams, Zoom, Meet, Webex); das Mikrofon für alle Apps stummschalten, solange ein Anruf es verwendet.",
+    "da": "Det næste møde fra dine kalendere med nedtælling og én knap til at deltage (Teams, Zoom, Meet, Webex); sluk mikrofonen for alle apps, mens et opkald bruger den.",
+    "ru": "Ближайшая встреча из ваших календарей с обратным отсчётом и одной кнопкой входа (Teams, Zoom, Meet, Webex); отключение микрофона для всех приложений, пока его держит звонок."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Meeting.qml"
+  },
+  "optional": {
+    "audio": "^1",
+    "privacy": "^1"
+  },
+  "permissions": {
+    "launch": true,
+    "network": [
+      "calendar.google.com",
+      "outlook.office365.com",
+      "outlook.live.com",
+      "*.icloud.com"
+    ]
+  },
+  "widget": {
+    "glyph": "M4.5 3.5h9a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-9a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2zM2.5 7.5h13M6 2v3M12 2v3M7 11.5l1.5 1.5 3-3",
+    "waits": {
+      "en": "Shows before your next meeting",
+      "pl": "Pokaże się przed następnym spotkaniem",
+      "de": "Erscheint vor dem nächsten Termin",
+      "da": "Vises før dit næste møde",
+      "ru": "Появится перед следующей встречей"
+    },
+    "sizes": [
+      "2x1",
+      "4x1"
+    ],
+    "category": "productivity"
+  },
+  "settings": {
+    "calendars": {
+      "type": "string",
+      "title": {
+        "en": "Calendars: iCalendar (.ics) addresses, one per line",
+        "pl": "Kalendarze: adresy iCalendar (.ics), po jednym w linii",
+        "de": "Kalender: iCalendar-Adressen (.ics), eine pro Zeile",
+        "da": "Kalendere: iCalendar-adresser (.ics), én pr. linje",
+        "ru": "Календари: адреса iCalendar (.ics), по одному в строке"
+      },
+      "description": {
+        "en": "Google: Settings → your calendar → Secret address in iCal format. Outlook: Settings → Calendar → Shared calendars → Publish → ICS. iCloud: share the calendar publicly. Kept in your layout file.",
+        "pl": "Google: Ustawienia → kalendarz → Tajny adres w formacie iCal. Outlook: Ustawienia → Kalendarz → Udostępnione kalendarze → Publikuj → ICS. iCloud: udostępnij kalendarz publicznie. Zapisywane w pliku układu.",
+        "de": "Google: Einstellungen → Ihr Kalender → Privatadresse im iCal-Format. Outlook: Einstellungen → Kalender → Freigegebene Kalender → Veröffentlichen → ICS. iCloud: Kalender öffentlich teilen. Wird in Ihrer Layoutdatei gespeichert.",
+        "da": "Google: Indstillinger → din kalender → Hemmelig adresse i iCal-format. Outlook: Indstillinger → Kalender → Delte kalendere → Udgiv → ICS. iCloud: del kalenderen offentligt. Gemmes i din layoutfil.",
+        "ru": "Google: Настройки → ваш календарь → Закрытый адрес в формате iCal. Outlook: Параметры → Календарь → Общие календари → Опубликовать → ICS. iCloud: откройте общий доступ к календарю. Хранится в файле макета."
+      },
+      "default": ""
+    },
+    "joinBefore": {
+      "type": "integer",
+      "title": {
+        "en": "Join button from (minutes before)",
+        "pl": "Przycisk Dołącz od (minut przed)",
+        "de": "Schaltfläche „Teilnehmen“ ab (Minuten vorher)",
+        "da": "Knappen Deltag fra (minutter før)",
+        "ru": "Кнопка «Присоединиться» за (минут до начала)"
+      },
+      "default": 10,
+      "minimum": 0,
+      "maximum": 60
+    },
+    "horizon": {
+      "type": "integer",
+      "title": {
+        "en": "Look ahead (hours)",
+        "pl": "Patrz naprzód (godzin)",
+        "de": "Vorausschau (Stunden)",
+        "da": "Se frem (timer)",
+        "ru": "Смотреть вперёд (часов)"
+      },
+      "default": 12,
+      "minimum": 1,
+      "maximum": 48
+    },
+    "microphone": {
+      "type": "boolean",
+      "title": {
+        "en": "Microphone mute while a call holds it",
+        "pl": "Wyciszanie mikrofonu, gdy rozmowa go używa",
+        "de": "Mikrofon stummschalten, solange ein Anruf es nutzt",
+        "da": "Slå mikrofonen fra, mens et opkald bruger den",
+        "ru": "Отключение микрофона, пока его использует звонок"
+      },
+      "default": true
+    }
+  }
+}

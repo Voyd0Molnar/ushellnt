@@ -1,0 +1,52 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.palette",
+  "name": {
+    "en": "Search",
+    "pl": "Szukaj",
+    "de": "Suche",
+    "da": "Søg",
+    "ru": "Поиск"
+  },
+  "description": {
+    "en": "The shell's own search: apps, open windows, files, Windows' settings and the shell's commands in one list, what you use first; it works out sums too.",
+    "pl": "Własna wyszukiwarka powłoki: programy, otwarte okna, pliki, ustawienia Windows i polecenia powłoki na jednej liście, najczęściej używane wyżej; policzy też działanie.",
+    "de": "Die eigene Suche der Shell: Programme, offene Fenster, Dateien, Windows-Einstellungen und Befehle der Shell in einer Liste, das Meistbenutzte oben; rechnen kann sie auch.",
+    "da": "Skallens egen søgning: apps, åbne vinduer, filer, Windows' indstillinger og skallens kommandoer på én liste, det, du bruger mest, øverst; den kan også regne.",
+    "ru": "Собственный поиск оболочки: программы, открытые окна, файлы, параметры Windows и команды оболочки в одном списке, самое частое выше; умеет и считать."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "entry": {
+    "qml": "Palette.qml"
+  },
+  "optional": {
+    "windows": "^1",
+    "apps": "^1",
+    "remotes": "^1",
+    "files": "^1"
+  },
+  "permissions": {
+    "launch": true,
+    "processes": true,
+    "windows": true,
+    "files": [
+      "home"
+    ]
+  },
+  "panel": {
+    "width": 640,
+    "height": 532,
+    "minWidth": 440,
+    "minHeight": 240,
+    "frameless": true,
+    "closeOnDeactivate": true,
+    "keep": true
+  }
+}

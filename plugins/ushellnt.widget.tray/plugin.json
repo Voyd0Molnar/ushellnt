@@ -1,0 +1,76 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.tray",
+  "name": {
+    "en": "Tray",
+    "pl": "Zasobnik",
+    "de": "Infobereich",
+    "da": "Meddelelsesområde",
+    "ru": "Область уведомлений"
+  },
+  "description": {
+    "en": "The apps' tray icons: pinned ones on the bar, the rest in a popover with a pin button each. Clicks, menus and the wheel go to the app.",
+    "pl": "Ikony aplikacji z zasobnika: przypięte na pasku, reszta w okienku z przyciskiem przypinania przy każdej. Kliknięcia, menu i kółko trafiają do aplikacji.",
+    "de": "Die Infobereich-Symbole der Apps: angeheftete auf der Leiste, der Rest in einem Fenster mit je einer Schaltfläche zum Anheften. Klicks, Menüs und das Mausrad gehen an die App.",
+    "da": "Appenes bakkeikoner: de fastgjorte på bjælken, resten i et lille vindue med en fastgørelsesknap ved hver. Klik, menuer og musehjul går til appen.",
+    "ru": "Значки приложений из трея: закреплённые на панели, остальные во всплывающем окне с кнопкой закрепления у каждого. Щелчки, меню и колесо передаются приложению."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Tray.qml"
+  },
+  "requires": {
+    "tray": "^1"
+  },
+  "optional": {
+    "windows": "^1"
+  },
+  "widget": {
+    "glyph": "M4.5 11.5L9 7l4.5 4.5",
+    "waits": {
+      "en": "Shows when an app has an icon there",
+      "pl": "Pokaże się, gdy aplikacja ma tam ikonę",
+      "de": "Erscheint, wenn eine App dort ein Symbol hat",
+      "da": "Vises, når en app har et ikon der",
+      "ru": "Появится, когда у приложения будет там значок"
+    },
+    "sizes": [
+      "1x1",
+      "2x1",
+      "4x1",
+      "8x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "pinned": {
+      "type": "string",
+      "title": {
+        "en": "Pinned icons to start with (comma-separated ids)",
+        "pl": "Przypięte ikony na start (identyfikatory po przecinku)",
+        "de": "Anfangs angeheftete Symbole (IDs, durch Kommas getrennt)",
+        "da": "Ikoner, der er fastgjort fra start (id'er adskilt af kommaer)",
+        "ru": "Значки, закреплённые сначала (идентификаторы через запятую)"
+      },
+      "default": ""
+    },
+    "showAll": {
+      "type": "boolean",
+      "title": {
+        "en": "Show every icon on the bar",
+        "pl": "Pokazuj wszystkie ikony na pasku",
+        "de": "Alle Symbole auf der Leiste anzeigen",
+        "da": "Vis alle ikoner på bjælken",
+        "ru": "Показывать все значки на панели"
+      },
+      "default": false
+    }
+  }
+}

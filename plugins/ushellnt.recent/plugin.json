@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.recent",
+  "name": {
+    "en": "Recent files",
+    "pl": "Ostatnie pliki",
+    "de": "Zuletzt verwendete Dateien",
+    "da": "Seneste filer",
+    "ru": "Последние файлы"
+  },
+  "description": {
+    "en": "The files each app opened lately and the ones pinned in its jump list, for its button's menu.",
+    "pl": "Pliki ostatnio otwierane w każdej aplikacji i przypięte na jej liście szybkiego dostępu, do menu jej przycisku.",
+    "de": "Die Dateien, die jede App zuletzt geöffnet hat, und die in ihrer Sprungliste angehefteten, für das Menü ihrer Schaltfläche.",
+    "da": "De filer, hver app har åbnet for nylig, og dem, der er fastgjort på dens jumpliste, til menuen på dens knap.",
+    "ru": "Файлы, недавно открытые каждым приложением, и закреплённые в его списке переходов — для меню его кнопки."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_recent"
+  },
+  "provides": [
+    {
+      "service": "recent",
+      "version": "1.2",
+      "priority": 100
+    }
+  ]
+}

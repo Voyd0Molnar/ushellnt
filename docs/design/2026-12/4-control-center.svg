@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif">
+  <!-- Proposal 4 (2026-12-20, revised after the ZORIA session's review): a clearer Control Center. Left: today's card stack, its problems numbered.
+       Middle: the proposal, dropped from its icon. Right: what a tile's chevron opens, and the footer's power menu. -->
+  <defs>
+    <filter id="shadow" x="-15%" y="-10%" width="130%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.24"/>
+    </filter>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c8ef"/><stop offset="1" stop-color="#2b58a8"/></linearGradient>
+    <style>
+      .t { fill:#1a1a1a; font-size:13.5px; }
+      .tb { fill:#1a1a1a; font-size:13.5px; font-weight:600; }
+      .s { fill:#5f5f66; font-size:11.5px; }
+      .h1 { fill:#1a1a1a; font-size:15px; font-weight:600; }
+      .cap { fill:#5f5f66; font-size:10.5px; letter-spacing:1.1px; font-weight:600; }
+      .note { fill:#ffffff; font-size:12.5px; }
+      .noteb { fill:#ffffff; font-size:13px; font-weight:600; }
+      .old { fill:#3a3a40; font-size:9.5px; }
+      .oldh { fill:#6a6a70; font-size:8.5px; }
+      .chev { fill:none; stroke:#8a8a90; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
+      .tip { fill:#ffffff; font-size:11.5px; }
+      .num { fill:#ffffff; font-size:11px; font-weight:700; }
+      .ico { fill:none; stroke:#1a1a1a; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+      .icoA { fill:none; stroke:#1f5fbf; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect width="1100" height="720" fill="url(#wall)"/>
+
+  <!-- top bar -->
+  <rect width="1100" height="28" fill="#f3f3f3" fill-opacity="0.92"/>
+  <text x="550" y="19" text-anchor="middle" class="t" font-size="12.5">Sun 20 Dec  4:01</text>
+  <g transform="translate(1040,7)"><!-- the Control Center's icon, pressed -->
+    <rect x="-6" y="-4" width="26" height="22" rx="6" fill="#1a1a1a" fill-opacity="0.10"/>
+    <path class="ico" d="M1 4h14M1 10h14"/><circle cx="5" cy="4" r="2" fill="#f3f3f3" class="ico"/><circle cx="11" cy="10" r="2" fill="#f3f3f3" class="ico"/>
+  </g>
+
+  <!-- LEFT: today, as a schematic -->
+  <text x="30" y="62" class="noteb">Today</text>
+  <g transform="translate(30,74)">
+    <rect width="230" height="372" rx="12" fill="#f6f6f6" fill-opacity="0.96" filter="url(#shadow)"/>
+    <text x="12" y="20" class="tb" font-size="11">Control Center</text><text x="190" y="20" class="old">Arrange</text>
+    <g transform="translate(8,30)">
+      <rect width="214" height="52" rx="7" fill="#fff"/><text x="8" y="13" class="oldh">Quick settings</text>
+      <rect x="8" y="19" width="62" height="26" rx="8" fill="#eee"/><rect x="76" y="19" width="62" height="26" rx="8" fill="#eee"/><rect x="144" y="19" width="62" height="26" rx="8" fill="#eee"/>
+      <rect y="58" width="214" height="44" rx="7" fill="#fff"/><text x="8" y="71" class="oldh">Sound</text><text x="8" y="85" class="old">Speakers (High Definition Audio…)</text><rect x="70" y="91" width="100" height="3" rx="1.5" fill="#ccc"/>
+      <rect y="108" width="214" height="34" rx="7" fill="#fff"/><text x="8" y="121" class="oldh">Brightness</text><text x="8" y="134" class="old">No display here lets its brightness be set.</text>
+      <rect y="148" width="214" height="34" rx="7" fill="#fff"/><text x="8" y="161" class="oldh">Now Playing</text><text x="8" y="174" class="old">Nothing is playing</text>
+      <rect y="188" width="214" height="34" rx="7" fill="#fff"/><text x="8" y="201" class="oldh">Battery</text><text x="8" y="214" class="old">No battery: on mains power</text>
+      <rect y="228" width="214" height="80" rx="7" fill="#fff"/><text x="8" y="241" class="oldh">Modes</text>
+      <rect x="8" y="247" width="60" height="16" rx="3" fill="#e6e6e6"/><rect x="72" y="247" width="60" height="16" rx="3" fill="#e6e6e6"/><rect x="136" y="247" width="70" height="16" rx="3" fill="#e6e6e6"/>
+      <text x="10" y="278" class="old">Do not disturb for 1 hour</text><text x="10" y="292" class="old">Until tomorrow, 08:00:00</text><text x="10" y="304" class="oldh">Windows' notifications: Windows shows them (its…</text>
+    </g>
+    <text x="12" y="362" class="old">Notifications · Allow…   … scroll …   Restart  Quit</text>
+  </g>
+  <!-- numbered problems -->
+  <g>
+    <circle cx="262" cy="80" r="9" fill="#b3261e"/><text x="262" y="84" text-anchor="middle" class="num">1</text>
+    <circle cx="262" cy="190" r="9" fill="#b3261e"/><text x="262" y="194" text-anchor="middle" class="num">2</text>
+    <circle cx="262" cy="270" r="9" fill="#b3261e"/><text x="262" y="274" text-anchor="middle" class="num">3</text>
+    <circle cx="262" cy="350" r="9" fill="#b3261e"/><text x="262" y="354" text-anchor="middle" class="num">4</text>
+    <circle cx="262" cy="434" r="9" fill="#b3261e"/><text x="262" y="438" text-anchor="middle" class="num">5</text>
+  </g>
+  <g transform="translate(30,474)">
+    <text y="0" class="note">1  Opens mid-screen, far from</text>
+    <text y="16" class="note">    its icon.</text>
+    <text y="38" class="note">2  Every card looks the same.</text>
+    <text y="60" class="note">3  Empty cards take room: no</text>
+    <text y="76" class="note">    brightness, nothing playing,</text>
+    <text y="92" class="note">    no battery.</text>
+    <text y="114" class="note">4  Modes spill out: six buttons</text>
+    <text y="130" class="note">    and two sentences.</text>
+    <text y="152" class="note">5  It scrolls; Restart and Quit</text>
+    <text y="168" class="note">    are the biggest buttons.</text>
+  </g>
+
+  <!-- MIDDLE: the proposal, dropped from its icon (right edge under the icon) -->
+  <text x="330" y="62" class="noteb">Proposal</text>
+  <g transform="translate(330,74)">
+    <rect width="372" height="440" rx="14" fill="#f9f9f9" fill-opacity="0.97" filter="url(#shadow)"/>
+
+    <!-- six tiles, 3 x 2, 8 px apart: an icon, one word, a state. On: tint + accent icon, neutral text.
+         Every tile has the same small, dim chevron: its own page (a click on the tile toggles). -->
+    <g transform="translate(16,16)">
+      <g><rect width="108" height="64" rx="12" fill="#dbe7fb"/>
+        <path class="icoA" d="M10 22a14 14 0 0 1 20 0M14 26a8 8 0 0 1 12 0"/><circle cx="20" cy="30" r="1.5" fill="#1f5fbf"/>
+        <text x="10" y="48" class="tb" font-size="12.5">Network</text><text x="10" y="60" class="s" font-size="10.5">Ethernet</text>
+        <path class="chev" d="M94 14l4 4-4 4"/></g>
+      <g transform="translate(116,0)"><rect width="108" height="64" rx="12" fill="#dbe7fb"/>
+        <path class="icoA" d="M15 18l10 8-6 5V13l6 5-10 8"/>
+        <text x="10" y="48" class="tb" font-size="12.5">Bluetooth</text><text x="10" y="60" class="s" font-size="10.5">On</text>
+        <path class="chev" d="M94 14l4 4-4 4"/></g>
+      <g transform="translate(232,0)"><rect width="108" height="64" rx="12" fill="#ececec"/>
+        <path class="ico" d="M11 24h18M20 15l4 9-4 9M13 20l2 4-2 4"/>
+        <text x="10" y="48" class="tb" font-size="12.5">Airplane</text><text x="10" y="60" class="s" font-size="10.5">Off</text>
+        <path class="chev" d="M94 14l4 4-4 4"/></g>
+      <g transform="translate(0,72)"><rect width="108" height="64" rx="12" fill="#ececec"/>
+        <path class="ico" d="M26 28a9 9 0 1 1-8-12 7 7 0 0 0 8 12z"/>
+        <text x="10" y="48" class="tb" font-size="12.5">Do not disturb</text><text x="10" y="60" class="s" font-size="10.5">Off</text>
+        <path class="chev" d="M94 14l4 4-4 4"/></g>
+      <g transform="translate(116,72)"><rect width="108" height="64" rx="12" fill="#ececec"/>
+        <circle cx="20" cy="24" r="5" class="ico"/><path class="ico" d="M20 13v3M20 32v3M9 24h3M28 24h3"/>
+        <text x="10" y="48" class="tb" font-size="12.5">Night light</text><text x="10" y="60" class="s" font-size="10.5">At 22:00</text>
+        <path class="chev" d="M94 14l4 4-4 4"/></g>
+      <g transform="translate(232,72)"><rect width="108" height="64" rx="12" fill="#ececec"/>
+        <rect x="11" y="17" width="18" height="13" rx="2" class="ico"/><path class="ico" d="M16 34h8"/>
+        <text x="10" y="48" class="tb" font-size="12.5">Mode</text><text x="10" y="60" class="s" font-size="10.5">Off</text>
+        <path class="chev" d="M94 14l4 4-4 4"/></g>
+    </g>
+
+    <!-- sliders, 8 px below: the device on the volume row; brightness only where the screen has it -->
+    <g transform="translate(16,160)">
+      <rect width="340" height="84" rx="12" fill="#ffffff"/>
+      <path class="ico" d="M14 20h4l6-5v14l-6-5h-4z"/><path class="ico" d="M28 17a6 6 0 0 1 0 8"/>
+      <rect x="44" y="20" width="160" height="4" rx="2" fill="#d8d8dc"/><rect x="44" y="20" width="48" height="4" rx="2" fill="#1f5fbf"/><circle cx="92" cy="22" r="7" fill="#fff" stroke="#1f5fbf" stroke-width="2"/>
+      <text x="214" y="26" class="t" font-size="12.5">30 %</text>
+      <text x="256" y="26" class="s" font-size="12">Speakers</text><path class="chev" d="M314 20l4 4 4-4"/>
+      <line x1="14" y1="42" x2="326" y2="42" stroke="#ececec"/>
+      <circle cx="21" cy="63" r="4" class="ico"/><path class="ico" d="M21 56v1.5M21 68.5v1.5M14 63h1.5M26.5 63h1.5"/>
+      <rect x="44" y="61" width="160" height="4" rx="2" fill="#d8d8dc"/><rect x="44" y="61" width="104" height="4" rx="2" fill="#1f5fbf"/><circle cx="148" cy="63" r="7" fill="#fff" stroke="#1f5fbf" stroke-width="2"/>
+      <text x="214" y="67" class="t" font-size="12.5">65 %</text>
+    </g>
+
+    <!-- media, 8 px below, only while something plays; a 40 px cover -->
+    <g transform="translate(16,252)">
+      <rect width="340" height="64" rx="12" fill="#ffffff"/>
+      <rect x="12" y="12" width="40" height="40" rx="7" fill="#dfe3ec"/>
+      <path d="M28 25l9 7-9 7z" fill="#7d8aa8"/>
+      <text x="64" y="29" class="tb" font-size="13">Gymnopédie No. 1</text><text x="64" y="46" class="s">Erik Satie · Media player</text>
+      <path class="ico" d="M262 26v12M278 26l-8 6 8 6zM290 26v12M296 26v12M308 26l8 6-8 6zM316 26v12"/>
+    </g>
+
+    <!-- one quiet line, 8 px below: a question that can be dismissed -->
+    <g transform="translate(16,324)">
+      <rect width="340" height="36" rx="10" fill="#fff7e0"/>
+      <text x="14" y="23" class="t" font-size="12.5">Keep Windows' notifications here?</text>
+      <text x="262" y="23" class="t" font-size="12.5" fill="#1f5fbf">Allow</text>
+      <path d="M318 14l8 8M326 14l-8 8" stroke="#8a6400" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- footer: edit tiles, Settings, then the power button apart -->
+    <line x1="16" y1="372" x2="356" y2="372" stroke="#e6e6e6"/>
+    <g transform="translate(20,388)">
+      <g transform="translate(228,0)"><path class="ico" d="M8 18l9-9 3 3-9 9H8z"/></g>
+      <g transform="translate(262,0)">
+        <circle cx="14" cy="14" r="7.5" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="2.6 3.3"/>
+        <circle cx="14" cy="14" r="5.2" class="ico"/><circle cx="14" cy="14" r="1.8" class="ico"/>
+      </g>
+      <line x1="300" y1="4" x2="300" y2="26" stroke="#dcdcdc"/>
+      <g transform="translate(308,0)"><path class="ico" d="M14 6v8M9.5 9.5a7 7 0 1 0 9 0"/></g>
+    </g>
+    <!-- a tooltip on hover -->
+    <g transform="translate(206,420)">
+      <rect width="72" height="24" rx="5" fill="#2b2b30"/><text x="36" y="16" text-anchor="middle" class="tip">Edit tiles</text>
+    </g>
+  </g>
+  <g transform="translate(330,562)">
+    <text y="0" class="note">Drops from its icon, 372 px wide; no scrolling</text>
+    <text y="16" class="note">with the default set.</text>
+    <text y="38" class="note">Six tiles: icon, one word, state. On is tinted.</text>
+    <text y="60" class="note">Click toggles; the small chevron opens its page.</text>
+    <text y="82" class="note">Brightness, media, battery: only when there</text>
+    <text y="98" class="note">is something to show.</text>
+    <text y="120" class="note">Footer: Edit tiles, µShellNT Settings | power;</text>
+    <text y="136" class="note">each icon says what it is on hover.</text>
+  </g>
+
+  <!-- RIGHT: a tile's page, and the power menu -->
+  <text x="740" y="62" class="noteb">A chevron: the tile's page</text>
+  <g transform="translate(740,74)">
+    <rect width="330" height="268" rx="14" fill="#f9f9f9" fill-opacity="0.97" filter="url(#shadow)"/>
+    <path class="ico" d="M24 26l-6-6 6-6" transform="translate(0,4)"/>
+    <text x="40" y="29" class="h1">Do not disturb</text>
+    <g transform="translate(270,14)"><rect width="40" height="22" rx="11" fill="#bdbdc2"/><circle cx="11" cy="11" r="8" fill="#fff"/></g>
+    <text x="18" y="62" class="cap">TURN ON</text>
+    <g transform="translate(16,72)">
+      <rect width="298" height="36" rx="8" fill="#ffffff"/><text x="12" y="23" class="t">For 1 hour</text>
+      <rect y="42" width="298" height="36" rx="8" fill="#ffffff"/><text x="12" y="65" class="t">Until tomorrow, 08:00</text>
+      <rect y="84" width="298" height="36" rx="8" fill="#ffffff"/><text x="12" y="107" class="t">Until I turn it off</text>
+    </g>
+    <text x="18" y="222" class="s">Windows still shows its own notifications.</text>
+    <text x="18" y="248" class="t" font-size="12.5" fill="#1f5fbf" text-decoration="underline">Do not disturb settings…</text>
+  </g>
+
+  <text x="740" y="378" class="noteb">Mode ›</text>
+  <g transform="translate(740,390)">
+    <rect width="330" height="136" rx="14" fill="#f9f9f9" fill-opacity="0.97" filter="url(#shadow)"/>
+    <g transform="translate(16,16)">
+      <rect width="96" height="58" rx="10" fill="#ffffff" stroke="#e0e0e4"/><text x="48" y="36" text-anchor="middle" class="t">Cinema</text>
+      <rect x="101" width="96" height="58" rx="10" fill="#dbe7fb" stroke="#1f5fbf" stroke-width="1.5"/><text x="149" y="36" text-anchor="middle" class="tb" fill="#1f5fbf">Game</text>
+      <rect x="202" width="96" height="58" rx="10" fill="#ffffff" stroke="#e0e0e4"/><text x="250" y="36" text-anchor="middle" class="t">Presentation</text>
+    </g>
+    <text x="18" y="100" class="s">Game: no animations, no notifications while you play.</text>
+    <text x="18" y="120" class="s">Ends by itself when the game closes.</text>
+  </g>
+
+  <text x="740" y="562" class="noteb">The power button</text>
+  <g transform="translate(740,574)">
+    <rect width="220" height="96" rx="10" fill="#f9f9f9" fill-opacity="0.98" filter="url(#shadow)"/>
+    <text x="16" y="28" class="t">Restart µShellNT</text>
+    <text x="16" y="56" class="t">Quit µShellNT</text>
+    <text x="16" y="80" class="s">Windows' taskbar comes back.</text>
+  </g>
+</svg>

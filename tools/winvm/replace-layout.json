@@ -1,0 +1,54 @@
+{
+  "replaceTaskbar": true,
+  "theme": "ushellnt.theme.liquid",
+  "surfaces": [
+    {
+      "plugin": "ushellnt.dock",
+      "edge": "bottom",
+      "screens": "all",
+      "mode": "reserve",
+      "slots": {
+        "center": [
+          {
+            "id": "apps",
+            "plugin": "ushellnt.widget.apps",
+            "size": "4x1"
+          }
+        ],
+        "end": [
+          {
+            "id": "weather",
+            "plugin": "ushellnt.widget.weather",
+            "settings": {
+              "city": "Berlin"
+            }
+          },
+          {
+            "id": "nowplaying",
+            "plugin": "ushellnt.widget.nowplaying",
+            "size": "4x1",
+            "settings": {
+              "showIdle": true,
+              "showNext": true
+            }
+          },
+          {
+            "id": "volume",
+            "plugin": "ushellnt.widget.volume"
+          },
+          {
+            "id": "brightness",
+            "plugin": "ushellnt.widget.brightness",
+            "settings": {
+              "showPercent": true
+            }
+          },
+          {
+            "id": "clock",
+            "plugin": "ushellnt.widget.clock"
+          }
+        ]
+      }
+    }
+  ]
+}

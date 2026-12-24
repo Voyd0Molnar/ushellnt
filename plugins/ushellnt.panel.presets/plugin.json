@@ -1,0 +1,39 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.presets",
+  "name": {
+    "en": "Presets",
+    "pl": "Zestawy",
+    "de": "Vorlagen",
+    "da": "Skabeloner",
+    "ru": "Пресеты"
+  },
+  "description": {
+    "en": "Whole desktops in one choice, or one part of them: the bars from one, the look from another; where each setting comes from and what you changed; save, export, import and lock your own; share one preset as one file with a picture of its bars.",
+    "pl": "Cały pulpit jednym wyborem albo jego część: paski z jednego zestawu, wygląd z innego; skąd jest każde ustawienie i co zmieniono; zapis, eksport, import i blokada własnych; udostępnianie zestawu jako jednego pliku z obrazkiem pasków.",
+    "de": "Ganze Desktops mit einer Wahl oder ein Teil davon: die Leisten aus der einen, das Aussehen aus der anderen Vorlage; woher jede Einstellung kommt und was Sie geändert haben; eigene speichern, exportieren, importieren und sperren; eine Vorlage als eine Datei mit einem Bild ihrer Leisten teilen.",
+    "da": "Hele skriveborde i ét valg eller en del af dem: bjælkerne fra én, udseendet fra en anden; hvor hver indstilling kommer fra, og hvad du har ændret; gem, eksportér, importér og lås dine egne; del en skabelon som én fil med et billede af dens bjælker.",
+    "ru": "Целый рабочий стол одним выбором или его часть: панели из одного пресета, вид из другого; откуда взят каждый параметр и что вы изменили; сохранение, экспорт, импорт и блокировка своих; пресет одним файлом с картинкой панелей."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "entry": {
+    "qml": "Presets.qml"
+  },
+  "optional": {
+    "apps": "^1",
+    "audio": "^1"
+  },
+  "panel": {
+    "width": 820,
+    "height": 600,
+    "minWidth": 560,
+    "minHeight": 400
+  }
+}

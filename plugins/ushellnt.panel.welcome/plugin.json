@@ -1,0 +1,38 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.panel.welcome",
+  "name": {
+    "en": "Welcome and keys",
+    "pl": "Powitanie i skróty",
+    "de": "Willkommen und Tasten",
+    "da": "Velkomst og taster",
+    "ru": "Приветствие и клавиши"
+  },
+  "description": {
+    "en": "The first start: pick a look, choose whether it starts when you sign in, see what is missing (and what only you can turn on in Windows' settings), learn the keys - and the keys again on Ctrl+Alt+Shift+H. About: the version, Qt under the LGPL-3.0 and the licence texts.",
+    "pl": "Pierwsze uruchomienie: wybierz wygląd, zdecyduj o starcie przy logowaniu, zobacz, czego brakuje (i co możesz włączyć tylko Ty w ustawieniach Windows), poznaj skróty – później pod Ctrl+Alt+Shift+H. O programie: wersja, Qt na licencji LGPL-3.0 i teksty licencji.",
+    "de": "Der erste Start: ein Aussehen wählen, den Start bei der Anmeldung festlegen, sehen, was fehlt (und was nur Sie in den Windows-Einstellungen einschalten können), die Tasten kennenlernen – später wieder mit Strg+Alt+Umschalt+H. Info: die Version, Qt unter der LGPL-3.0 und die Lizenztexte.",
+    "da": "Den første start: vælg et udseende, bestem, om skallen starter ved logon, se, hvad der mangler (og hvad kun du kan slå til i Windows' indstillinger), lær tasterne – og find dem igen med Ctrl+Alt+Skift+H. Om: versionen, Qt under LGPL-3.0 og licensteksterne.",
+    "ru": "Первый запуск: выберите вид, решите, запускать ли оболочку при входе, узнайте, чего не хватает (и что можете включить только вы в параметрах Windows), и выучите клавиши — потом они открываются по Ctrl+Alt+Shift+H. О программе: версия, Qt по лицензии LGPL-3.0 и тексты лицензий."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "panel",
+  "entry": {
+    "qml": "Welcome.qml"
+  },
+  "permissions": {
+    "launch": true
+  },
+  "panel": {
+    "width": 780,
+    "height": 580,
+    "minWidth": 520,
+    "minHeight": 420
+  }
+}

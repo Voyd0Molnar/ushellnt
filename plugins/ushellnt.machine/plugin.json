@@ -1,0 +1,40 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.machine",
+  "name": {
+    "en": "This machine",
+    "pl": "Ten komputer",
+    "de": "Dieser Computer",
+    "da": "Denne computer",
+    "ru": "Этот компьютер"
+  },
+  "description": {
+    "en": "Host, user, domain, addresses, system, uptime, a pending restart, a remote session.",
+    "pl": "Komputer, użytkownik, domena, adresy, system, czas pracy, oczekujące ponowne uruchomienie, sesja zdalna.",
+    "de": "Rechner, Benutzer, Domäne, Adressen, System, Betriebszeit, ein ausstehender Neustart, eine Remotesitzung.",
+    "da": "Computer, bruger, domæne, adresser, system, oppetid, en ventende genstart og en fjernsession.",
+    "ru": "Компьютер, пользователь, домен, адреса, система, время работы, ожидающая перезагрузка, удалённый сеанс."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_machine"
+  },
+  "provides": [
+    {
+      "service": "machine",
+      "version": "1.2",
+      "priority": 100
+    }
+  ]
+}

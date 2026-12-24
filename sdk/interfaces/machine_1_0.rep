@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "machine", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// This machine at a glance - what BGInfo puts on the wallpaper, for the
+// help desk on the phone and the administrator on a remote session.
+
+#include <QtCore>
+
+class MachineV1_0
+{
+    PROP(QString hostName READONLY);
+    // The signed-in user ("DOMAIN\name" in a domain).
+    PROP(QString userName READONLY);
+    // The domain the machine is joined to, or its workgroup; empty if neither.
+    PROP(QString domain READONLY);
+    // True when `domain` is a domain, false for a workgroup.
+    PROP(bool domainJoined = false READONLY);
+    // The addresses of the network interfaces that are up (no loopback),
+    // IPv4 first: "192.168.1.20", "fe80::1".
+    PROP(QStringList addresses READONLY);
+    // "Windows 11 Pro 24H2 (build 26100.2605)", "Arch Linux (6.12.1-arch1-1)".
+    PROP(QString osName READONLY);
+    // When it started, ms since the epoch.
+    PROP(qint64 bootTime = 0 READONLY);
+    // An update or install waits for a restart.
+    PROP(bool rebootPending = false READONLY);
+    // The user is on a remote session (Remote Desktop; SSH or xrdp on Linux).
+    PROP(bool remoteSession = false READONLY);
+
+    // Read everything again now (it is read every minute anyway).
+    SLOT(void refresh());
+};

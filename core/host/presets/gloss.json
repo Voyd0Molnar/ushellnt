@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": "Gloss",
+  "description": {
+    "en": "Blue-green glass with a glossy upper half and a round Start button.",
+    "pl": "Niebieskozielone szkło z błyszczącą górną połową i okrągłym przyciskiem Start.",
+    "de": "Blaugrünes Glas mit glänzender oberer Hälfte und runder Start-Schaltfläche.",
+    "da": "Blågrønt glas med en blank øverste halvdel og en rund Start-knap.",
+    "ru": "Сине-зелёное стекло с глянцевой верхней половиной и круглой кнопкой «Пуск»."
+  },
+  "parts": {
+    "look": {
+      "theme": "ushellnt.theme.gloss",
+      "glassTint": 0.5
+    }
+  }
+}

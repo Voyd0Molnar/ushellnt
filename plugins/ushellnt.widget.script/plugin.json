@@ -1,0 +1,112 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.script",
+  "name": {
+    "en": "Script",
+    "pl": "Skrypt",
+    "de": "Skript",
+    "da": "Script",
+    "ru": "Скрипт"
+  },
+  "description": {
+    "en": "Shows the output of a command (text, or Waybar-style JSON); runs another command on click.",
+    "pl": "Pokazuje wynik polecenia (tekst albo JSON jak w Waybar); kliknięcie uruchamia drugie polecenie.",
+    "de": "Zeigt die Ausgabe eines Befehls (Text oder JSON wie bei Waybar); ein Klick führt einen anderen Befehl aus.",
+    "da": "Viser output fra en kommando (tekst eller JSON som i Waybar); et klik kører en anden kommando.",
+    "ru": "Показывает вывод команды (текст или JSON в стиле Waybar); щелчок выполняет другую команду."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Script.qml"
+  },
+  "permissions": {
+    "processes": true
+  },
+  "widget": {
+    "glyph": "M3 5l4 4-4 4M9 13.5h6",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "4x1"
+    ],
+    "category": "developer"
+  },
+  "settings": {
+    "command": {
+      "type": "string",
+      "title": {
+        "en": "Command",
+        "pl": "Polecenie",
+        "de": "Befehl",
+        "da": "Kommando",
+        "ru": "Команда"
+      },
+      "default": "",
+      "description": {
+        "en": "Runs in PowerShell on Windows, sh elsewhere.",
+        "pl": "Uruchamiane w PowerShell w Windows, w sh gdzie indziej.",
+        "de": "Läuft unter Windows in PowerShell, sonst in sh.",
+        "da": "Kører i PowerShell i Windows, ellers i sh.",
+        "ru": "Выполняется в PowerShell в Windows, в других системах — в sh."
+      }
+    },
+    "interval": {
+      "type": "integer",
+      "title": {
+        "en": "Refresh every (s)",
+        "pl": "Odświeżaj co (s)",
+        "de": "Aktualisieren alle (s)",
+        "da": "Opdater hver (s)",
+        "ru": "Обновлять каждые (с)"
+      },
+      "default": 60,
+      "minimum": 1,
+      "maximum": 86400
+    },
+    "onClick": {
+      "type": "string",
+      "title": {
+        "en": "Command on click",
+        "pl": "Polecenie po kliknięciu",
+        "de": "Befehl beim Klicken",
+        "da": "Kommando ved klik",
+        "ru": "Команда по щелчку"
+      },
+      "default": ""
+    },
+    "format": {
+      "type": "enum",
+      "title": {
+        "en": "Output",
+        "pl": "Wyjście",
+        "de": "Ausgabe",
+        "da": "Output",
+        "ru": "Вывод"
+      },
+      "default": "text",
+      "options": [
+        {
+          "value": "text",
+          "title": {
+            "en": "Plain text",
+            "pl": "Zwykły tekst",
+            "de": "Nur Text",
+            "da": "Almindelig tekst",
+            "ru": "Обычный текст"
+          }
+        },
+        {
+          "value": "json",
+          "title": "JSON {text, tooltip, class}"
+        }
+      ]
+    }
+  }
+}

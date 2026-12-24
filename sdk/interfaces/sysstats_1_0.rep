@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: MPL-2.0
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+//
+// Service "sysstats", version 1.0 (frozen from the first release on: a later minor version is a new file).
+//
+// System load. The provider samples at the rate the core's scheduler gives
+// it and only the groups somebody asked for (see setInterest), so an idle
+// shell costs nothing. Unknown numbers are -1.
+
+#include <QtCore>
+
+class SysStatsV1_0
+{
+    // CPU
+    PROP(double cpuLoad = -1 READONLY);           // 0..1, all cores
+    PROP(double cpuTemperature = -1 READONLY);    // °C, hottest sensor the user picked
+    PROP(int cpuCores = -1 READONLY);
+
+    // Memory
+    PROP(quint64 memoryUsed = 0 READONLY);        // bytes
+    PROP(quint64 memoryTotal = 0 READONLY);       // bytes
+
+    // Network, all interfaces together
+    PROP(quint64 netRxRate = 0 READONLY);         // bytes per second
+    PROP(quint64 netTxRate = 0 READONLY);         // bytes per second
+
+    // Disks
+    //   mountPoint  QString  "C:\" or "/home"
+    //   label       QString
+    //   used        quint64  bytes
+    //   total       quint64  bytes
+    //   removable   bool
+    MODEL disks(mountPoint, label, used, total, removable)
+
+    // The busiest processes, busiest first (at most 10).
+    //   pid         quint64
+    //   name        QString
+    //   appId       QString  when the process belongs to a known app, else empty
+    //   cpu         double   0..1 of the whole machine
+    //   memory      quint64  bytes (working set / RSS)
+    MODEL topProcesses(pid, name, appId, cpu, memory)
+
+    PROP(QDateTime sampledAt READONLY);
+
+    // Tells the provider which groups a consumer needs:
+    // "cpu", "temperature", "memory", "network", "disks", "processes".
+    // The provider samples the union of all consumers' groups. An empty list
+    // withdraws the consumer. The core calls this for widgets; widgets do not.
+    SLOT(void setInterest(QString consumerId, QStringList groups));
+};

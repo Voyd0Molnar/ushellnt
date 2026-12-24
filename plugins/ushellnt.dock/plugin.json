@@ -1,0 +1,258 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.dock",
+  "name": {
+    "en": "Dock",
+    "pl": "Dok",
+    "de": "Dock",
+    "da": "Dock",
+    "ru": "Док"
+  },
+  "description": {
+    "en": "The bar with apps and widgets, on the bottom or top edge.",
+    "pl": "Pasek z aplikacjami i widżetami, przy dolnej lub górnej krawędzi.",
+    "de": "Die Leiste mit Apps und Widgets, am unteren oder oberen Rand.",
+    "da": "Bjælken med apps og widgets, i bunden eller toppen.",
+    "ru": "Панель с приложениями и виджетами у нижнего или верхнего края."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "surface",
+  "entry": {
+    "qml": "Dock.qml"
+  },
+  "surface": {
+    "type": "dock",
+    "edges": [
+      "bottom",
+      "top"
+    ]
+  },
+  "optional": {
+    "audio": "^1"
+  },
+  "settings": {
+    "magnification": {
+      "tweak": true,
+      "type": "boolean",
+      "title": {
+        "en": "Magnify icons on hover",
+        "pl": "Powiększaj ikony po najechaniu",
+        "de": "Symbole beim Darüberfahren vergrößern",
+        "da": "Forstør ikoner, når musen holdes over dem",
+        "ru": "Увеличивать значки при наведении"
+      },
+      "default": true,
+      "scope": "plugin"
+    },
+    "magnifyAmount": {
+      "tweak": true,
+      "type": "integer",
+      "title": {
+        "en": "How much icons grow (%)",
+        "pl": "Jak bardzo rosną ikony (%)",
+        "de": "Wie stark die Symbole wachsen (%)",
+        "da": "Hvor meget ikonerne vokser (%)",
+        "ru": "Насколько увеличиваются значки (%)"
+      },
+      "description": {
+        "en": "The icons grow over the desktop; windows only lose the dock's own height. Off with reduced motion, and only up to the dock's height while it hides itself.",
+        "pl": "Ikony rosną ponad pulpitem; okna tracą tylko wysokość samego doku. Wyłączone przy ograniczonym ruchu, a gdy dok sam się chowa, tylko w granicach jego wysokości.",
+        "de": "Die Symbole wachsen über den Desktop; Fenster verlieren nur die Höhe des Docks selbst. Aus bei reduzierter Bewegung, und nur bis zur Höhe des Docks, wenn es sich ausblendet.",
+        "da": "Ikonerne vokser ud over skrivebordet; vinduer mister kun dockens egen højde. Slået fra ved reduceret bevægelse, og kun op til dockens højde, når den skjuler sig selv.",
+        "ru": "Значки увеличиваются поверх рабочего стола; окна теряют только высоту самого дока. Отключено при уменьшении движения, а когда док скрывается сам — только в пределах его высоты."
+      },
+      "default": 140,
+      "minimum": 100,
+      "maximum": 200,
+      "scope": "plugin"
+    },
+    "size": {
+      "type": "enum",
+      "title": {
+        "en": "Size",
+        "pl": "Rozmiar",
+        "de": "Größe",
+        "da": "Størrelse",
+        "ru": "Размер"
+      },
+      "default": "m",
+      "scope": "plugin",
+      "options": [
+        {
+          "value": "s",
+          "title": "S"
+        },
+        {
+          "value": "m",
+          "title": "M"
+        },
+        {
+          "value": "l",
+          "title": "L"
+        }
+      ]
+    },
+    "height": {
+      "tweak": true,
+      "type": "integer",
+      "title": {
+        "en": "Exact height in pixels (0: by Size)",
+        "pl": "Dokładna wysokość w pikselach (0: według Rozmiaru)",
+        "de": "Genaue Höhe in Pixeln (0: nach Größe)",
+        "da": "Nøjagtig højde i pixel (0: efter Størrelse)",
+        "ru": "Точная высота в пикселях (0: по размеру)"
+      },
+      "default": 0,
+      "minimum": 0,
+      "maximum": 128,
+      "smallest": 32,
+      "usual": 56,
+      "scope": "plugin"
+    },
+    "iconSize": {
+      "tweak": true,
+      "type": "integer",
+      "title": {
+        "en": "App icon size in pixels (0: the theme's)",
+        "pl": "Rozmiar ikon aplikacji w pikselach (0: z motywu)",
+        "de": "Größe der App-Symbole in Pixeln (0: wie im Design)",
+        "da": "Appikonernes størrelse i pixel (0: temaets)",
+        "ru": "Размер значков приложений в пикселях (0: из темы)"
+      },
+      "default": 0,
+      "minimum": 0,
+      "maximum": 112,
+      "smallest": 16,
+      "usual": 40,
+      "scope": "plugin"
+    },
+    "style": {
+      "type": "enum",
+      "title": {
+        "en": "Shape",
+        "pl": "Kształt",
+        "de": "Form",
+        "da": "Form",
+        "ru": "Форма"
+      },
+      "default": "dock",
+      "scope": "plugin",
+      "options": [
+        {
+          "value": "dock",
+          "title": {
+            "en": "Dock: one shelf in the middle",
+            "pl": "Dok: jedna półka pośrodku",
+            "de": "Dock: eine Ablage in der Mitte",
+            "da": "Dock: én hylde i midten",
+            "ru": "Док: одна полка по центру"
+          }
+        },
+        {
+          "value": "bar",
+          "title": {
+            "en": "Bar: along the whole edge",
+            "pl": "Pasek: wzdłuż całej krawędzi",
+            "de": "Leiste: über die ganze Kante",
+            "da": "Bjælke: langs hele kanten",
+            "ru": "Панель: вдоль всего края"
+          }
+        },
+        {
+          "value": "islands",
+          "title": {
+            "en": "Islands: a capsule per group",
+            "pl": "Wyspy: osobna kapsuła na grupę",
+            "de": "Inseln: eine Kapsel je Gruppe",
+            "da": "Øer: en kapsel pr. gruppe",
+            "ru": "Острова: отдельная капсула для каждой группы"
+          }
+        }
+      ]
+    },
+    "appsAt": {
+      "tweak": true,
+      "type": "enum",
+      "title": {
+        "en": "Apps in the middle or at the start",
+        "pl": "Aplikacje pośrodku lub na początku",
+        "de": "Apps in der Mitte oder am Anfang",
+        "da": "Apps i midten eller i starten",
+        "ru": "Приложения по центру или в начале"
+      },
+      "description": {
+        "en": "Bar and islands shapes: the middle group right after the start group. The dock shape is always centred.",
+        "pl": "Kształty pasek i wyspy: środkowa grupa zaraz za początkową. Kształt dok jest zawsze wyśrodkowany.",
+        "de": "Formen Leiste und Inseln: die mittlere Gruppe direkt hinter der ersten. Die Form Dock ist immer zentriert.",
+        "da": "Formerne bjælke og øer: den midterste gruppe lige efter den første. Formen dock er altid centreret.",
+        "ru": "Формы «панель» и «острова»: средняя группа сразу после начальной. Форма «док» всегда по центру."
+      },
+      "default": "middle",
+      "scope": "plugin",
+      "options": [
+        {
+          "value": "middle",
+          "title": {
+            "en": "In the middle",
+            "pl": "Pośrodku",
+            "de": "In der Mitte",
+            "da": "I midten",
+            "ru": "По центру"
+          }
+        },
+        {
+          "value": "start",
+          "title": {
+            "en": "At the start",
+            "pl": "Na początku",
+            "de": "Am Anfang",
+            "da": "I starten",
+            "ru": "В начале"
+          }
+        }
+      ]
+    },
+    "tint": {
+      "type": "boolean",
+      "title": {
+        "en": "Tint with the environment tag's colour",
+        "pl": "Zabarwiaj kolorem etykiety środowiska",
+        "de": "Mit der Farbe des Umgebungsschilds tönen",
+        "da": "Ton med miljømærkatens farve",
+        "ru": "Тонировать цветом метки среды"
+      },
+      "default": true
+    },
+    "wheelVolume": {
+      "tweak": true,
+      "type": "boolean",
+      "title": {
+        "en": "Mouse wheel on the bar turns the volume",
+        "pl": "Kółko myszy na pasku zmienia głośność",
+        "de": "Mausrad auf der Leiste ändert die Lautstärke",
+        "da": "Musehjulet på bjælken ændrer lydstyrken",
+        "ru": "Колесо мыши на панели меняет громкость"
+      },
+      "default": false
+    },
+    "wheelStep": {
+      "type": "integer",
+      "title": {
+        "en": "Volume step per wheel notch (%)",
+        "pl": "Krok głośności na ząbek kółka (%)",
+        "de": "Lautstärkeschritt je Rasterung des Mausrads (%)",
+        "da": "Lydstyrketrin pr. hak på hjulet (%)",
+        "ru": "Шаг громкости на щелчок колеса (%)"
+      },
+      "default": 5,
+      "minimum": 1,
+      "maximum": 25
+    }
+  }
+}

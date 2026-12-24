@@ -1,0 +1,42 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.win.network",
+  "name": {
+    "en": "Windows: network",
+    "pl": "Windows: sieć",
+    "de": "Windows: Netzwerk",
+    "da": "Windows: netværk",
+    "ru": "Windows: сеть"
+  },
+  "description": {
+    "en": "The connection, the Wi-Fi networks in reach and the Wi-Fi and Bluetooth radios, from Windows' network information, the Native Wifi API and the radios API.",
+    "pl": "Połączenie, sieci Wi-Fi w zasięgu oraz moduły Wi-Fi i Bluetooth, z informacji o sieci Windows, interfejsu Native Wifi i interfejsu modułów radiowych.",
+    "de": "Die Verbindung, die WLANs in Reichweite und die Funkmodule für WLAN und Bluetooth, aus den Netzwerkinformationen von Windows, der Native-Wifi-API und der Funk-API.",
+    "da": "Forbindelsen, Wi-Fi-netværk inden for rækkevidde og radioerne til Wi-Fi og Bluetooth, fra Windows' netværksoplysninger, Native Wifi-API'et og radio-API'et.",
+    "ru": "Подключение, сети Wi-Fi поблизости и модули Wi-Fi и Bluetooth: из сведений Windows о сети, API Native Wifi и API радиомодулей."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows"
+  ],
+  "entry": {
+    "library": "ushellnt_win_network"
+  },
+  "permissions": {
+    "system": ["location"]
+  },
+  "provides": [
+    {
+      "service": "network",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

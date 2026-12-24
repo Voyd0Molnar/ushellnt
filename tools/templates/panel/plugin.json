@@ -1,0 +1,26 @@
+{
+  "manifest": 1,
+  "id": "@ID@",
+  "name": "@NAME@",
+  "description": "@NAME@: what the window is for, in one sentence.",
+  "version": "0.1.0",
+  "api": "@API@",
+  "license": "@LICENSE@",
+  "kind": "panel",
+  "entry": {
+    "qml": "Panel.qml"
+  },
+  "panel": {
+    "width": 520,
+    "height": 360
+  },
+  "permissions": {
+    "network": [],
+    "secrets": false,
+    "launch": false,
+    "processes": false,
+    "windows": false,
+    "files": [],
+    "system": []
+  }
+}

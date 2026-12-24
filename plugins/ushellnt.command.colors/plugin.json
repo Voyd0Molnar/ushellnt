@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.command.colors",
+  "name": {
+    "en": "Colour notations",
+    "pl": "Zapisy kolorów",
+    "de": "Farbschreibweisen",
+    "da": "Farvenotationer",
+    "ru": "Форматы цвета"
+  },
+  "description": {
+    "en": "Colour notations in the search: type \"#0a84ff\", \"rgb(10, 132, 255)\" or \"hsl(210, 100%, 52%)\", Enter copies the other notation.",
+    "pl": "Zapisy kolorów w wyszukiwarce: wpisz „#0a84ff”, „rgb(10, 132, 255)” albo „hsl(210, 100%, 52%)”, Enter kopiuje drugi zapis.",
+    "de": "Farbschreibweisen in der Suche: „#0a84ff“, „rgb(10, 132, 255)“ oder „hsl(210, 100%, 52%)“ eingeben, die Eingabetaste kopiert die andere Schreibweise.",
+    "da": "Farvenotationer i søgningen: skriv “#0a84ff”, “rgb(10, 132, 255)” eller “hsl(210, 100%, 52%)”, Enter kopierer den anden notation.",
+    "ru": "Записи цветов в поиске: введите «#0a84ff», «rgb(10, 132, 255)» или «hsl(210, 100%, 52%)», Enter скопирует другую запись."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "command",
+  "entry": {
+    "qml": "Colors.qml"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.clock",
+  "name": {
+    "en": "Clock",
+    "pl": "Zegar",
+    "de": "Uhr",
+    "da": "Ur",
+    "ru": "Часы"
+  },
+  "description": {
+    "en": "Time and date; a click shows the month with the events of your calendars.",
+    "pl": "Godzina i data; kliknięcie pokazuje miesiąc z wydarzeniami z Twoich kalendarzy.",
+    "de": "Uhrzeit und Datum; ein Klick zeigt den Monat mit den Terminen Ihrer Kalender.",
+    "da": "Klokkeslæt og dato; et klik viser måneden med begivenhederne fra dine kalendere.",
+    "ru": "Время и дата; щелчок показывает месяц с событиями ваших календарей."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Clock.qml"
+  },
+  "widget": {
+    "glyph": "M2 9a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM9 5v4l2.7 1.8",
+    "sizes": [
+      "1x1",
+      "2x1"
+    ],
+    "category": "weather-time"
+  },
+  "settings": {
+    "format": {
+      "type": "enum",
+      "title": {
+        "en": "Format",
+        "pl": "Format",
+        "de": "Format",
+        "da": "Format",
+        "ru": "Формат"
+      },
+      "default": "system",
+      "options": [
+        {
+          "value": "system",
+          "title": {
+            "en": "As in Windows",
+            "pl": "Jak w systemie",
+            "de": "Wie in Windows",
+            "da": "Som i Windows",
+            "ru": "Как в Windows"
+          }
+        },
+        {
+          "value": "24h",
+          "title": "24h"
+        },
+        {
+          "value": "12h",
+          "title": "12h"
+        }
+      ]
+    },
+    "showSeconds": {
+      "tweak": true,
+      "type": "boolean",
+      "title": {
+        "en": "Show seconds",
+        "pl": "Pokazuj sekundy",
+        "de": "Sekunden anzeigen",
+        "da": "Vis sekunder",
+        "ru": "Показывать секунды"
+      },
+      "default": false
+    },
+    "timeZone": {
+      "type": "string",
+      "title": {
+        "en": "Time zone (empty = this computer's)",
+        "pl": "Strefa czasowa (puste = jak na komputerze)",
+        "de": "Zeitzone (leer = die dieses Computers)",
+        "da": "Tidszone (tom = denne computers)",
+        "ru": "Часовой пояс (пусто = как на этом компьютере)"
+      },
+      "default": "",
+      "description": {
+        "en": "For a clock of another city: Europe/London, America/New_York, Asia/Tokyo, a Windows name such as \"Tokyo Standard Time\", or UTC+05:30. The clock then shows the city instead of the date.",
+        "pl": "Dla zegara innego miasta: Europe/London, America/New_York, Asia/Tokyo, nazwa z Windows, np. \"Tokyo Standard Time\", albo UTC+05:30. Zegar pokazuje wtedy miasto zamiast daty.",
+        "de": "Für die Uhr einer anderen Stadt: Europe/London, America/New_York, Asia/Tokyo, ein Windows-Name wie „Tokyo Standard Time“ oder UTC+05:30. Die Uhr zeigt dann die Stadt statt des Datums.",
+        "da": "Til et ur for en anden by: Europe/London, America/New_York, Asia/Tokyo, et Windows-navn som \"Tokyo Standard Time\" eller UTC+05:30. Uret viser så byen i stedet for datoen.",
+        "ru": "Для часов другого города: Europe/London, America/New_York, Asia/Tokyo, название из Windows, например «Tokyo Standard Time», или UTC+05:30. Тогда часы показывают город вместо даты."
+      }
+    },
+    "otherZones": {
+      "type": "string",
+      "title": {
+        "en": "Other places in the tooltip, one per line",
+        "pl": "Inne miejsca w podpowiedzi, po jednym w linii",
+        "de": "Weitere Orte in der QuickInfo, einer pro Zeile",
+        "da": "Andre steder i værktøjstippet, ét pr. linje",
+        "ru": "Другие места в подсказке, по одному в строке"
+      },
+      "description": {
+        "en": "A time zone per line, optionally with a name: \"Office=America/New_York\". The tooltip shows each one's time and how far ahead or behind it is.",
+        "pl": "Strefa czasowa w każdej linii, opcjonalnie z nazwą: \"Biuro=America/New_York\". Podpowiedź pokazuje godzinę w każdej i różnicę czasu.",
+        "de": "Eine Zeitzone pro Zeile, optional mit Namen: „Büro=America/New_York“. Die QuickInfo zeigt für jede die Uhrzeit und den Zeitunterschied.",
+        "da": "En tidszone pr. linje, eventuelt med et navn: \"Kontor=America/New_York\". Værktøjstippet viser klokken for hver og tidsforskellen.",
+        "ru": "По одному часовому поясу в строке, при желании с названием: «Офис=America/New_York». Подсказка показывает время в каждом и разницу во времени."
+      },
+      "default": ""
+    },
+    "weekStart": {
+      "type": "enum",
+      "title": {
+        "en": "Weeks start on",
+        "pl": "Tydzień zaczyna się w",
+        "de": "Wochenbeginn",
+        "da": "Ugen starter",
+        "ru": "Начало недели"
+      },
+      "default": "system",
+      "options": [
+        {
+          "value": "system",
+          "title": {
+            "en": "As in the regional settings",
+            "pl": "Jak w ustawieniach regionalnych",
+            "de": "Wie in den Regionseinstellungen",
+            "da": "Som i de regionale indstillinger",
+            "ru": "Как в региональных параметрах"
+          }
+        },
+        {
+          "value": "monday",
+          "title": {
+            "en": "Monday",
+            "pl": "Poniedziałek",
+            "de": "Montag",
+            "da": "Mandag",
+            "ru": "Понедельник"
+          }
+        },
+        {
+          "value": "sunday",
+          "title": {
+            "en": "Sunday",
+            "pl": "Niedziela",
+            "de": "Sonntag",
+            "da": "Søndag",
+            "ru": "Воскресенье"
+          }
+        },
+        {
+          "value": "saturday",
+          "title": {
+            "en": "Saturday",
+            "pl": "Sobota",
+            "de": "Samstag",
+            "da": "Lørdag",
+            "ru": "Суббота"
+          }
+        }
+      ]
+    },
+    "showNotifications": {
+      "type": "boolean",
+      "title": {
+        "en": "Notifications under the clock",
+        "pl": "Powiadomienia pod zegarem",
+        "de": "Benachrichtigungen unter der Uhr",
+        "da": "Meddelelser under uret",
+        "ru": "Уведомления под часами"
+      },
+      "description": {
+        "en": "A badge with how many came, and the newest in the calendar.",
+        "pl": "Plakietka z liczbą nowych i najnowsze w kalendarzu.",
+        "de": "Ein Signal mit der Zahl der neuen, und die neuesten im Kalender.",
+        "da": "Et mærke med antallet af nye, og de nyeste i kalenderen.",
+        "ru": "Индикатор с числом новых, а самые свежие — в календаре."
+      },
+      "default": true
+    },
+    "showWeekNumbers": {
+      "type": "boolean",
+      "title": {
+        "en": "Week numbers",
+        "pl": "Numery tygodni",
+        "de": "Kalenderwochen",
+        "da": "Ugenumre",
+        "ru": "Номера недель"
+      },
+      "default": false
+    },
+    "calendars": {
+      "type": "string",
+      "title": {
+        "en": "Calendars: iCalendar (.ics) addresses, one per line",
+        "pl": "Kalendarze: adresy iCalendar (.ics), po jednym w linii",
+        "de": "Kalender: iCalendar-Adressen (.ics), eine pro Zeile",
+        "da": "Kalendere: iCalendar-adresser (.ics), én pr. linje",
+        "ru": "Календари: адреса iCalendar (.ics), по одному в строке"
+      },
+      "description": {
+        "en": "Google: Settings → your calendar → Secret address in iCal format. Outlook: Settings → Calendar → Shared calendars → Publish → ICS. iCloud: share the calendar publicly. Kept in your layout file.",
+        "pl": "Google: Ustawienia → kalendarz → Tajny adres w formacie iCal. Outlook: Ustawienia → Kalendarz → Udostępnione kalendarze → Publikuj → ICS. iCloud: udostępnij kalendarz publicznie. Zapisywane w pliku układu.",
+        "de": "Google: Einstellungen → Ihr Kalender → Privatadresse im iCal-Format. Outlook: Einstellungen → Kalender → Freigegebene Kalender → Veröffentlichen → ICS. iCloud: Kalender öffentlich teilen. Wird in Ihrer Layoutdatei gespeichert.",
+        "da": "Google: Indstillinger → din kalender → Hemmelig adresse i iCal-format. Outlook: Indstillinger → Kalender → Delte kalendere → Udgiv → ICS. iCloud: del kalenderen offentligt. Gemmes i din layoutfil.",
+        "ru": "Google: Настройки → ваш календарь → Закрытый адрес в формате iCal. Outlook: Параметры → Календарь → Общие календари → Опубликовать → ICS. iCloud: откройте общий доступ к календарю. Хранится в файле макета."
+      },
+      "default": ""
+    }
+  },
+  "permissions": {
+    "network": [
+      "calendar.google.com",
+      "outlook.office365.com",
+      "outlook.live.com",
+      "*.icloud.com"
+    ]
+  }
+}

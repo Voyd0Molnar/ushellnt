@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.command.symbols",
+  "name": {
+    "en": "Symbols",
+    "pl": "Symbole",
+    "de": "Sonderzeichen",
+    "da": "Specialtegn",
+    "ru": "Символы"
+  },
+  "description": {
+    "en": "Characters keyboards lack, found by name in the search: type \"em dash\" or \"degree\", Enter copies the character.",
+    "pl": "Znaki, których brakuje na klawiaturze, wyszukiwane po nazwie w wyszukiwarce: wpisz „pauza” albo „stopień”, Enter kopiuje znak.",
+    "de": "Zeichen, die auf der Tastatur fehlen, nach Namen in der Suche: „Geviertstrich“ oder „Grad“ eingeben, die Eingabetaste kopiert das Zeichen.",
+    "da": "Tegn, som tastaturet mangler, fundet efter navn i søgningen: skriv “tankestreg” eller “grad”, Enter kopierer tegnet.",
+    "ru": "Знаки, которых нет на клавиатуре, по названию в поиске: введите «тире» или «градус», Enter скопирует знак."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "command",
+  "entry": {
+    "qml": "Symbols.qml"
+  }
+}

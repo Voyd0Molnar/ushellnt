@@ -1,0 +1,88 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.aiusage",
+  "name": {
+    "en": "AI usage",
+    "pl": "Użycie AI",
+    "de": "KI-Nutzung",
+    "da": "AI-forbrug",
+    "ru": "Использование ИИ"
+  },
+  "description": {
+    "en": "Tokens used this month per AI service and model, from the services' local usage logs and, with an admin key you give, from the OpenAI and Anthropic APIs; Codex's plan limits; never the prompts or the answers.",
+    "pl": "Tokeny zużyte w tym miesiącu według usługi AI i modelu, z lokalnych dzienników usług, a po podaniu klucza administratora także z API OpenAI i Anthropic; limity planu Codex; nigdy treść pytań ani odpowiedzi.",
+    "de": "In diesem Monat verbrauchte Tokens je KI-Dienst und Modell, aus den lokalen Protokollen der Dienste und, mit einem von Ihnen angegebenen Admin-Schlüssel, aus den APIs von OpenAI und Anthropic; die Limits des Codex-Tarifs; nie die Fragen oder Antworten.",
+    "da": "Tokens brugt denne måned pr. AI-tjeneste og model, fra tjenesternes lokale logfiler og, med en administratornøgle fra dig, fra OpenAI's og Anthropics API'er; Codex-planens grænser; aldrig spørgsmålene eller svarene.",
+    "ru": "Токены, потраченные за месяц, по сервисам ИИ и моделям: из локальных журналов сервисов, а с указанным вами ключом администратора и из API OpenAI и Anthropic; лимиты плана Codex; никогда сами вопросы и ответы."
+  },
+  "version": "0.2.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "entry": {
+    "library": "ushellnt_aiusage"
+  },
+  "provides": [
+    {
+      "service": "aiusage",
+      "version": "1.1",
+      "priority": 100
+    }
+  ],
+  "permissions": {
+    "secrets": true,
+    "network": [
+      "api.openai.com",
+      "api.anthropic.com"
+    ],
+    "files": [
+      "home"
+    ]
+  },
+  "settings": {
+    "openaiAdminKey": {
+      "type": "secret",
+      "title": {
+        "en": "OpenAI admin key",
+        "pl": "Klucz administratora OpenAI",
+        "de": "OpenAI-Administratorschlüssel",
+        "da": "OpenAI-administratornøgle",
+        "ru": "Ключ администратора OpenAI"
+      },
+      "description": {
+        "en": "An organisation's admin key (sk-admin-…), from the OpenAI platform's Admin keys page; only it can read the usage and cost reports. Asked at most every fifteen minutes, only while the widget is on a bar.",
+        "pl": "Klucz administratora organizacji (sk-admin-…) ze strony Admin keys platformy OpenAI; tylko nim można czytać raporty użycia i kosztów. Pytamy najwyżej co piętnaście minut i tylko, gdy widżet jest na pasku.",
+        "de": "Der Administratorschlüssel einer Organisation (sk-admin-…) von der Seite „Admin keys“ der OpenAI-Plattform; nur er kann die Nutzungs- und Kostenberichte lesen. Abgefragt höchstens alle fünfzehn Minuten und nur, solange das Widget auf einer Leiste ist.",
+        "da": "En organisations administratornøgle (sk-admin-…) fra siden Admin keys på OpenAI's platform; kun den kan læse forbrugs- og omkostningsrapporterne. Der spørges højst hvert kvarter, og kun mens widgetten er på en bjælke.",
+        "ru": "Ключ администратора организации (sk-admin-…) со страницы Admin keys платформы OpenAI; только с ним можно читать отчёты об использовании и расходах. Запрос не чаще раза в пятнадцать минут и только пока виджет на панели."
+      },
+      "scope": "plugin"
+    },
+    "anthropicAdminKey": {
+      "type": "secret",
+      "title": {
+        "en": "Anthropic Admin API key",
+        "pl": "Klucz Admin API Anthropic",
+        "de": "Anthropic-Admin-API-Schlüssel",
+        "da": "Anthropic Admin API-nøgle",
+        "ru": "Ключ Admin API Anthropic"
+      },
+      "description": {
+        "en": "An organisation's Admin API key (sk-ant-admin…), from the Claude Console; only it can read the usage and cost reports. Asked at most every fifteen minutes, only while the widget is on a bar.",
+        "pl": "Klucz Admin API organizacji (sk-ant-admin…) z Claude Console; tylko nim można czytać raporty użycia i kosztów. Pytamy najwyżej co piętnaście minut i tylko, gdy widżet jest na pasku.",
+        "de": "Der Admin-API-Schlüssel einer Organisation (sk-ant-admin…) aus der Claude Console; nur er kann die Nutzungs- und Kostenberichte lesen. Abgefragt höchstens alle fünfzehn Minuten und nur, solange das Widget auf einer Leiste ist.",
+        "da": "En organisations Admin API-nøgle (sk-ant-admin…) fra Claude Console; kun den kan læse forbrugs- og omkostningsrapporterne. Der spørges højst hvert kvarter, og kun mens widgetten er på en bjælke.",
+        "ru": "Ключ Admin API организации (sk-ant-admin…) из Claude Console; только с ним можно читать отчёты об использовании и расходах. Запрос не чаще раза в пятнадцать минут и только пока виджет на панели."
+      },
+      "scope": "plugin"
+    }
+  }
+}

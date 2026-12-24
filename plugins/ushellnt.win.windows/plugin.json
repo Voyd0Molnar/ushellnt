@@ -1,0 +1,42 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.win.windows",
+  "name": {
+    "en": "Windows: open windows",
+    "pl": "Windows: otwarte okna",
+    "de": "Windows: offene Fenster",
+    "da": "Windows: åbne vinduer",
+    "ru": "Windows: открытые окна"
+  },
+  "description": {
+    "en": "Lists, activates and launches windows and apps on Windows.",
+    "pl": "Lista okien i aplikacji w Windows, przełączanie na nie i uruchamianie.",
+    "de": "Listet Fenster und Apps unter Windows auf, wechselt zu ihnen und startet sie.",
+    "da": "Viser vinduer og apps på Windows, skifter til dem og starter dem.",
+    "ru": "Показывает окна и приложения Windows, переключается на них и запускает их."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "platforms": [
+    "windows"
+  ],
+  "entry": {
+    "library": "ushellnt_win_windows"
+  },
+  "provides": [
+    {
+      "service": "windows",
+      "version": "1.7",
+      "priority": 100
+    }
+  ],
+  "permissions": {
+    "launch": true
+  }
+}

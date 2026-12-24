@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "test.commands",
+  "name": {
+    "en": "Test commands"
+  },
+  "description": "tst_palette: entries, background jobs that end well, badly or never, and a search.",
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "kind": "command",
+  "entry": {
+    "qml": "Commands.qml"
+  },
+  "permissions": {
+    "processes": true
+  }
+}

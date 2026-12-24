@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../sdk/schema/preset.schema.json",
+  "name": {
+    "en": "Dock",
+    "pl": "Dok",
+    "de": "Dock",
+    "da": "Dock",
+    "ru": "Док"
+  },
+  "description": {
+    "en": "One glass shelf in the middle of the bottom edge: apps as icons, status at its end.",
+    "pl": "Jedna szklana półka na środku dolnej krawędzi: aplikacje jako ikony, stan na jej końcu.",
+    "de": "Eine Glasablage in der Mitte des unteren Rands: Apps als Symbole, der Status an ihrem Ende.",
+    "da": "Én glashylde midt på den nederste kant: apps som ikoner, status i enden.",
+    "ru": "Одна стеклянная полка посередине нижнего края: приложения значками, состояние в её конце."
+  },
+  "parts": {
+    "bars": {
+      "surfaces": [
+        {
+          "plugin": "ushellnt.dock",
+          "edge": "bottom",
+          "screens": "all",
+          "mode": "reserve",
+          "slots": {
+            "center": [
+              {
+                "plugin": "ushellnt.widget.apps",
+                "size": "8x1"
+              }
+            ],
+            "end": [
+              {
+                "plugin": "ushellnt.widget.sysmon"
+              },
+              {
+                "plugin": "ushellnt.widget.privacy"
+              },
+              {
+                "plugin": "ushellnt.widget.tray",
+                "size": "2x1"
+              },
+              {
+                "plugin": "ushellnt.widget.volume"
+              },
+              {
+                "plugin": "ushellnt.widget.battery"
+              },
+              {
+                "plugin": "ushellnt.widget.clock"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "look": {
+      "theme": "ushellnt.theme.liquid"
+    }
+  }
+}

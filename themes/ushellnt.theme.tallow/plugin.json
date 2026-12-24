@@ -1,0 +1,29 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.theme.tallow",
+  "name": {
+    "en": "Tallow",
+    "pl": "Łojówka",
+    "de": "Tallow",
+    "da": "Tallow",
+    "ru": "Tallow"
+  },
+  "description": {
+    "en": "Candlelight for the evening: warm colours with little blue, an amber accent and dimmed glass that turns solid when the text needs it.",
+    "pl": "Światło świecy na wieczór: ciepłe barwy z małą ilością niebieskiego, bursztynowy akcent i przygaszone szkło, które staje się pełne, gdy tekst tego wymaga.",
+    "de": "Kerzenlicht für den Abend: warme Farben mit wenig Blau, ein bernsteinfarbener Akzent und gedämpftes Glas, das deckend wird, wenn der Text es braucht.",
+    "da": "Stearinlys til aftenen: varme farver med lidt blåt, en ravgul accent og dæmpet glas, der bliver tæt, når teksten har brug for det.",
+    "ru": "Свет свечи для вечера: тёплые цвета почти без синего, янтарный акцент и приглушённое стекло, которое становится плотным, когда это нужно тексту."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "theme",
+  "entry": {
+    "tokens": "tokens.json"
+  }
+}

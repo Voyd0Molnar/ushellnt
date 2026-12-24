@@ -1,0 +1,36 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.brightness",
+  "name": {
+    "en": "Brightness",
+    "pl": "Jasność",
+    "de": "Helligkeit",
+    "da": "Lysstyrke",
+    "ru": "Яркость"
+  },
+  "description": {
+    "en": "The brightness of a laptop's panel and of external monitors (DDC/CI).",
+    "pl": "Jasność ekranu laptopa i zewnętrznych monitorów (DDC/CI).",
+    "de": "Die Helligkeit des Laptop-Bildschirms und externer Monitore (DDC/CI).",
+    "da": "Lysstyrken på en bærbars skærm og på eksterne skærme (DDC/CI).",
+    "ru": "Яркость экрана ноутбука и внешних мониторов (DDC/CI)."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "provider",
+  "entry": {
+    "library": "ushellnt_brightness"
+  },
+  "provides": [
+    {
+      "service": "brightness",
+      "version": "1.0",
+      "priority": 100
+    }
+  ]
+}

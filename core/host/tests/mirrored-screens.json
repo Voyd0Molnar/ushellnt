@@ -1,0 +1,5 @@
+{ "screens": [
+  { "name": "main",   "x": 0,    "y": 0, "width": 1920, "height": 1080, "logicalDpi": 96, "dpr": 1 },
+  { "name": "mirror", "x": 0,    "y": 0, "width": 1920, "height": 1080, "logicalDpi": 96, "dpr": 1 },
+  { "name": "side",   "x": 1920, "y": 0, "width": 1280, "height": 1024, "logicalDpi": 96, "dpr": 1 }
+] }

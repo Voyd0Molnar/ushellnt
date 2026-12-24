@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../sdk/schema/colors.schema.json",
+  "name": "Deckle",
+  "source": "µShellNT (MPL-2.0): ink on warm paper, the Deckle theme's own colours",
+  "palette": {
+    "paper": "#f5f0e6", "sheet": "#fbf8f2", "desk": "#f2ede3",
+    "ink": "#1f1b16", "pencil": "#5a5248", "madder": "#8a3b2b",
+    "carbon": "#23211e", "slate": "#2a2825", "night": "#1c1b19",
+    "chalk": "#ece6db", "ash": "#b0a798", "rosehip": "#d9917a"
+  },
+  "dark": {
+    "surface": "$carbon", "surfaceBorder": "$chalk/20", "highlight": "#00ffffff",
+    "text": "$chalk", "textSecondary": "$ash", "accent": "$rosehip", "shadow": "#73000000",
+    "error": "#f08c82", "success": "#8fc89c", "warning": "#e3b55e",
+    "background": "$night", "card": "$slate"
+  },
+  "light": {
+    "surface": "$paper", "surfaceBorder": "$ink/22", "highlight": "#00ffffff",
+    "text": "$ink", "textSecondary": "$pencil", "accent": "$madder", "shadow": "#1a2a2018",
+    "error": "#a3262c", "success": "#2e6a3a", "warning": "#7f5300",
+    "background": "$desk", "card": "$sheet"
+  }
+}

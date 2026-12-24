@@ -1,0 +1,66 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.disks",
+  "name": {
+    "en": "Disks",
+    "pl": "Dyski",
+    "de": "Datenträger",
+    "da": "Diske",
+    "ru": "Диски"
+  },
+  "description": {
+    "en": "Free space on the system drive or on every drive. A click opens the drive.",
+    "pl": "Wolne miejsce na dysku systemowym lub na wszystkich dyskach. Kliknięcie otwiera dysk.",
+    "de": "Freier Speicher auf dem Systemlaufwerk oder auf allen Laufwerken. Ein Klick öffnet das Laufwerk.",
+    "da": "Ledig plads på systemdrevet eller på alle drev. Et klik åbner drevet.",
+    "ru": "Свободное место на системном диске или на всех дисках. Щелчок открывает диск."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Disks.qml"
+  },
+  "requires": {
+    "sysstats": "^1"
+  },
+  "permissions": {
+    "launch": true
+  },
+  "widget": {
+    "glyph": "M3.5 10h11a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1 -1.5 1.5h-11a1.5 1.5 0 0 1 -1.5 -1.5v-2a1.5 1.5 0 0 1 1.5 -1.5zM2.5 10.5L5 3.5h8l2.5 7M12.5 12.5h.6",
+    "sizes": [
+      "1x1"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "mountPoint": {
+      "type": "string",
+      "title": {
+        "en": "Drive (empty = the system drive)",
+        "pl": "Dysk (puste = systemowy)",
+        "de": "Laufwerk (leer = das Systemlaufwerk)",
+        "da": "Drev (tomt = systemdrevet)",
+        "ru": "Диск (пусто = системный)"
+      },
+      "default": ""
+    },
+    "allDrives": {
+      "type": "boolean",
+      "title": {
+        "en": "Show every drive",
+        "pl": "Pokazuj wszystkie dyski",
+        "de": "Alle Laufwerke anzeigen",
+        "da": "Vis alle drev",
+        "ru": "Показывать все диски"
+      },
+      "default": false
+    }
+  }
+}

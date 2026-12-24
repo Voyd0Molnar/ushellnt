@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" font-family="'Segoe UI Variable Text','Segoe UI',Inter,system-ui,sans-serif">
+  <!-- Proposal 12 (2026-12-24), variant B chosen; built as 12b: a right click on a widget that has no menu of its own. Three variants; below, what happens to the widgets that have one. -->
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#000" flood-opacity="0.18"/></filter>
+    <filter id="low" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.22"/></filter>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c8ef"/><stop offset="1" stop-color="#2b58a8"/></linearGradient>
+    <style>
+      .t { fill:#1a1a1a; font-size:14px; } .s { fill:#5f5f66; font-size:12.5px; } .n { fill:#77777f; font-size:12.5px; }
+      .h2 { fill:#1a1a1a; font-size:15px; font-weight:600; } .b { fill:#1a1a1a; font-size:12.5px; font-weight:600; }
+      .i { fill:none; stroke:#1a1a1a; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect width="1000" height="760" fill="url(#wall)"/>
+<rect x="24" y="24" width="306" height="390" rx="8" fill="#f7f7f8" filter="url(#shadow)"/><text x="42" y="56" class="h2">A · Wspólne menu</text>
+<rect x="42" y="72" width="270" height="256" rx="6" fill="#8fb2e0"/>
+<rect x="42" y="72" width="270" height="32" rx="6" fill="#eef3fa"/>
+<rect x="64" y="76" width="72" height="24" rx="5" fill="#1a1a1a" fill-opacity=".09"/>
+<text x="72" y="90" class="b">C: 30 GB</text><rect x="72" y="95" width="56" height="3" rx="1.500" fill="#c9d3e2"/><rect x="72" y="95" width="38" height="3" rx="1.500" fill="#0a84ff"/>
+<text x="164" y="93" class="b">CPU 7%</text><text x="230" y="93" class="b">RAM 30%</text>
+<rect x="64" y="110" width="196" height="146" rx="8" fill="#fbfbfc" stroke="#000" stroke-opacity=".08" filter="url(#low)"/>
+<text x="80" y="134" class="n">Dyski</text>
+<path d="M68 148.5h188" stroke="#000" stroke-opacity=".09"/>
+<rect x="68" y="153" width="188" height="30" rx="5" fill="#1a1a1a" fill-opacity=".06"/>
+<text x="80" y="173" class="t">Ustawienia…</text>
+<text x="80" y="203" class="t">Edytuj paski</text>
+<path d="M68 217.5h188" stroke="#000" stroke-opacity=".09"/>
+<text x="80" y="242" class="t">Usuń</text>
+<path d="M108 92l0 15 3.600-3.400 2.500 5.600 2.400-1.100-2.500-5.400 5-.3z" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="42" y="354" class="s">Wszędzie to samo: nazwa, ustawienia,</text>
+<text x="42" y="372" class="s">edycja pasków, usunięcie.</text>
+<text x="42" y="390" class="s">Najprościej, ale nic o samym widżecie.</text>
+<rect x="347" y="24" width="306" height="390" rx="8" fill="#f7f7f8" filter="url(#shadow)"/><text x="365" y="56" class="h2">B · Najpierw jego własna rzecz</text>
+<rect x="365" y="72" width="270" height="256" rx="6" fill="#8fb2e0"/>
+<rect x="365" y="72" width="270" height="32" rx="6" fill="#eef3fa"/>
+<rect x="387" y="76" width="72" height="24" rx="5" fill="#1a1a1a" fill-opacity=".09"/>
+<text x="395" y="90" class="b">C: 30 GB</text><rect x="395" y="95" width="56" height="3" rx="1.500" fill="#c9d3e2"/><rect x="395" y="95" width="38" height="3" rx="1.500" fill="#0a84ff"/>
+<text x="487" y="93" class="b">CPU 7%</text><text x="553" y="93" class="b">RAM 30%</text>
+<rect x="387" y="110" width="196" height="176" rx="8" fill="#fbfbfc" stroke="#000" stroke-opacity=".08" filter="url(#low)"/>
+<text x="403" y="134" class="n">Dyski</text>
+<path d="M391 148.5h188" stroke="#000" stroke-opacity=".09"/>
+<rect x="391" y="153" width="188" height="30" rx="5" fill="#1a1a1a" fill-opacity=".06"/>
+<text x="403" y="173" class="t">Otwórz dysk C:</text>
+<path d="M391 187.5h188" stroke="#000" stroke-opacity=".09"/>
+<text x="403" y="212" class="t">Ustawienia…</text>
+<text x="403" y="242" class="t">Edytuj paski</text>
+<text x="403" y="272" class="t">Usuń</text>
+<path d="M431 92l0 15 3.600-3.400 2.500 5.600 2.400-1.100-2.500-5.400 5-.3z" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="365" y="354" class="s">Na górze jedna lub dwie czynności</text>
+<text x="365" y="372" class="s">tego widżetu, pod kreską to samo</text>
+<text x="365" y="390" class="s">u wszystkich. Moja propozycja.</text>
+<rect x="670" y="24" width="306" height="390" rx="8" fill="#f7f7f8" filter="url(#shadow)"/><text x="688" y="56" class="h2">C · Własna rzecz i rząd ikon</text>
+<rect x="688" y="72" width="270" height="256" rx="6" fill="#8fb2e0"/>
+<rect x="688" y="72" width="270" height="32" rx="6" fill="#eef3fa"/>
+<rect x="710" y="76" width="72" height="24" rx="5" fill="#1a1a1a" fill-opacity=".09"/>
+<text x="718" y="90" class="b">C: 30 GB</text><rect x="718" y="95" width="56" height="3" rx="1.500" fill="#c9d3e2"/><rect x="718" y="95" width="38" height="3" rx="1.500" fill="#0a84ff"/>
+<text x="810" y="93" class="b">CPU 7%</text><text x="876" y="93" class="b">RAM 30%</text>
+<rect x="710" y="110" width="196" height="124" rx="8" fill="#fbfbfc" stroke="#000" stroke-opacity=".08" filter="url(#low)"/>
+<text x="726" y="134" class="n">Dyski</text>
+<path d="M714 148.5h188" stroke="#000" stroke-opacity=".09"/>
+<rect x="714" y="153" width="188" height="30" rx="5" fill="#1a1a1a" fill-opacity=".06"/>
+<text x="726" y="173" class="t">Otwórz dysk C:</text>
+<path d="M714 187.5h188" stroke="#000" stroke-opacity=".09"/>
+<g transform="translate(734.7 203)" class="i"><circle cx="8" cy="8" r="2.400"/><path d="M8 1.500v2M8 12.500v2M1.500 8h2M12.500 8h2M3.400 3.400l1.400 1.400M11.200 11.200l1.400 1.400M12.600 3.400l-1.400 1.400M4.800 11.200l-1.400 1.400"/></g>
+<g transform="translate(800.0 203)" class="i"><path d="M3 13l.8-3.200L11 2.600l2.400 2.400-7.200 7.200zM9.600 4l2.400 2.400"/></g>
+<g transform="translate(865.3 203)" class="i"><path d="M2.500 4.500h11M6 4.500v-2h4v2M4 4.500l.7 9h6.600l.7-9M6.700 7v4M9.300 7v4"/></g>
+<path d="M754 92l0 15 3.600-3.400 2.500 5.600 2.400-1.100-2.500-5.400 5-.3z" fill="#fff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="688" y="354" class="s">Wspólne czynności jako trzy ikony</text>
+<text x="688" y="372" class="s">z dymkami. Najniższe, ale ikonę</text>
+<text x="688" y="390" class="s">trzeba najpierw odgadnąć.</text>
+<rect x="24" y="431" width="629" height="305" rx="8" fill="#f7f7f8" filter="url(#shadow)"/><text x="42" y="463" class="h2">Własna rzecz widżetu w B i C</text>
+<text x="42" y="492" class="t">Monitor systemu</text><text x="256" y="492" class="s">Menedżer zadań</text>
+<path d="M42 501h593" stroke="#000" stroke-opacity=".06"/>
+<text x="42" y="519" class="t">Głośność</text><text x="256" y="519" class="s">Wycisz · Ustawienia dźwięku</text>
+<path d="M42 528h593" stroke="#000" stroke-opacity=".06"/>
+<text x="42" y="546" class="t">Sieć</text><text x="256" y="546" class="s">Ustawienia sieci</text>
+<path d="M42 555h593" stroke="#000" stroke-opacity=".06"/>
+<text x="42" y="573" class="t">Ten komputer</text><text x="256" y="573" class="s">Kopiuj nazwę komputera</text>
+<path d="M42 582h593" stroke="#000" stroke-opacity=".06"/>
+<text x="42" y="600" class="t">Dyski</text><text x="256" y="600" class="s">Otwórz dysk C:</text>
+<path d="M42 609h593" stroke="#000" stroke-opacity=".06"/>
+<text x="42" y="627" class="t">Pogoda</text><text x="256" y="627" class="s">Odśwież</text>
+<path d="M42 636h593" stroke="#000" stroke-opacity=".06"/>
+<text x="42" y="654" class="t">Zabezpieczenia</text><text x="256" y="654" class="s">Zabezpieczenia Windows</text>
+<path d="M42 663h593" stroke="#000" stroke-opacity=".06"/>
+<text x="42" y="681" class="t">Bateria, czas pracy, skrypt</text><text x="256" y="681" class="s">bez niej: od razu część wspólna</text>
+<text x="42" y="718" class="s">„Usuń” działa od razu, jak dziś w edycji. Cofnięcie: Edytuj paski › Cofnij.</text>
+<rect x="670" y="431" width="306" height="305" rx="8" fill="#f7f7f8" filter="url(#shadow)"/><text x="688" y="463" class="h2">Zegar i pulpity</text>
+<rect x="688" y="476" width="270" height="206" rx="6" fill="#8fb2e0"/>
+<rect x="688" y="476" width="270" height="32" rx="6" fill="#eef3fa"/>
+<rect x="768" y="480" width="120" height="24" rx="5" fill="#1a1a1a" fill-opacity=".09"/><text x="778" y="497" class="t" style="font-size:12.5px">czw. 24 gru</text><text x="854" y="497" class="b">0:52</text>
+<rect x="728" y="512" width="196" height="137" rx="8" fill="#fbfbfc" stroke="#000" stroke-opacity=".08" filter="url(#low)"/>
+<text x="744" y="536" class="t">Ustaw datę i godzinę…</text>
+<text x="744" y="566" class="t">Kopiuj datę</text>
+<text x="744" y="596" class="t">Kopiuj godzinę</text>
+<path d="M732 610.5h188" stroke="#000" stroke-opacity=".09"/>
+<text x="744" y="635" class="t">Ustawienia…</text>
+<text x="688" y="704" class="s">Mają swoje menu. Dostają pod kreską</text><text x="688" y="721" class="s">tylko „Ustawienia…”.</text>
+</svg>

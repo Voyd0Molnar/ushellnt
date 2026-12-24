@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ushellnt.org/schema/colors.schema.json",
+  "title": "µShellNT colour scheme",
+  "description": "Colours laid over any theme's own. Values are #rrggbb, #aarrggbb, a colour name, or a palette reference: \"$name\" or \"$name/85\" (85 % opacity).",
+  "type": "object",
+  "required": ["name"],
+  "anyOf": [{ "required": ["dark"] }, { "required": ["light"] }],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "source": { "description": "Where the palette comes from, and its licence.", "type": "string" },
+    "mode": {
+      "description": "Fix the mode. Without it a scheme with both sets follows the system; one with a single set uses it.",
+      "enum": ["dark", "light"]
+    },
+    "palette": {
+      "description": "Named colours the sets refer to.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/plainColor" }
+    },
+    "dark": { "$ref": "#/$defs/set" },
+    "light": { "$ref": "#/$defs/set" }
+  },
+  "$defs": {
+    "plainColor": { "type": "string", "pattern": "^(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-z]+)$" },
+    "value": {
+      "type": "string",
+      "pattern": "^(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-z]+|\\$[A-Za-z0-9_-]+(/[0-9]{1,3})?)$"
+    },
+    "set": {
+      "description": "Any token missing here keeps the theme's value.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "surface": { "$ref": "#/$defs/value", "description": "glass of bars and docks (translucent)" },
+        "surfaceBorder": { "$ref": "#/$defs/value" },
+        "highlight": { "$ref": "#/$defs/value", "description": "the glass's light edge" },
+        "text": { "$ref": "#/$defs/value" },
+        "textSecondary": { "$ref": "#/$defs/value" },
+        "accent": { "$ref": "#/$defs/value" },
+        "shadow": { "$ref": "#/$defs/value" },
+        "error": { "$ref": "#/$defs/value" },
+        "success": { "$ref": "#/$defs/value" },
+        "warning": { "$ref": "#/$defs/value" },
+        "background": { "$ref": "#/$defs/value", "description": "panel windows (opaque)" },
+        "card": { "$ref": "#/$defs/value", "description": "cards and buttons in panels (opaque)" }
+      }
+    }
+  }
+}

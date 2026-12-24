@@ -1,0 +1,300 @@
+{
+  "$schema": "../../sdk/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "ushellnt.widget.apps",
+  "name": {
+    "en": "Apps",
+    "pl": "Aplikacje",
+    "de": "Apps",
+    "da": "Apps",
+    "ru": "Приложения"
+  },
+  "description": {
+    "en": "Start, pinned apps and open windows, as a dock or a classic taskbar.",
+    "pl": "Start, przypięte aplikacje i otwarte okna, jako dok albo klasyczny pasek zadań.",
+    "de": "Start, angeheftete Apps und offene Fenster, als Dock oder klassische Taskleiste.",
+    "da": "Start, fastgjorte apps og åbne vinduer, som dock eller klassisk proceslinje.",
+    "ru": "«Пуск», закреплённые приложения и открытые окна — в виде дока или классической панели задач."
+  },
+  "version": "0.1.0",
+  "api": "^0.1",
+  "license": "MPL-2.0",
+  "authors": [
+    "µShellNT contributors"
+  ],
+  "kind": "widget",
+  "entry": {
+    "qml": "Apps.qml"
+  },
+  "requires": {
+    "windows": "^1"
+  },
+  "permissions": {
+    "launch": true,
+    "windows": true
+  },
+  "widget": {
+    "glyph": "M3.7 2.5h2.6a1.2 1.2 0 0 1 1.2 1.2v2.6a1.2 1.2 0 0 1 -1.2 1.2h-2.6a1.2 1.2 0 0 1 -1.2 -1.2v-2.6a1.2 1.2 0 0 1 1.2 -1.2zM11.7 2.5h2.6a1.2 1.2 0 0 1 1.2 1.2v2.6a1.2 1.2 0 0 1 -1.2 1.2h-2.6a1.2 1.2 0 0 1 -1.2 -1.2v-2.6a1.2 1.2 0 0 1 1.2 -1.2zM3.7 10.5h2.6a1.2 1.2 0 0 1 1.2 1.2v2.6a1.2 1.2 0 0 1 -1.2 1.2h-2.6a1.2 1.2 0 0 1 -1.2 -1.2v-2.6a1.2 1.2 0 0 1 1.2 -1.2zM11.7 10.5h2.6a1.2 1.2 0 0 1 1.2 1.2v2.6a1.2 1.2 0 0 1 -1.2 1.2h-2.6a1.2 1.2 0 0 1 -1.2 -1.2v-2.6a1.2 1.2 0 0 1 1.2 -1.2z",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "4x1",
+      "8x1"
+    ],
+    "surfaces": [
+      "dock"
+    ],
+    "category": "system"
+  },
+  "settings": {
+    "style": {
+      "type": "enum",
+      "title": {
+        "en": "Style",
+        "pl": "Styl",
+        "de": "Stil",
+        "da": "Stil",
+        "ru": "Стиль"
+      },
+      "default": "dock",
+      "options": [
+        {
+          "value": "dock",
+          "title": {
+            "en": "Dock: icons",
+            "pl": "Dok: ikony",
+            "de": "Dock: Symbole",
+            "da": "Dock: ikoner",
+            "ru": "Док: значки"
+          }
+        },
+        {
+          "value": "taskbar",
+          "title": {
+            "en": "Taskbar: windows with titles",
+            "pl": "Pasek zadań: okna z tytułami",
+            "de": "Taskleiste: Fenster mit Titeln",
+            "da": "Proceslinje: vinduer med titler",
+            "ru": "Панель задач: окна с заголовками"
+          }
+        }
+      ]
+    },
+    "group": {
+      "type": "boolean",
+      "title": {
+        "en": "Group windows of one app (dock)",
+        "pl": "Grupuj okna jednej aplikacji (dok)",
+        "de": "Fenster einer App gruppieren (Dock)",
+        "da": "Gruppér en apps vinduer (dock)",
+        "ru": "Группировать окна одного приложения (док)"
+      },
+      "default": true
+    },
+    "combine": {
+      "tweak": true,
+      "type": "enum",
+      "title": {
+        "en": "Combine windows of one app (taskbar)",
+        "pl": "Łącz okna jednej aplikacji (pasek zadań)",
+        "de": "Fenster einer App zusammenfassen (Taskleiste)",
+        "da": "Saml en apps vinduer (proceslinje)",
+        "ru": "Объединять окна одного приложения (панель задач)"
+      },
+      "default": "full",
+      "options": [
+        {
+          "value": "never",
+          "title": {
+            "en": "Never",
+            "pl": "Nigdy",
+            "de": "Nie",
+            "da": "Aldrig",
+            "ru": "Никогда"
+          }
+        },
+        {
+          "value": "full",
+          "title": {
+            "en": "When the bar is full",
+            "pl": "Gdy pasek jest pełny",
+            "de": "Wenn die Leiste voll ist",
+            "da": "Når bjælken er fuld",
+            "ru": "Когда панель заполнена"
+          }
+        },
+        {
+          "value": "always",
+          "title": {
+            "en": "Always",
+            "pl": "Zawsze",
+            "de": "Immer",
+            "da": "Altid",
+            "ru": "Всегда"
+          }
+        }
+      ]
+    },
+    "labels": {
+      "tweak": true,
+      "type": "boolean",
+      "title": {
+        "en": "Names on buttons (taskbar; off: icons only)",
+        "pl": "Nazwy na przyciskach (pasek zadań; wyłączone: same ikony)",
+        "de": "Namen auf den Schaltflächen (Taskleiste; aus: nur Symbole)",
+        "da": "Navne på knapperne (proceslinje; fra: kun ikoner)",
+        "ru": "Названия на кнопках (панель задач; выкл.: только значки)"
+      },
+      "default": true
+    },
+    "separator": {
+      "type": "boolean",
+      "title": {
+        "en": "A line between pinned and other running apps",
+        "pl": "Linia między przypiętymi a innymi uruchomionymi aplikacjami",
+        "de": "Eine Linie zwischen angehefteten und anderen laufenden Apps",
+        "da": "En streg mellem fastgjorte og andre kørende apps",
+        "ru": "Линия между закреплёнными и другими запущенными приложениями"
+      },
+      "description": {
+        "en": "Only in the dock's shape, not as a taskbar.",
+        "pl": "Tylko w kształcie doku, nie jako pasek zadań.",
+        "de": "Nur in der Form Dock, nicht als Taskleiste.",
+        "da": "Kun i formen dock, ikke som proceslinje.",
+        "ru": "Только в форме дока, не как панель задач."
+      },
+      "default": true
+    },
+    "previews": {
+      "type": "boolean",
+      "title": {
+        "en": "Pictures of an app's windows under the pointer",
+        "pl": "Podgląd okien aplikacji pod kursorem",
+        "de": "Bilder der Fenster einer App unter dem Mauszeiger",
+        "da": "Billeder af en apps vinduer under musemarkøren",
+        "ru": "Изображения окон приложения под указателем"
+      },
+      "default": true
+    },
+    "showStart": {
+      "tweak": true,
+      "type": "boolean",
+      "title": {
+        "en": "Show the Start button",
+        "pl": "Pokazuj przycisk Start",
+        "de": "Startschaltfläche anzeigen",
+        "da": "Vis startknappen",
+        "ru": "Показывать кнопку «Пуск»"
+      },
+      "description": {
+        "en": "Off: the Windows key still opens Start.",
+        "pl": "Wyłączone: klawisz Windows nadal otwiera Start.",
+        "de": "Aus: Die Windows-Taste öffnet Start trotzdem.",
+        "da": "Fra: Windows-tasten åbner stadig Start.",
+        "ru": "Выкл.: клавиша Windows по-прежнему открывает «Пуск»."
+      },
+      "default": true
+    },
+    "showSearch": {
+      "type": "boolean",
+      "title": {
+        "en": "Show the search button",
+        "pl": "Pokazuj przycisk wyszukiwania",
+        "de": "Suchschaltfläche anzeigen",
+        "da": "Vis søgeknappen",
+        "ru": "Показывать кнопку поиска"
+      },
+      "default": false
+    },
+    "middleClick": {
+      "tweak": true,
+      "type": "enum",
+      "title": {
+        "en": "Middle click on an app",
+        "pl": "Środkowy przycisk na aplikacji",
+        "de": "Mittelklick auf eine App",
+        "da": "Midterklik på en app",
+        "ru": "Щелчок средней кнопкой по приложению"
+      },
+      "default": "new",
+      "options": [
+        {
+          "value": "new",
+          "title": {
+            "en": "Opens a new window",
+            "pl": "Otwiera nowe okno",
+            "de": "Öffnet ein neues Fenster",
+            "da": "Åbner et nyt vindue",
+            "ru": "Открывает новое окно"
+          }
+        },
+        {
+          "value": "close",
+          "title": {
+            "en": "Closes its top window",
+            "pl": "Zamyka jej wierzchnie okno",
+            "de": "Schließt ihr oberstes Fenster",
+            "da": "Lukker dens øverste vindue",
+            "ru": "Закрывает его верхнее окно"
+          }
+        }
+      ]
+    },
+    "wheelCycles": {
+      "tweak": true,
+      "type": "boolean",
+      "title": {
+        "en": "Mouse wheel over an app goes through its windows",
+        "pl": "Kółko myszy nad aplikacją przełącza jej okna",
+        "de": "Mausrad über einer App wechselt durch ihre Fenster",
+        "da": "Musehjulet over en app skifter mellem dens vinduer",
+        "ru": "Колесо мыши над приложением переключает его окна"
+      },
+      "description": {
+        "en": "Off: the wheel goes on to the bar (volume, when that is on).",
+        "pl": "Wyłączone: kółko działa dalej na pasku (głośność, gdy jest włączona).",
+        "de": "Aus: Das Mausrad wirkt auf die Leiste (Lautstärke, wenn eingeschaltet).",
+        "da": "Fra: hjulet virker på bjælken (lydstyrken, når det er slået til).",
+        "ru": "Выкл.: колесо действует на панель (громкость, если это включено)."
+      },
+      "default": false
+    },
+    "screens": {
+      "type": "enum",
+      "title": {
+        "en": "Windows from",
+        "pl": "Okna z",
+        "de": "Fenster von",
+        "da": "Vinduer fra",
+        "ru": "Окна"
+      },
+      "default": "this",
+      "options": [
+        {
+          "value": "this",
+          "title": {
+            "en": "This monitor",
+            "pl": "Tego monitora",
+            "de": "Diesem Monitor",
+            "da": "Denne skærm",
+            "ru": "Этого монитора"
+          }
+        },
+        {
+          "value": "all",
+          "title": {
+            "en": "All monitors",
+            "pl": "Wszystkich monitorów",
+            "de": "Allen Monitoren",
+            "da": "Alle skærme",
+            "ru": "Всех мониторов"
+          }
+        }
+      ]
+    }
+  },
+  "optional": {
+    "apps": "^1",
+    "recent": "^1"
+  }
+}
