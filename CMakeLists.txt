@@ -208,7 +208,7 @@ install(FILES LICENSE LICENSING.md DESTINATION ${USHELLNT_INSTALL_BINDIR})
 file(WRITE ${CMAKE_BINARY_DIR}/edition "${USHELLNT_EDITION}\n")
 install(FILES ${CMAKE_BINARY_DIR}/edition DESTINATION ${USHELLNT_INSTALL_BINDIR})
 install(DIRECTORY LICENSES/ DESTINATION ${USHELLNT_INSTALL_BINDIR}/LICENSES)
-# Also the package's shared fonts (packaging/windows/AppxManifest.xml.in).
+# The shell's own fonts (Fonts::loadBundled, core/host/fonts.cpp).
 install(DIRECTORY assets/fonts/ DESTINATION ${USHELLNT_INSTALL_BINDIR}/fonts)
 if(WIN32)
     install(FILES packaging/windows/qt.conf DESTINATION ${USHELLNT_INSTALL_BINDIR})

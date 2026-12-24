@@ -28,12 +28,11 @@
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
-  xmlns:uap4="http://schemas.microsoft.com/appx/manifest/uap/windows10/4"
   xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
   xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
   xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap uap3 uap4 uap5 desktop desktop4 rescap">
+  IgnorableNamespaces="uap uap3 uap5 desktop desktop4 rescap">
 
   <Identity Name="@NAME@" Publisher="@PUBLISHER@" Version="@VERSION@" ProcessorArchitecture="@ARCH@" />
 
@@ -91,16 +90,10 @@
           EntryPoint="Windows.FullTrustApplication">
           <desktop:StartupTask TaskId="uShellNTAtSignIn" Enabled="false" DisplayName="@DISPLAY_NAME@" />
         </desktop:Extension>
-        <!-- The fonts that come with the shell (assets/fonts, staged in
-             bin\fonts): every app can use them while the package is
-             installed, and they go with it - nothing for the user to
-             install, nothing written outside the package. -->
-        <uap4:Extension Category="windows.sharedFonts">
-          <uap4:SharedFonts>
-            <uap4:Font File="bin\fonts\InterVariable.ttf" />
-            <uap4:Font File="bin\fonts\SymbolsNerdFont-Regular.ttf" />
-          </uap4:SharedFonts>
-        </uap4:Extension>
+        <!-- No windows.sharedFonts: Partner Center refuses the package
+             ("You can't use extension windows.sharedFonts with this
+             account", 2026-12-24). The shell loads its own fonts from
+             bin\fonts (core/host/fonts.cpp). -->
         <!-- `ushellnt msg ...` from a terminal: an execution alias, since the
              package's folder is not on PATH (ushellnt.com does not work from
              a package: an alias is an .exe). -->

@@ -207,7 +207,7 @@ Rectangle {
                 Label {
                     objectName: "bundledNote"
                     Layout.fillWidth: true
-                    text: qsTr("Inter and Symbols Nerd Font come with µShellNT, for every app while it is installed. Fonts you install in Windows show up here too.")
+                    text: qsTr("Inter and Symbols Nerd Font come with µShellNT. Fonts you install in Windows show up here too.")
                     wrapMode: Text.Wrap
                     color: Theme.colors.textSecondary
                     font.pixelSize: Math.round(11 * Theme.textScale)

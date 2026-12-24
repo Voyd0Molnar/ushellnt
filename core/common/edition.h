@@ -46,8 +46,8 @@ inline QString name()
 //                        user (%LOCALAPPDATA%\Microsoft\Windows\Fonts and
 //                        their HKCU entry), so terminals and editors can use
 //                        them after the shell is gone; removed again on
-//                        request. The Store's package shares them only while
-//                        it is installed (uap4:SharedFonts).
+//                        request. In the Store's package they are the shell's
+//                        own only (Partner Center refuses sharedFonts).
 //   "kiosk-policies"     kiosk mode writing the per-user policies itself
 //                        (DisableTaskMgr, NoRun, NoControlPanel under HKCU
 //                        Policies) and putting back what was there when it

@@ -71,7 +71,7 @@ Both are built from the same sources (docs/store-compliance.md).
 | Start at sign-in | the package's startup task (Settings - Apps - Startup) | an HKCU Run value, which follows a moved folder |
 | Notifications of other apps in the centre | yes, after Windows asks you | no: Windows gives them only to packaged apps |
 | Progress, badges and thumbnail buttons with Explorer's taskbar showing | no (while µShellNT replaces the taskbar: yes) | yes |
-| Bundled fonts installed for other programs | while the app is installed | yes, if you ask (fonts panel) |
+| Bundled fonts installed for other programs | no | yes, if you ask (fonts panel) |
 | Kiosk mode writing Task Manager / Run / Control Panel policies | no (IT sets them) | yes, if you ask |
 | Portable mode | no | yes |
 | Settings folder | the package's own | `%LOCALAPPDATA%\uShellNT`, or `bin\data` |

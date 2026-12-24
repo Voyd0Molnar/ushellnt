@@ -123,8 +123,8 @@ administrators through HKLM policy, which we only read).
 
 **Decided 2026-12-11**: one version, the Store's; nothing that needs
 bending the Store's rules or setting up by hand. Fonts: Inter and Symbols
-Nerd Font come in the package (`uap4:SharedFonts`, loaded by the shell
-too); installing font files into Windows is gone. Kiosk: no policies
+Nerd Font come in the package (loaded by the shell; `uap4:SharedFonts`
+too until 2026-12-24, when Partner Center refused it for this account); installing font files into Windows is gone. Kiosk: no policies
 written; IT sets them with Group Policy or Intune, the shell only reads
 and reports them. Cursors: `SetSystemCursor` for the session, shown again
 at every start and Windows reload, nothing written - kept only if it

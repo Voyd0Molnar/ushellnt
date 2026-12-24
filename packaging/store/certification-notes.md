@@ -14,8 +14,7 @@ replaces or sits next to the Windows taskbar, at the user's choice.
 What the manifest (packaging/windows/AppxManifest.xml.in) declares, and the
 text for Partner Center's "Why do you need the … capability?" fields. No
 other capability is needed: the Store licence and updates
-(`StoreContext`, `PackageCatalog.OpenForCurrentPackage`), the shared fonts,
-the start-at-sign-in task, the media session controls and the policy keys
+(`StoreContext`, `PackageCatalog.OpenForCurrentPackage`), the start-at-sign-in task, the media session controls and the policy keys
 need none. Not declared on purpose: `allowElevation`,
 `unvirtualizedResources`, `broadFileSystemAccess`, `packageManagement`.
 

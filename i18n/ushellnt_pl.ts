@@ -1193,8 +1193,8 @@
         <translation>Wrócono do czcionek motywu.</translation>
     </message>
     <message>
-        <source>Inter and Symbols Nerd Font come with µShellNT, for every app while it is installed. Fonts you install in Windows show up here too.</source>
-        <translation>Inter i Symbols Nerd Font są dołączone do µShellNT, dla każdej aplikacji, dopóki jest zainstalowany. Czcionki zainstalowane w Windows też się tu pojawiają.</translation>
+        <source>Inter and Symbols Nerd Font come with µShellNT. Fonts you install in Windows show up here too.</source>
+        <translation>Inter i Symbols Nerd Font są dołączone do µShellNT. Czcionki zainstalowane w Windows też się tu pojawiają.</translation>
     </message>
     <message>
         <source>Sample text in %1</source>

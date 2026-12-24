@@ -161,7 +161,7 @@ bool usable(QString *error)
 {
     if (!Edition::allows(QLatin1StringView("fonts-install"))) {
         if (error)
-            *error = QStringLiteral("only the GitHub edition installs fonts into Windows; the Store's package shares them with every app while it is installed");
+            *error = QStringLiteral("only the GitHub edition installs fonts into Windows");
         return false;
     }
 #ifndef Q_OS_WIN

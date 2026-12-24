@@ -1162,8 +1162,8 @@
         <translation>Tilbage til temaets skrifttyper.</translation>
     </message>
     <message>
-        <source>Inter and Symbols Nerd Font come with µShellNT, for every app while it is installed. Fonts you install in Windows show up here too.</source>
-        <translation>Inter og Symbols Nerd Font følger med µShellNT, til alle apps, så længe den er installeret. Skrifttyper, du installerer i Windows, vises også her.</translation>
+        <source>Inter and Symbols Nerd Font come with µShellNT. Fonts you install in Windows show up here too.</source>
+        <translation>Inter og Symbols Nerd Font følger med µShellNT. Skrifttyper, du installerer i Windows, vises også her.</translation>
     </message>
     <message>
         <source>Inter and Symbols Nerd Font are installed in Windows for this account. Removing them takes out the two font files µShellNT copied and their entries in the registry; a font that was there before stays.</source>

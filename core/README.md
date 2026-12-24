@@ -265,10 +265,8 @@ Anything that can be a plugin does not belong here.
   interface" / "Use for code" / back to the theme's. Inter (variable,
   "Inter Variable") and Symbols Nerd Font come with the shell
   (`assets/fonts`, both SIL OFL 1.1, their licences beside them; staged in
-  `bin/fonts`): the Store's package shares them with every app while it
-  is installed (`uap4:SharedFonts` in the manifest), and the shell loads
-  them itself at start (`Fonts::loadBundled`, so a build folder works the
-  same), with Symbols Nerd Font as the fallback for icon glyphs (Qt 6.8's
+  `bin/fonts`): the shell loads them itself at start, for its own windows
+  (`Fonts::loadBundled`, so a build folder works the same), with Symbols Nerd Font as the fallback for icon glyphs (Qt 6.8's
   application fallback families). The panel marks them "comes with
   µShellNT". The Store's build installs no font files into Windows: from
   its package those writes stay inside the package - a font the user

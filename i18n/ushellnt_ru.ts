@@ -1173,8 +1173,8 @@
         <translation>Снова используются шрифты темы.</translation>
     </message>
     <message>
-        <source>Inter and Symbols Nerd Font come with µShellNT, for every app while it is installed. Fonts you install in Windows show up here too.</source>
-        <translation>Inter и Symbols Nerd Font входят в µShellNT и доступны всем приложениям, пока он установлен. Шрифты, установленные в Windows, тоже видны здесь.</translation>
+        <source>Inter and Symbols Nerd Font come with µShellNT. Fonts you install in Windows show up here too.</source>
+        <translation>Inter и Symbols Nerd Font входят в µShellNT. Шрифты, установленные в Windows, тоже видны здесь.</translation>
     </message>
     <message>
         <source>Inter and Symbols Nerd Font are installed in Windows for this account. Removing them takes out the two font files µShellNT copied and their entries in the registry; a font that was there before stays.</source>

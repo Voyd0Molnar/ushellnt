@@ -14,11 +14,12 @@
 // The Store's build does not install fonts into Windows: a package from
 // the Store cannot (its writes to the user's font folder and HKCU stay
 // inside the package); the GitHub edition can, on request
-// (installBundled()). Inter and Symbols Nerd Font come with it (assets/fonts, staged in
-// bin/fonts): the package shares them with every app while it is installed
-// (the manifest's uap4:SharedFonts), and the shell loads them itself, so a
-// build folder works the same. Any other font the user installs in Windows
-// can be picked in the panel as before.
+// (installBundled()). Inter and Symbols Nerd Font come with it
+// (assets/fonts, staged in bin/fonts): the shell loads them itself, for
+// its own windows only, so a build folder works the same. (Partner Center
+// refuses a package that shares fonts with other apps,
+// windows.sharedFonts.) Any other font the user installs in Windows can be
+// picked in the panel as before.
 namespace Fonts {
 
 // Installed and bundled families, by name; only fixed-pitch ones with

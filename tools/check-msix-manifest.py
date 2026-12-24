@@ -20,8 +20,10 @@ packaging/windows/AppxManifest.xml.in, against what fills and packs it:
 - the start-at-sign-in task is off until the user turns it on
   (Enabled="false");
 - every Assets\\ picture it names is one tools/msix-assets makes;
-- every program it starts is one CMake installs, every shared font is in
-  assets/fonts, and the app extension's public folder exists;
+- no fonts shared with other apps (windows.sharedFonts): Partner Center
+  refuses the package for this account;
+- every program it starts is one CMake installs, and the app extension's
+  public folder exists;
 - desktop4:Subsystem sits on uap5:AppExecutionAlias (the schema's place);
 - there is one Application (the Store certifies no package with several);
 - every Application Id is unique, starts with a letter, holds only letters,
@@ -117,6 +119,10 @@ def check(root, out):
         if m and not any(c == name for c, _ in caps):
             err(MANIFEST, line_of(text, m.start()), f"{name}: the Store does not grant it to this app")
 
+    # Extensions Partner Center does not accept from this account.
+    for m in re.finditer(r"Category=\"windows\.sharedFonts\"", text):
+        err(MANIFEST, line_of(text, m.start()), "windows.sharedFonts: Partner Center refuses the package for this account")
+
     # Start at sign-in only after the user says so.
     for m in re.finditer(r"<desktop:StartupTask\b[^>]*>", text):
         if not re.search(r"\bEnabled=\"false\"", m.group(0)):
@@ -199,14 +205,11 @@ def check(root, out):
         if 'desktop4:Subsystem="console"' in m.group(2) and 'desktop4:SupportsMultipleInstances="true"' not in m.group(1):
             err(MANIFEST, line_of(text, m.start()), "an Application with a console execution alias needs desktop4:SupportsMultipleInstances=\"true\"")
 
-    # Programs, fonts, public folders.
+    # Programs, public folders.
     programs = installed_programs(root)
     for m in re.finditer(r"Executable=\"bin\\([\w.-]+)\.exe\"", text):
         if m.group(1) not in programs:
             err(MANIFEST, line_of(text, m.start()), f"bin\\{m.group(1)}.exe is not a program CMake installs")
-    for m in re.finditer(r"<uap4:Font\s+File=\"bin\\fonts\\([^\"]+)\"", text):
-        if not os.path.exists(os.path.join(root, "assets", "fonts", m.group(1))):
-            err(MANIFEST, line_of(text, m.start()), f"font {m.group(1)} is not in assets/fonts")
     for m in re.finditer(r"PublicFolder=\"([\w-]+)\"", text):
         if not os.path.isdir(os.path.join(root, "packaging", "windows", m.group(1))):
             err(MANIFEST, line_of(text, m.start()), f"public folder {m.group(1)}: no packaging/windows/{m.group(1)}")
@@ -222,7 +225,6 @@ GOOD = {
   xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
   xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
   xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
-  xmlns:uap4="http://schemas.microsoft.com/appx/manifest/uap/windows10/4"
   xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
   <Identity Name="@NAME@" Version="@VERSION@" />
@@ -233,8 +235,6 @@ GOOD = {
         <desktop:Extension Category="windows.startupTask" Executable="bin\\app-guard.exe">
           <desktop:StartupTask TaskId="t" Enabled="false" />
         </desktop:Extension>
-        <uap4:Extension Category="windows.sharedFonts"><uap4:SharedFonts>
-          <uap4:Font File="bin\\fonts\\Sans.ttf" /></uap4:SharedFonts></uap4:Extension>
         <uap3:Extension Category="windows.appExtension">
           <uap3:AppExtension Name="n" Id="i" PublicFolder="terminal" /></uap3:Extension>
         <uap5:Extension Category="windows.appExecutionAlias" Executable="bin\\app-guard.exe">
@@ -257,7 +257,6 @@ $text = $text.Replace('@NOTIFICATIONS@', $capability)
     NOTES: "`runFullTrust`, `userNotificationListener`, `internetClient`\n",
     ASSETS: 'scaled(QStringLiteral("StoreLogo"), QSize(50, 50), 1.0);\n',
     "CMakeLists.txt": "qt_add_executable(app-guard main.cpp)\ninstall(TARGETS app-guard RUNTIME DESTINATION bin)\n",
-    "assets/fonts/Sans.ttf": "",
     "packaging/windows/terminal/Fragments/x.json": "{}\n",
 }
 
@@ -279,10 +278,12 @@ SELF_TESTS = [
      {MANIFEST: GOOD[MANIFEST].replace('Executable="bin\\app-guard.exe">\n          <uap5:AppExecutionAlias desktop4:Subsystem="console">',
                                        'Executable="bin\\app-guard.exe" desktop4:Subsystem="console">\n          <uap5:AppExecutionAlias>')},
      ["desktop4:Subsystem on uap5:Extension"]),
-    ("a program CMake does not install, a missing font",
-     {MANIFEST: GOOD[MANIFEST].replace('Id="Shell" Executable="bin\\app-guard.exe"', 'Id="Shell" Executable="bin\\other.exe"')
-                              .replace("Sans.ttf", "Serif.ttf")},
-     ["bin\\other.exe is not a program", "font Serif.ttf"]),
+    ("a program CMake does not install",
+     {MANIFEST: GOOD[MANIFEST].replace('Id="Shell" Executable="bin\\app-guard.exe"', 'Id="Shell" Executable="bin\\other.exe"')},
+     ["bin\\other.exe is not a program"]),
+    ("fonts shared with other apps",
+     {MANIFEST: GOOD[MANIFEST].replace('Category="windows.appExtension"', 'Category="windows.sharedFonts"')},
+     ["windows.sharedFonts: Partner Center refuses"]),
     ("broken XML", {MANIFEST: GOOD[MANIFEST].replace("</Capabilities>", "")}, ["not well-formed"]),
     ("the script's capability after rescap",
      {MANIFEST: GOOD[MANIFEST].replace('    @NOTIFICATIONS@\n    <rescap:Capability Name="runFullTrust" />',
@@ -308,8 +309,8 @@ SELF_TESTS = [
     ("a console alias on a single-instance application",
      {MANIFEST: GOOD[MANIFEST].replace(' desktop4:SupportsMultipleInstances="true"', '', 1)},
      ["needs desktop4:SupportsMultipleInstances"]),
-    ("a font path from the package's root",
-     {MANIFEST: GOOD[MANIFEST].replace('File="bin\\fonts\\Sans.ttf"', 'File="\\bin\\fonts\\Sans.ttf"')},
+    ("a program's path from the package's root",
+     {MANIFEST: GOOD[MANIFEST].replace('"windows.startupTask" Executable="bin', '"windows.startupTask" Executable="\\bin')},
      ["is not a path relative to the package"]),
 ]
 
